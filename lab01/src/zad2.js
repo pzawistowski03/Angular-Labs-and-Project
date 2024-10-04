@@ -10,6 +10,9 @@ const arr1 = [
 
 const salesResult = (arr) => {
     const regions = findRegions(arr);
+    const products = arr.reduce((acc, curr) => {
+
+    }, {})
 
 
 }
@@ -20,7 +23,6 @@ const findRegions = (products) => {
 }
 
 const findUniqueProducts = (products, regions) => {
-    // regions = ["North", "South", "East"]
     const res = products.reduce((acc, curr) => {
         if (!acc.find(curr.region)) {
             acc.push(curr)
