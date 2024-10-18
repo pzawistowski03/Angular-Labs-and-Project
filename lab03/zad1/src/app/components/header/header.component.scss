@@ -1,0 +1,9 @@
+@use 'variables' as *;
+
+header {
+    background-color: $primary-color;
+    h1 {
+        margin: 0;
+        text-align: center;
+    }    
+}

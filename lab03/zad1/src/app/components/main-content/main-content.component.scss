@@ -1,0 +1,11 @@
+@use 'variables' as *;
+
+:host {
+    flex-grow: 1;
+}
+
+main {
+    padding: 20px;
+    background: linear-gradient(to bottom, $secondary-color, $primary-color );
+    min-height: 800px;
+  }
