@@ -1,0 +1,22 @@
+<div class="shopping-list">
+    <h2>Lista produktów</h2>
+
+    <form (ngSubmit)="addItem()">
+        <input 
+        type="text" 
+        [(ngModel)]="newItemName" 
+        name="itemName" 
+        required 
+        />
+        <button type="submit">Dodaj</button>
+    </form>
+
+    <ul>
+        @for (item of items; track item; let i = $index) {
+            <li>
+                {{item}}
+                <button (click)="removeItem(i)">Usuń</button>
+            </li>
+        }
+    </ul>
+</div>

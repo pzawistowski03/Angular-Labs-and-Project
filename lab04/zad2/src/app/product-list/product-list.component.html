@@ -1,0 +1,11 @@
+<ul>
+    @for (product of products; track product) {
+        <li >
+            <input type="checkbox" [(ngModel)]="product.purchased" (change)="togglePurchased(product)" />
+            <span>
+              {{ product.name }}
+            </span>
+          </li>
+    }
+  </ul>
+  
