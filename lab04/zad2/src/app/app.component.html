@@ -1,3 +1,27 @@
-<app-product-form>
-  
-</app-product-form>
+<h1>Lista produktów</h1>
+<div class="add">
+  <app-product-form
+    (addProduct)="addProduct($event)"
+    (showAlertMessage)="showAlertMessage($event)"
+  />
+  <app-alert [alertMessage]="alertMessage" />
+</div>
+<app-product-list
+  [products]="products"
+  (removeSelectedProducts)="removeSelectedProducts()"
+  (removeSingleProduct)="removeSingleProduct($event)"
+/>
+
+
+<!-- 
+PRAWO RODZIC :D
+LEWO DZIECKO :)
+
+[products] to property binding.
+products po lewej stronie (w nawiasach) to właściwość komponentu app-product-list.
+products po prawej stronie (bez nawiasów) to zmienna w komponencie nadrzędnym.
+
+(removeSelectedProducts) to event binding.
+removeSelectedProducts po lewej stronie (w nawiasach) to nazwa zdarzenia emitowanego przez app-product-list.
+removeSelectedProducts() po prawej stronie to funkcja w komponencie nadrzędnym, która zostanie wywołana, gdy app-product-list wyemituje zdarzenie removeSelectedProducts.
+-->

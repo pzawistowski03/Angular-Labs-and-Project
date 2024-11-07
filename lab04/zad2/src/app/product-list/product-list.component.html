@@ -1,11 +1,18 @@
-<ul>
-    @for (product of products; track product) {
-        <li >
-            <input type="checkbox" [(ngModel)]="product.purchased" (change)="togglePurchased(product)" />
-            <span>
-              {{ product.name }}
-            </span>
-          </li>
+<div>
+  <ul>
+    @for (product of products; track product.id) { <!-- Śledzenie po id -->
+      <li>
+        <input
+          type="checkbox"
+          [checked]="product.isSelected"
+          (change)="selectProduct(product)"
+        />
+        <p [ngClass]="{ selected: product.isSelected }">
+          {{ product.name }}
+        </p>
+        <button (click)="handleRemove(product)">Usuń</button>
+      </li>
     }
-  </ul>
-  
+  </ul>  
+  <button (click)="handleRemoveSelected()">Usuń kupione</button>
+</div>

@@ -1,16 +1,2 @@
-<div>
-    <form (ngSubmit)="addProduct()">
-        <input 
-        type="text" 
-        [(ngModel)]="newProduct" 
-        name="itemName" 
-        required 
-        />
-        <button type="submit">Dodaj</button>
-    </form>
-
-    @if (error) {
-        <app-alert [message]="error"></app-alert>
-    }
-    <app-product-list [products]="products"></app-product-list>
-</div>
+<input [(ngModel)]="productName" />
+<button (click)="handleAdd()">Dodaj</button>

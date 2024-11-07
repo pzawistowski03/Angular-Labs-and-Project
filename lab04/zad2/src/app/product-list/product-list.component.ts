@@ -1,16 +1,28 @@
-import { Component, Input } from '@angular/core';
+import { CommonModule } from "@angular/common";
+import { Component, EventEmitter, Input, Output } from "@angular/core";
+import { Product } from "../app.component";
 
 @Component({
-  selector: 'app-product-list',
+  selector: "app-product-list",
   standalone: true,
-  imports: [],
-  templateUrl: './product-list.component.html',
-  styleUrl: './product-list.component.scss'
+  imports: [CommonModule],
+  templateUrl: "./product-list.component.html",
+  styleUrl: "./product-list.component.scss",
 })
 export class ProductListComponent {
-  @Input() products: { name: string; purchased: boolean }[] = [];
+  @Input() products: Product[] = []; // wartość z rodzica
+  @Output() removeSingleProduct = new EventEmitter<Product>(); // przekazujemy do rodzica produkt
+  @Output() removeSelectedProducts = new EventEmitter<void>(); // przekazujemy do rodzica nic
 
-  togglePurchased(product: { name: string; purchased: boolean }) {
-    product.purchased = !product.purchased;
+  selectProduct(product: Product) {
+    product.isSelected = !product.isSelected;
+  }
+
+  handleRemove(product: Product) {
+    this.removeSingleProduct.emit(product);
+  }
+
+  handleRemoveSelected() {
+    this.removeSelectedProducts.emit();
   }
 }

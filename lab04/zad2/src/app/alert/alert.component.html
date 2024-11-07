@@ -1,1 +1,7 @@
-<div class="alert">{{ message }}</div>
+@if (alertMessage) {
+    <div class="message">
+      <p>{{ alertMessage }}</p>
+      <button (click)="closeAlert()">X</button>
+    </div>
+  }
+  
