@@ -1,0 +1,57 @@
+<form #form="ngForm" (ngSubmit)="handleAdd(form)">
+
+  <!-- <div>
+    <label for="firstName">Nazwa</label>
+    <input type="text" [(ngModel)]="person.firstName" name="firstName" required [minlength]="2" #name="ngModel">  
+  </div> -->
+    <!-- appFirstLetter="ddd" -->
+  <div ngModelGroup="person" #group="ngModelGroup" class="xd">
+    <div class="row">
+        <div>
+            <label for="firstName">Imię</label>
+            <input type="text" name="firstName" [(ngModel)]="person.firstName" required [minlength]="3" pattern="[A-Z][a-z]*">
+          </div>
+          <div>
+            <label for="lastName">Nazwisko</label>
+            <input type="string" name="lastName" [(ngModel)]="person.lastName" required [minlength]="3" pattern="[A-Z][a-z]*">
+          </div>
+    </div>
+    <div class="row">
+        <div>
+            <label for="phone">Number telefonu</label>
+            <input type="string" name="phone" [(ngModel)]="person.phone">
+        </div>
+        <div>
+            <label for="birth">Rok urodzenia</label>
+            <input type="string" name="birth" [(ngModel)]="person.birth ">
+        </div>  
+    </div>
+    <div class="row">
+        <div>
+            <label for="street">Ulica</label>
+            <input type="string" name="street" [(ngModel)]="person.street">
+        </div>
+        <div>
+            <label for="homeNumber">Numer domu</label>
+            <input type="string" name="homeNumber" [(ngModel)]="person.homeNumber ">
+        </div>
+        <div>
+            <label for="home2Number">Numer mieszkania</label>
+            <input type="string" name="home2Number" [(ngModel)]="person.home2Number ">
+        </div>   
+    </div>
+    <div class="row">
+        <div>
+            <label for="postCode">Kod pocztowy</label>
+            <input type="string" name="postCode" [(ngModel)]="person.postCode">
+        </div>
+        <div>
+            <label for="city">Miejscowość</label>
+            <input type="string" name="city" [(ngModel)]="person.city ">
+        </div> 
+    </div>
+  </div>
+
+  
+  <button type="submit" [disabled]="!form.valid" >Dodaj</button>
+</form>

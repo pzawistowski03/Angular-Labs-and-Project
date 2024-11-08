@@ -1,0 +1,21 @@
+<ul>
+    @for (person of people; track person.id) { 
+      <li>
+        <p>
+          {{ person.firstName }} {{person.lastName}} (Numer telefonu: {{person.phone}})
+        </p>
+        <p>
+            Rok urodzenia: {{ person.birth }}
+        </p>
+        <p>
+            {{ person.street }} {{person.homeNumber}}
+            @if (person.home2Number) {
+                <span>/ {{person.home2Number}}</span>
+            }
+            {{ person.postCode}} {{person.city}}
+        </p>
+        <button>Edytuj</button>
+        <button>Usuń</button>
+      </li>
+    }
+</ul>  

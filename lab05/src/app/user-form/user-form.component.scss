@@ -1,0 +1,17 @@
+.row {
+    display: flex;
+    gap: 1  rem;
+
+    div {
+        display: flex;
+        justify-content: flex-end;
+        gap: 1rem;
+        width: 400px;
+    }
+}
+
+.xd {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}

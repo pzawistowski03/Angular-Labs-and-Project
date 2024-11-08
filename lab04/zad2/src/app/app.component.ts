@@ -29,8 +29,6 @@ export class AppComponent {
 
   addProduct(productName: string) {
     if (this.products.some((product) => product.name === productName)) {
-      // this.alertMessage = `Nie można dodać kolejnego produktu ${productName}`; 
-      // które lepiej v czy ^
       this.showAlertMessage(`Nie można dodać kolejnego produktu ${productName}`)
       return;
     }
