@@ -1,6 +1,6 @@
 .row {
     display: flex;
-    gap: 1  rem;
+    gap: 1rem;
 
     div {
         display: flex;
@@ -10,8 +10,7 @@
     }
 }
 
-.xd {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+.errorMessage {
+    border: 1px solid red;
+    margin: 0;
 }

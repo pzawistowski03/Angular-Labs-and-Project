@@ -7,12 +7,24 @@ export interface Person {
   id: string;
   firstName: string;
   lastName: string;
-  phone: string;
-  birth: string;
+  phoneNumber: string;
+  birthYear: string;
   street: string;
-  postCode: string;
-  homeNumber: string;
-  home2Number: string;
+  postalCode: string;
+  houseNumber: string;
+  flatNumber: string | null;
+  city: string;
+}
+
+export interface EditPerson {
+  firstName: string;
+  lastName: string;
+  phoneNumber: string;
+  birthYear: string;
+  street: string;
+  postalCode: string;
+  houseNumber: string;
+  flatNumber: string | null;
   city: string;
 }
 
@@ -29,12 +41,12 @@ export class AppComponent {
     id: Math.random().toString(36).substring(2, 9) + '-' + Date.now(),
     firstName: "Robercik",
     lastName: "Lewangoalski",
-    phone: "999999999",
-    birth: "2012",
+    phoneNumber: "123456789",
+    birthYear: "2012",
     street: "Leśna",
-    postCode: "64-965",
-    home2Number: "xd2",
-    homeNumber: "xd",
+    postalCode: "64-965",
+    flatNumber: "xd2",
+    houseNumber: "xd",
     city: "Okonek"
   }
   public people: Person[] = [this.example]
@@ -44,13 +56,24 @@ export class AppComponent {
       id: Math.random().toString(36).substring(2, 9) + '-' + Date.now(),
       firstName: person.firstName,
       lastName: person.lastName,
-      phone: person.phone,
-      birth: person.birth,
+      phoneNumber: person.phoneNumber,
+      birthYear: person.birthYear,
       street: person.street,
-      postCode: person.postCode,
-      home2Number: person.home2Number,
-      homeNumber: person.homeNumber,
+      postalCode: person.postalCode,
+      houseNumber: person.houseNumber,
+      flatNumber: person.flatNumber,
       city: person.city
     })
+  }
+
+  removePerson(personId: string) {
+    this.people = this.people.filter((person) => person.id !== personId);
+  }
+
+  editPerson({ personId, updatedPerson }: { personId: String; updatedPerson: EditPerson }) {
+    this.people = this.people.map((person) => {
+      return person.id === personId ? { ...person, ...updatedPerson } : person
+      }
+    );
   }
 }

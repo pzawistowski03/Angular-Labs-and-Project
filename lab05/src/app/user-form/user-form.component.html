@@ -1,57 +1,133 @@
-<form #form="ngForm" (ngSubmit)="handleAdd(form)">
-
-  <!-- <div>
-    <label for="firstName">Nazwa</label>
-    <input type="text" [(ngModel)]="person.firstName" name="firstName" required [minlength]="2" #name="ngModel">  
-  </div> -->
-    <!-- appFirstLetter="ddd" -->
-  <div ngModelGroup="person" #group="ngModelGroup" class="xd">
+<form #form="ngForm" (ngSubmit)="submitForm(form)">
+  <div class="row">
+    <div>
+      <label for="firstName">Imię</label>
+      <input
+        type="text"
+        name="firstName"
+        ngModel
+        minlength="3"
+        pattern="^[A-Z][a-zA-Z]*$"
+        required
+        #firstName="ngModel"
+      />
+      @if (firstName.touched && firstName.invalid) {
+      <p class="errorMessage">{{ firstNameErrorMessage(firstName.control) }}</p>
+      }
+    </div>
+    <div>
+      <label for="lastName">Nazwisko</label>
+      <input
+        type="text"
+        name="lastName"
+        ngModel
+        minlength="3"
+        pattern="^[A-Z][a-zA-Z]*$"
+        required
+        #lastName="ngModel"
+      />
+      @if (lastName.touched && lastName.invalid) {
+      <p class="errorMessage">{{ lastNameErrorMessage(lastName.control) }}</p>
+      }
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label for="phoneNumber">Numer telefonu</label>
+      <input
+        type="text"
+        name="phoneNumber"
+        ngModel
+        pattern="^[0-9]{9}$"
+        required
+        #phoneNumber="ngModel"
+      />
+      @if (phoneNumber.touched && phoneNumber.invalid) {
+      <p class="errorMessage">{{ phoneNumberErrorMessage(phoneNumber.control) }}</p>
+      }
+    </div>
+    <div>
+      <label for="birthYear">Rok urodzenia</label>
+      <input
+        type="number"
+        name="birthYear"
+        ngModel
+        [min]="minBirthYear"
+        [max]="maxBirthYear"
+        required
+        #birthYear="ngModel"
+      />
+      @if (birthYear.touched && birthYear.invalid) {
+      <p class="errorMessage">{{ birthYearErrorMessage(birthYear.control) }}</p>
+      }
+    </div>
+  </div>
+  <div>
     <div class="row">
-        <div>
-            <label for="firstName">Imię</label>
-            <input type="text" name="firstName" [(ngModel)]="person.firstName" required [minlength]="3" pattern="[A-Z][a-z]*">
-          </div>
-          <div>
-            <label for="lastName">Nazwisko</label>
-            <input type="string" name="lastName" [(ngModel)]="person.lastName" required [minlength]="3" pattern="[A-Z][a-z]*">
-          </div>
+      <div>
+        <label for="street">Ulica</label>
+        <input
+          type="text"
+          name="street"
+          minlength="3"
+          ngModel
+          required
+          #street="ngModel"
+        />
+        @if (street.touched && street.invalid) {
+        <p class="errorMessage">{{ streetErrorMessage(street.control) }}</p>
+        }
+      </div>
+      <div>
+        <label for="houseNumber">Numer domu</label>
+        <input
+          type="text"
+          name="houseNumber"
+          ngModel
+          maxlength="5"
+          required
+          #houseNumber="ngModel"
+        />
+        @if (houseNumber.touched && houseNumber.invalid) {
+        <p class="errorMessage">{{ houseNumberErrorMessage(houseNumber.control) }}</p>
+        }
+      </div>
+      <div>
+        <label for="flatNumber">Numer mieszkania</label>
+        <input type="text" name="flatNumber" maxlength="5" ngModel />
+      </div>
     </div>
     <div class="row">
-        <div>
-            <label for="phone">Number telefonu</label>
-            <input type="string" name="phone" [(ngModel)]="person.phone">
-        </div>
-        <div>
-            <label for="birth">Rok urodzenia</label>
-            <input type="string" name="birth" [(ngModel)]="person.birth ">
-        </div>  
-    </div>
-    <div class="row">
-        <div>
-            <label for="street">Ulica</label>
-            <input type="string" name="street" [(ngModel)]="person.street">
-        </div>
-        <div>
-            <label for="homeNumber">Numer domu</label>
-            <input type="string" name="homeNumber" [(ngModel)]="person.homeNumber ">
-        </div>
-        <div>
-            <label for="home2Number">Numer mieszkania</label>
-            <input type="string" name="home2Number" [(ngModel)]="person.home2Number ">
-        </div>   
-    </div>
-    <div class="row">
-        <div>
-            <label for="postCode">Kod pocztowy</label>
-            <input type="string" name="postCode" [(ngModel)]="person.postCode">
-        </div>
-        <div>
-            <label for="city">Miejscowość</label>
-            <input type="string" name="city" [(ngModel)]="person.city ">
-        </div> 
+      <div>
+        <label for="postalCode">Kod pocztowy</label>
+        <input
+          type="text"
+          name="postalCode"
+          ngModel
+          pattern="^[0-9]{2}-[0-9]{3}$"
+          required
+          #postalCode="ngModel"
+        />
+        @if (postalCode.touched && postalCode.invalid) {
+        <p class="errorMessage">{{ postalCodeErrorMessage(postalCode.control) }}</p>
+        }
+      </div>
+      <div>
+        <label for="city">Miejscowość</label>
+        <input
+          type="text"
+          name="city"
+          ngModel
+          minlength="3"
+          required
+          #city="ngModel"
+        />
+        @if (city.touched && city.invalid) {
+        <p class="errorMessage">{{ cityErrorMessage(city.control) }}</p>
+        }
+      </div>
     </div>
   </div>
 
-  
-  <button type="submit" [disabled]="!form.valid" >Dodaj</button>
+  <button type="submit" [disabled]="form.form.invalid">Dodaj</button>
 </form>
