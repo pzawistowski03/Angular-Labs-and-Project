@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-
+import { PaginationService } from './pagination-service.service';
 export interface Post {
   id: string;
   title: string;
@@ -15,21 +15,16 @@ export interface Post {
 
 
 export class PostService {
+  
   private postsKey = "posts"
-  private example: Post = {
-    id: Math.random().toString(36).substring(2, 9) + '-' + Date.now(),
-    title: "ExampleTitle",
-    content: "ExampleContent",
-    createdAt: new Date(),
-    updatedAt: new Date(),
-  }
-  private posts: Post[] = [this.example]
-  constructor() {
+  private posts: Post[] = [];
+    
+  constructor(private paginationService: PaginationService) {
     this.loadPosts()
   }
 
   getPosts(): Post[] {
-    return this.posts.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+    return this.posts
   }
 
   addPost(title: string, content: string) {
@@ -54,8 +49,15 @@ export class PostService {
     }
   }
 
+  getCurrentPage(): Post[] {
+    return this.paginationService.sliceItems(
+      this.paginationService.getCurrentPage(),
+      this.posts
+    );
+  }
+
   deletePost(id: string) {
-    this.posts = this.posts.filter(p => p.id !== id);
+    this.posts = this.posts.filter(post => post.id !== id);
     this.savePosts();
   }
 
@@ -63,10 +65,18 @@ export class PostService {
     localStorage.setItem(this.postsKey, JSON.stringify(this.posts));
   }
 
-  private loadPosts() {
-    const savedPosts = localStorage.getItem(this.postsKey);
-    if (savedPosts) {
-      this.posts = JSON.parse(savedPosts);
+  private loadPosts(): void {
+    const posts = localStorage.getItem(this.postsKey);
+    if (posts) {
+      this.posts = JSON.parse(posts)
+      .map((post: Post) => ({
+        ...post,
+        createdAt: new Date(post.createdAt),
+        updatedAt: new Date(post.updatedAt),
+      }))
+      .sort((a: Post, b: Post): number => b.createdAt.getTime() - a.createdAt.getTime()
+);
     }
+  
   }
 }

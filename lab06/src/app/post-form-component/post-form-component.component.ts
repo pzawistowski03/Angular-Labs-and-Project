@@ -14,7 +14,9 @@ export class PostFormComponentComponent {
   constructor(private postService: PostService) {}
 
   onSubmit(form: NgForm): void {
-    this.postService.addPost(form.value.title, form.value.content)
-    form.reset()
+    if (form.valid) {
+      this.postService.addPost(form.value.title, form.value.content)
+      form.reset()
+    }
   }
 }

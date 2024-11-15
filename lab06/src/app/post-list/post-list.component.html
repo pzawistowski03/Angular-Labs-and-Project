@@ -6,6 +6,40 @@
             <p class="content">{{ post.content}}</p>
             <p class="x">Data modyfikacji: {{ post.updatedAt | date: 'medium' }}</p>
             <button (click)="deletePost(post.id)">Usuń</button>
+            <button (click)="showEditForm(post.id)">Edytuj</button>
         </li>
+        @if (post.id === editingPost) {
+            <form #form="ngForm" (ngSubmit)="handleEditPost(post.id, form.form.value.title, form.form.value.content)">
+                <div>
+                  <label for="title">Tytuł</label>
+                  <input
+                    type="text"
+                    name="title"
+                    ngModel
+                    #title="ngModel"
+                    required
+                  />
+                </div>
+                <div>
+                  <label for="content">Content</label>
+                  <textarea
+                    name="content"
+                    ngModel
+                    #content="ngModel"
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit">Zapisz</button>
+              </form>
+        }
     }
 </ul>
+<div>
+  <button (click)="previousPage()" [disabled]="getCurrentPage() === 1">
+    Poprzednia
+  </button>
+  <span>Strona {{ getCurrentPage() }} z {{ getTotalPages() }}</span>
+  <button (click)="nextPage()" [disabled]="getCurrentPage() === getTotalPages()">
+    Następna
+  </button>
+</div>
