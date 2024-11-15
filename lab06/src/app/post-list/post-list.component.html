@@ -1,0 +1,10 @@
+<ul>
+    @for (post of posts; track post.id) {
+        <li>
+            <p>{{ post.title | uppercase }}</p>
+            <p class="x">Data utworzenia: {{ post.createdAt | date: 'medium' }}</p>
+            <p class="content">{{ post.content}}</p>
+            <p class="x">Data modyfikacji: {{ post.updatedAt | date: 'medium' }}</p>
+        </li>
+    }
+</ul>
