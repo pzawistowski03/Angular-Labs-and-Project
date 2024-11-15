@@ -4,13 +4,15 @@ import { registerLocaleData } from '@angular/common';
 import { routes } from './app.routes';
 import localePl from "@angular/common/locales/pl"
 
+registerLocaleData(localePl)
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
     {
       provide: LOCALE_ID,
-      useValue: 'pl',
-    },
+      useValue: 'pl'
+    }
    ]
 };

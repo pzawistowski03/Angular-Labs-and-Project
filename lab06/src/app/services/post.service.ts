@@ -40,6 +40,8 @@ export class PostService {
       createdAt: new Date(),
       updatedAt: new Date(),
     }
+    this.posts.push(post)
+    this.savePosts()
   }
 
   updatePost(id: string, title: string, content: string) {

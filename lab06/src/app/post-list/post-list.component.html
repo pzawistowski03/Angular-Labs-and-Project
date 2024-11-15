@@ -1,10 +1,11 @@
 <ul>
     @for (post of posts; track post.id) {
-        <li>
+        <li class="post">
             <p>{{ post.title | uppercase }}</p>
             <p class="x">Data utworzenia: {{ post.createdAt | date: 'medium' }}</p>
             <p class="content">{{ post.content}}</p>
             <p class="x">Data modyfikacji: {{ post.updatedAt | date: 'medium' }}</p>
+            <button (click)="deletePost(post.id)">Usuń</button>
         </li>
     }
 </ul>

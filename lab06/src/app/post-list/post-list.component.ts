@@ -16,4 +16,9 @@ export class PostListComponent {
     this.posts =  postService.getPosts();
   }
 
+  deletePost(postId: string): void {
+    this.postService.deletePost(postId);
+    this.posts = this.postService.getPosts();
+  }
+
 }

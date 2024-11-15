@@ -1,3 +1,21 @@
-<form>
-    
+<form #form="ngForm" (ngSubmit)="onSubmit(form)">
+    <div>
+        <label for="title">Tytuł:</label>
+        <input id="title"
+        type="text" 
+        name="title"
+        ngModel
+        #title="ngModel"
+        required>  
+    </div>
+    <label for="content">Content:</label>
+    <textarea 
+    id="content" 
+    ngModel
+    #content="ngModel" 
+    name="content" 
+    required
+    ></textarea>
+    <button type="submit">Dodaj post</button>
 </form>
+  
