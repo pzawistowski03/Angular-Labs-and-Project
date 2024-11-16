@@ -24,9 +24,6 @@ export class PostListComponent {
     return this.postService.getCurrentPage();
   }
 
-  getCurrentPage(): number {
-    return this.paginationService.getCurrentPage();
-  }
 
   getTotalPages(): number {
     return this.paginationService.calculateTotalPages(this.postService.getPosts());
@@ -53,16 +50,16 @@ export class PostListComponent {
   }
 
   previousPage() {
-    if (this.getCurrentPage() <= 1) {
+    if (this.paginationService.getCurrentPage() <= 1) {
       return;
     }
-    this.paginationService.updateCurrentPage(this.getCurrentPage() - 1)
+    this.paginationService.updateCurrentPage(this.paginationService.getCurrentPage() - 1)
   }
 
   nextPage() {
-    if (this.getCurrentPage() >= this.getTotalPages()) {
+    if (this.paginationService.getCurrentPage() >= this.getTotalPages()) {
       return;
     }
-    this.paginationService.updateCurrentPage(this.getCurrentPage() + 1)
+    this.paginationService.updateCurrentPage(this.paginationService.getCurrentPage() + 1)
   }
 }
