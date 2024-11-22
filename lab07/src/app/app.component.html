@@ -1,0 +1,7 @@
+<button (click)="handleAdd()" [disabled]="showClock">Utwórz zegarek</button>
+<button (click)="handleRemove()" [disabled]="!showClock">Usuń Zegarek</button>
+<button (click)="handleChangeFormat()">Zmień godizne</button>
+
+@if (showClock) {
+  <app-clock #clock [format]="format"/>   
+}
