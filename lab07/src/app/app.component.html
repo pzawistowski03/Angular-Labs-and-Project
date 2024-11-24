@@ -3,5 +3,7 @@
 <button (click)="handleChangeFormat()">Zmień godizne</button>
 
 @if (showClock) {
-  <app-clock #clock [format]="format"/>   
+  <app-clock [format]="format"/>   
+} @else {
+  <div>Ostatnia widoczna godzina: {{lastTime}}</div>
 }

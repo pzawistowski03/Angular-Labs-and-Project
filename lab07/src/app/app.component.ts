@@ -15,7 +15,7 @@ export class AppComponent {
   format: '12' | '24' = '12';
   lastTime = ""
 
-  @ViewChild('clock') clock!: ClockComponent
+  @ViewChild(ClockComponent) clock!: ClockComponent
 
   protected handleChangeFormat(): void {
     this.format = this.format === '12' ? '24' : '12'
@@ -23,12 +23,12 @@ export class AppComponent {
 
   handleAdd(): void {
     this.showClock = true
-    console.log(this.clock)
   }
 
   handleRemove(): void {
+    if(this.clock) {
+      this.lastTime = this.clock.time;
+    }
     this.showClock = false;
-    // this.lastTime = this.clock;
-    console.log(this.clock)
   }
 }

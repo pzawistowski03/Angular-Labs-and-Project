@@ -11,7 +11,7 @@ import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 })
 export class ClockComponent implements OnInit, OnDestroy {
   @Input({ required: true }) public format!: '12' | '24';
-  protected time: string = "";
+  public time: string = "";
   private interval: any;
   private isRunning: boolean = true;
 
