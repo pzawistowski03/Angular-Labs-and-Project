@@ -69,7 +69,4 @@ export class UserFormComponent {
     console.log(this.userForm);
     this.userService.addUser(this.userForm.value as User)
   }
-
-
-
 }
