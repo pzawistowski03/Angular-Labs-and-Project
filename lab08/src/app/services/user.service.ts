@@ -32,7 +32,7 @@ export class UserService {
     localStorage.setItem(this.usersKey, JSON.stringify(this.users))
   }
 
-  addUser(firstName: string, lastName: string, email: string, ) {
+  addUser(user: User) {
 
   }
 }

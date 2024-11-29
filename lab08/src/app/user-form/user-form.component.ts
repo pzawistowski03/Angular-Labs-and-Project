@@ -6,8 +6,9 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
+import { User, UserService } from '../services/user.service';
 
-interface UserForm {
+export interface UserForm {
   firstName: FormControl<string | null>;
   lastName: FormControl<string | null>;
   email: FormControl<string | null>;
@@ -29,6 +30,10 @@ interface AddressForm {
 })
 
 export class UserFormComponent {
+
+  constructor(private userService: UserService) {
+
+  }
 
   userForm: FormGroup<UserForm> = new FormGroup(
     {
@@ -62,6 +67,7 @@ export class UserFormComponent {
 
   saveForm(): void {
     console.log(this.userForm);
+    this.userService.addUser(this.userForm.value as User)
   }
 
 
