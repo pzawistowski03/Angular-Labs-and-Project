@@ -1,0 +1,21 @@
+<h1>Dane użytkownika</h1>
+
+<div [formGroup]="userForm">
+  <input type="text" formControlName="firstName">
+  <input type="text" formControlName="lastName">
+  <input type="text" formControlName="email">
+  <div>
+    <label for="addresses">Adres</label>
+    <button (click)="addAddresses()">+</button>
+    @for (addressForm of addresses.controls; track $index) {
+      <div [formGroup]="addressForm">
+        <input type="text" formControlName="street">
+        <input type="text" formControlName="city">
+        <input type="text" formControlName="postalCode">
+      </div>
+    }
+
+  </div>
+  <button (click)="saveForm()" [disabled]="!userForm.valid">Zapisz</button>
+</div>
+  
