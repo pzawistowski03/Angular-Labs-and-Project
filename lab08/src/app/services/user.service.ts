@@ -22,7 +22,9 @@ export class UserService {
   private usersKey = "users"
   private users: User[] = [];
 
-  constructor() { }
+  constructor() {
+    this.loadUsers()
+  }
 
   getUsers(): User[] {
     return this.users;
@@ -33,6 +35,41 @@ export class UserService {
   }
 
   addUser(user: User) {
+      const newUser: User = {
+        id: Math.random().toString(36).substring(2, 9) + '-' + Date.now(),
+        firstName: user.firstName,
+        lastName: user.lastName,
+        email: user.email,
+        addresses: user.addresses
+      }
+      this.users.push(newUser)
+      this.saveUsers()
+  }
 
+  deleteUser(id: string) {
+    this.users = this.users.filter(user => user.id !== id)
+    this.saveUsers()
+  }
+
+  private loadUsers(): void {
+    const users = localStorage.getItem(this.usersKey)
+    if (users) {
+      this.users = JSON.parse(users)
+    }
+  }
+
+  deleteAddress(id: string, addrIndex: number) {
+    const users = this.users;
+    const updatedUsers = users.map((user) => {
+      if(id === user.id) {
+        return {
+          ...user,
+          addresses: user.addresses.filter((x, index) => index !== addrIndex)
+        }
+      };
+      return user
+    })
+    this.users = updatedUsers;
+    this.saveUsers();
   }
 }

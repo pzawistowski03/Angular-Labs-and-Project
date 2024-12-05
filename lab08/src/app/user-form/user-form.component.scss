@@ -1,0 +1,12 @@
+.field {
+    width: 20rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.fields {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}

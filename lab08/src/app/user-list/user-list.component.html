@@ -1,0 +1,26 @@
+<ul>
+  @for (user of users; track user.id) {
+      <li>
+        <p>{{ user.firstName }} {{ user.lastName }} ({{ user.email }})</p>
+
+
+    <div>
+      <p>Adres:</p>
+      @for (adres of user.addresses; track $index) {
+      <div class="address">
+        <p>{{ adres.street }}</p>
+        <div>
+          <p>{{ adres.city }}</p>
+          <p>{{ adres.postalCode }}</p>
+        </div>
+        <button (click)="deleteAddress(user.id, $index)">Usuń</button>
+      </div>
+      }
+    </div>
+    <div>
+      <button (click)="deleteUser(user.id)">Usuń</button>
+    </div>
+    </li>
+    }
+  
+</ul>

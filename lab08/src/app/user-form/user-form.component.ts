@@ -66,7 +66,7 @@ export class UserFormComponent {
   }
 
   saveForm(): void {
-    console.log(this.userForm);
+
     this.userService.addUser(this.userForm.value as User)
   }
 }
