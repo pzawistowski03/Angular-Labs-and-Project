@@ -1,0 +1,17 @@
+<div [formGroup]="userForm" class="form">
+    <div class="fields">
+      <div class="field">
+        <p>Imię</p>
+        <input type="text" formControlName="firstName">
+      </div>
+      <div class="field">
+        <p>Nazwisko</p>
+        <input type="text" formControlName="lastName">
+      </div>
+      <div class="field">
+        <p>Email</p>
+        <input type="text" formControlName="email">
+      </div>
+    </div>
+    <button (click)="saveForm()" [disabled]="!userForm.valid">Zapisz</button>
+</div>
