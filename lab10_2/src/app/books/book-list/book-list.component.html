@@ -4,7 +4,7 @@
             <p>Id: {{book.id}}</p>
             <p>{{book.title}} {{book.author.firstName}} {{book.author.lastName}}</p>
             <button (click)="deleteBook(book.id)">Usuń</button>
-            <button>Edytuj</button>
+            <button (click)="editBook(book.id)">Edytuj</button>
         </li>
     }
 </ul>

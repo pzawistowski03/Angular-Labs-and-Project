@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -6,6 +6,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { Book, BookService } from '../../services/book.service';
+import { ActivatedRoute } from '@angular/router';
 
 export interface BookForm {
   title: FormControl<string | null>;
@@ -28,23 +29,24 @@ interface AuthorForm {
 
 
 
-export class BookFormComponent {
+export class BookFormComponent implements OnInit{
+  private id = "";
   constructor(
-    private bookService: BookService
+    private bookService: BookService,
+    private route: ActivatedRoute
   ) {}
 
-  // authorForm: FormGroup<AuthorForm> = new FormGroup<AuthorForm>({
-  //   firstName: new FormControl<string | null>("", [
-  //     Validators.required,
-  //     Validators.minLength(2),
-  //   ]),
-  //   lastName: new FormControl<string | null>("", [
-  //     Validators.required,
-  //     Validators.minLength(2),
-  //   ]),
-  // }),
+  ngOnInit(): void {
+    this.id = this.route.snapshot.params['id'];
+    if (this.id) {
+      const book = this.bookService.getBookById(this.id).subscribe(a => {
+        if (a) {
+          this.bookForm.patchValue(a);
+        }
+      });
+    }
+  }
 
-  // author: this.authorForm
 
   bookForm: FormGroup<BookForm> = new FormGroup(
     {
@@ -69,10 +71,24 @@ export class BookFormComponent {
   )
 
   saveForm(): void {
-    this.bookService.addBook(this.bookForm.value as Book)
-  }
-
-  check(): void {
-    console.log(this.bookForm.valid)
+    if (this.id) {
+      this.bookService.updateBook(this.id, this.bookForm.value as Book)
+    } else {
+      this.bookService.addBook(this.bookForm.value as Book)
+    }
   }
 }
+
+
+  // authorForm: FormGroup<AuthorForm> = new FormGroup<AuthorForm>({
+  //   firstName: new FormControl<string | null>("", [
+  //     Validators.required,
+  //     Validators.minLength(2),
+  //   ]),
+  //   lastName: new FormControl<string | null>("", [
+  //     Validators.required,
+  //     Validators.minLength(2),
+  //   ]),
+  // }),
+
+  // author: this.authorForm

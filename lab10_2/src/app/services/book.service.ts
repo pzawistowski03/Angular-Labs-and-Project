@@ -58,4 +58,19 @@ export class BookService {
       this.booksList = JSON.parse(books)
     }
   }
+
+  updateBook(id: string, updatedBook: Book) {
+    const newBook: Book = {
+      id: id,
+      title: updatedBook.title,
+      description: updatedBook.description,
+      author: updatedBook.author
+    }
+    const books = this.booksList;
+    const index = books.findIndex((b) => b.id === id);
+    if (index !== -1) {
+      books[index] = newBook
+      this.saveBooks()
+    }
+  }
 }
