@@ -1,0 +1,10 @@
+<ul>
+    @for (book of books; track book.id) {
+        <li>
+            <p>Id: {{book.id}}</p>
+            <p>{{book.title}} {{book.author.firstName}} {{book.author.lastName}}</p>
+            <button (click)="deleteBook(book.id)">Usuń</button>
+            <button>Edytuj</button>
+        </li>
+    }
+</ul>

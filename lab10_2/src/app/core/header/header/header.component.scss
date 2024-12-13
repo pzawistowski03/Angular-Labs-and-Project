@@ -1,0 +1,14 @@
+nav {
+    background-color: lightblue;
+    ul {
+        padding: 1rem;
+        display: flex;
+        gap: 3rem;
+        list-style: none;
+    }
+}
+
+a.active {
+    font-weight: bold;
+    color: red;
+  }

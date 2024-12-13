@@ -1,0 +1,22 @@
+<div [formGroup]="bookForm" class="form">
+    <div class="fields">
+      <div class="field">
+        <p>Title</p>
+        <input type="text" formControlName="title">
+      </div>
+      <div class="field">
+        <p>description</p>
+        <input type="text" formControlName="description">
+      </div>
+      <div formGroupName="author">
+        <div class="field">
+          <p>Imie autora:</p>
+          <input type="text" formControlName="firstName">
+        </div>
+        <div class="field">
+          <p>Nazwisko autora: </p>
+          <input type="text" formControlName="lastName">
+        </div>
+      </div>
+    <button (click)="saveForm()" [disabled]="!bookForm.valid">Zapisz</button>
+</div>
