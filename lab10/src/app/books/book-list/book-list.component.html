@@ -1,0 +1,7 @@
+<ul>
+    @for (book of books; track book.id) {
+        <li>
+            <p>{{book.title}} {{book.author.firstName}} {{book.author.lastName}}</p>
+        </li>
+    }
+</ul>
