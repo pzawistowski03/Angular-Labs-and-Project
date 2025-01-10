@@ -1,0 +1,15 @@
+<div>
+    <h1>Lista zadań</h1>
+    <a routerLink="/form">Dodaj nowy</a>
+    <ul>
+    @for (todo of todos; track $index) {
+        <li>
+            {{ todo.name }}
+            <button (click)="goToDetails(todo.id)">Edytuj</button>
+            <button (click)="deleteTodo(todo.id)">Usuń</button>
+          </li>
+    }
+    </ul>
+    <button (click)="previousPage()">Poprzednia</button>
+    <button (click)="nextPage()">Następna</button>
+  </div>

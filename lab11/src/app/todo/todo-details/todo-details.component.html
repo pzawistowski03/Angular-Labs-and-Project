@@ -1,0 +1,9 @@
+@if(todo) {
+    <div>
+        <h1>{{ todo.name }}</h1>
+        <p>Status: {{ todo.isComplete ? 'Ukończone' : 'Nieukończone' }}</p>
+        <button (click)="goToEdit(todo.id)">Edytuj</button>
+        <button (click)="deleteTodo()">Usuń</button>
+        <a routerLink="/list">Wróć</a>
+    </div>
+}
