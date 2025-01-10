@@ -10,7 +10,7 @@ export const BOOK_ROUTES: Routes = [
         title: "Book List"
     },
     {
-        path: ":id/form",
+        path: ":id/form",   
         component: BookFormComponent,
         title: "Edit book"
     },
