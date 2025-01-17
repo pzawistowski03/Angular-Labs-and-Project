@@ -45,7 +45,7 @@ export class AuthService {
   private loadStatus(): void {
     const status = localStorage.getItem("isLoggedIn")
     if (status) {
-      this.isLoggedInStatus = JSON.parse(status)
+      this.isLoggedInStatus = JSON.parse(status);
     }
   }
 }
