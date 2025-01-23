@@ -1,0 +1,77 @@
+<form
+  [formGroup]="loginForm"
+  class="max-w-md mx-auto w-full"
+  (ngSubmit)="onSubmit()"
+>
+  <div class="relative z-0 w-full mb-5 group">
+    <input
+      [ngClass]="{
+        'border-red-500 focus:border-red-500': isFieldInvalid('email')
+      }"
+      type="email"
+      name="email"
+      id="email"
+      class="block py-2.5 px-0 w-full md:text-lg text-sm text-white bg-transparent border-0 border-b-2 border-slate-50 appearance-none focus:outline-none focus:ring-0 focus:border-slate-50 peer"
+      placeholder=" "
+      formControlName="email"
+    />
+    <label
+      [ngClass]="{
+        'text-red-600 peer-focus:text-red-600': isFieldInvalid('email'),
+        'text-white': !isFieldInvalid('email')
+      }"
+      class="peer-focus:font-medium text-white md:text-lg absolute text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
+      for="email"
+      >Email address</label
+    >
+    @if(emailIsInvalid) {
+    <div
+      id="standard_error_help"
+      class="mt-2 w-full text-xs text-red-600 dark:text-red-400"
+    >
+      {{ emailErrors }}
+    </div>
+    }
+  </div>
+  <div class="relative z-0 w-full mb-5 group">
+    <input
+      [ngClass]="{
+        'border-red-500 focus:border-red-500': isFieldInvalid('password')
+      }"
+      type="password"
+      name="password"
+      id="password"
+      class="block py-2.5 px-0 w-full text-sm md:text-lg text-white 0 bg-transparent border-0 border-b-2 border-slate-50 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-slate-50 peer"
+      placeholder=" "
+      formControlName="password"
+    />
+    <label
+      [ngClass]="{
+        'text-red-600 peer-focus:text-red-600': isFieldInvalid('password'),
+        'text-white': !isFieldInvalid('password')
+      }"
+      class="peer-focus:font-medium text-white md:text-lg absolute text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
+      for="password"
+      >Password</label
+    >
+    @if(passwordIsInvalid) {
+    <div
+      id="standard_error_help"
+      class="mt-2 w-full text-xs text-red-600 dark:text-red-400"
+    >
+      {{ passwordErrors }}
+    </div>
+    } @if(error$ | async; as error ) {
+    <div
+      id="standard_error_help"
+      class="mt-2 w-full text-xs text-red-600 dark:text-red-400"
+    >
+      {{ error }}
+    </div>
+    }
+  </div>
+
+  <div class="flex justify-center items-center">
+    <app-form-button [disabled]="loginForm.invalid"> Sign Up </app-form-button>
+  </div>
+</form>

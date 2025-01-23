@@ -1,0 +1,12 @@
+<div
+  class="w-full mx-auto overflow-hidden bg-white-100 rounded-lg bg-clip-padding backdrop-filter backdrop-blur-2xl bg-opacity-10 shadow-2xl"
+>
+  <div
+    [ngClass]="
+      additionalStyles +
+      ' rounded-md p-4 sm:p-6 md:p-8 flex flex-col gap-4 justify-center items-center'
+    "
+  >
+    <ng-content />
+  </div>
+</div>

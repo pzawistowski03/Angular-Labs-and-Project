@@ -1,0 +1,24 @@
+<div class="min-h-screen flex flex-col">
+  <app-navbar />
+
+  <main class="grow flex items-center justify-center">
+    <div
+      class="h-full flex flex-col gap-16 justify-center mx-auto max-w-xl xl:w-1/3 px-4 py-6 sm:px-6 lg:px-8"
+    >
+      <app-card borderClass="border-gradient-primary">
+        <app-login-form class="w-full" />
+      </app-card>
+      <app-card additionalStyles="border-gradient-tertiary flex">
+        <div class="text-center text-white font-bold sm:text-2xl text-lg">
+          <span> Don't have an account? </span>
+        </div>
+        <app-button
+          additionalStyles="bg-gradient-secondary hover:bg-hover-gradient-secondary"
+          [routerLink]="'/signup'"
+        >
+          Sign up
+        </app-button>
+      </app-card>
+    </div>
+  </main>
+</div>

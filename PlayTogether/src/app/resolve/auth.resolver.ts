@@ -1,0 +1,29 @@
+import { inject } from '@angular/core';
+import { ResolveFn } from '@angular/router';
+import { select, Store } from '@ngrx/store';
+import * as AuthActions from '../store/auth/auth.actions';
+import { UserCredentials } from '../features/dto/auth.model';
+import { selectUser } from '../store/auth/auth.selector';
+import { catchError, map, of, take } from 'rxjs';
+export const authResolver: ResolveFn<UserCredentials | null> = (
+  route,
+  state
+) => {
+  const store = inject(Store);
+  store.dispatch(AuthActions.getUser());
+
+  return store.pipe(
+    select(selectUser),
+    take(1),
+    map((user) => {
+      if (user) {
+        return user;
+      }
+
+      return null;
+    }),
+    catchError(() => {
+      return of(null);
+    })
+  );
+};
