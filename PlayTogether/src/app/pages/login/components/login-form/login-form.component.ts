@@ -1,4 +1,3 @@
-import { AsyncPipe, NgClass } from '@angular/common';
 import { Component } from '@angular/core';
 import {
   FormControl,
@@ -11,6 +10,7 @@ import { FormButtonComponent } from '../../../../shared/components/form-button/f
 import { Store } from '@ngrx/store';
 import { selectError } from '../../../../store/auth/auth.selector';
 import { Observable } from 'rxjs';
+import { AsyncPipe, NgClass } from '@angular/common';
 
 interface LoginForm {
   readonly email: FormControl<string | null>;
@@ -20,7 +20,7 @@ interface LoginForm {
 @Component({
   selector: 'app-login-form',
   standalone: true,
-  imports: [NgClass, ReactiveFormsModule, FormButtonComponent, AsyncPipe],
+  imports: [NgClass, FormButtonComponent, AsyncPipe, ReactiveFormsModule],
   templateUrl: './login-form.component.html',
   styleUrl: './login-form.component.scss',
 })

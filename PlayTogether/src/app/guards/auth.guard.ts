@@ -3,6 +3,7 @@ import { inject } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { selectToken } from '../store/auth/auth.selector';
 import { map, take } from 'rxjs';
+import { AppState } from '../store/auth';
 
 export const authGuard: CanActivateFn & CanActivateChildFn = () => {
   const router = inject(Router);
