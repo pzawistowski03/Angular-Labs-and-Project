@@ -6,7 +6,7 @@ import { map, take } from 'rxjs';
 
 export const authGuard: CanActivateFn & CanActivateChildFn = () => {
   const router = inject(Router);
-  const store = inject(Store);
+  const store = inject(Store<AppState>);
 
   return store.select(selectToken).pipe(
     take(1),

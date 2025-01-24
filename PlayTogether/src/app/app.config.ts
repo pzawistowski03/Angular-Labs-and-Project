@@ -17,14 +17,15 @@ import { authInterceptor } from './interceptor/auth.interceptor';
 import { provideAnimations } from '@angular/platform-browser/animations';
 
 import { provideToastr } from 'ngx-toastr';
+import { AppState, reducers } from './store/auth';
 
 export function localStorageSyncReducer(
-  reducer: ActionReducer<any>
-): ActionReducer<any> {
+  reducer: ActionReducer<AppState>
+): ActionReducer<AppState> {
   return localStorageSync({
     keys: [
       {
-        auth: ['token'], // Synchronizujemy tylko `auth.token`
+        auth: ['token'],
       },
     ],
     rehydrate: true,
@@ -35,16 +36,10 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
-    provideStore(),
     provideHttpClient(withInterceptors([authInterceptor])),
-    provideStore(
-      {
-        auth: authReducer,
-      },
-      {
-        metaReducers: [localStorageSyncReducer],
-      }
-    ),
+    provideStore(reducers, {
+      metaReducers: [localStorageSyncReducer],
+    }),
     provideEffects([AuthEffects]),
     provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
     provideAnimations(),

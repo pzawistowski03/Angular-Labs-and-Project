@@ -5,11 +5,9 @@ import * as AuthActions from '../store/auth/auth.actions';
 import { UserCredentials } from '../features/dto/auth.model';
 import { selectUser } from '../store/auth/auth.selector';
 import { catchError, map, of, take } from 'rxjs';
-export const authResolver: ResolveFn<UserCredentials | null> = (
-  route,
-  state
-) => {
-  const store = inject(Store);
+import { AppState } from '../store/auth';
+export const authResolver: ResolveFn<UserCredentials | null> = () => {
+  const store = inject(Store<AppState>);
   store.dispatch(AuthActions.getUser());
 
   return store.pipe(
