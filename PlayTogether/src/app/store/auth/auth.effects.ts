@@ -76,12 +76,40 @@ export class AuthEffects {
     )
   );
 
+  public updateUser$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(AuthActions.updateUser),
+      mergeMap((action) =>
+        this.authService.updateUser(action.credentials).pipe(
+          map((response) => {
+            this.toastr.success('Successfully updated');
+
+            return AuthActions.updateUserSuccess({
+              user: response,
+            });
+          }),
+          catchError((error) => {
+            this.toastr.error(error.error.message);
+
+            return of(
+              AuthActions.updateUserFailue({
+                error: error.error.message as string,
+              })
+            );
+          })
+        )
+      )
+    )
+  );
+
   public register$ = createEffect(() =>
     this.actions$.pipe(
       ofType(AuthActions.register),
       mergeMap((action) =>
         this.authService.register(action.credentials).pipe(
           map((response) => {
+            this.toastr.success('Successfully registered');
+
             return AuthActions.registerSuccess({
               token: response.token,
               user: response.user,

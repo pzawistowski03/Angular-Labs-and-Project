@@ -5,11 +5,10 @@ import { selectToken, selectUser } from '../../../store/auth/auth.selector';
 import { Observable, map, take } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 @Component({
-  selector: 'app-navbar',
-  standalone: true,
-  imports: [LogoComponent, AsyncPipe],
-  templateUrl: './navbar.component.html',
-  styleUrl: './navbar.component.scss',
+    selector: 'app-navbar',
+    imports: [LogoComponent, AsyncPipe],
+    templateUrl: './navbar.component.html',
+    styleUrl: './navbar.component.scss'
 })
 export class NavbarComponent {
   protected isAuthenticated$: Observable<boolean>;

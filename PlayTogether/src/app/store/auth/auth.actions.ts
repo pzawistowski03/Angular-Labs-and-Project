@@ -46,4 +46,19 @@ export const registerFailure = createAction(
   props<{ error: string }>()
 );
 
+export const updateUser = createAction(
+  '[User] Update',
+  props<{ credentials: RegisterRequestDto }>()
+);
+
+export const updateUserFailue = createAction(
+  '[User] Update failure',
+  props<{ error: string }>()
+);
+
+export const updateUserSuccess = createAction(
+  '[User] Register Success',
+  props<{ user: UserCredentials }>()
+);
+
 export const logout = createAction('[Auth] Logout');

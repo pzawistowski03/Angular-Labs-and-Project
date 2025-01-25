@@ -6,7 +6,8 @@
   <div class="relative z-0 w-full mb-5 group">
     <input
       [ngClass]="{
-        'border-red-500 focus:border-red-500': isFieldInvalid('email')
+        'border-red-500 focus:border-red-500': isFieldInvalid('email'),
+        'border-slate-50': !isFieldInvalid('email')
       }"
       type="email"
       name="email"
@@ -36,7 +37,8 @@
   <div class="relative z-0 w-full mb-5 group">
     <input
       [ngClass]="{
-        'border-red-500 focus:border-red-500': isFieldInvalid('password')
+        'border-red-500 focus:border-red-500': isFieldInvalid('password'),
+        'border-slate-50': !isFieldInvalid('password')
       }"
       type="password"
       name="password"

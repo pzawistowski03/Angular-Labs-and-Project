@@ -1,18 +1,20 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import {
   FormControl,
   FormGroup,
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import * as AuthActions from '../../../../store/auth/auth.actions';
-import { confirmPassword } from '../../../../shared/validators/confirm-password.validator';
-import { FormButtonComponent } from '../../../../shared/components/form-button/form-button.component';
-import { AsyncPipe, NgClass } from '@angular/common';
+import { FormButtonComponent } from '../form-button/form-button.component';
+import { NgClass } from '@angular/common';
+import { Subscription } from 'rxjs';
 import { Store } from '@ngrx/store';
-import { selectError } from '../../../../store/auth/auth.selector';
-import { Observable } from 'rxjs';
-interface SignupForm {
+import { AppState } from '../../../store/auth';
+import { selectError, selectUser } from '../../../store/auth/auth.selector';
+import { confirmPassword } from '../../validators/confirm-password.validator';
+import * as AuthActions from '../../../store/auth/auth.actions';
+import { UserCredentials } from '../../../features/dto/auth.model';
+interface UserForm {
   readonly firstName: FormControl<string | null>;
   readonly lastName: FormControl<string | null>;
   readonly username: FormControl<string | null>;
@@ -26,20 +28,45 @@ interface PasswordsForm {
 }
 
 @Component({
-  selector: 'app-signup-form',
-  standalone: true,
-  imports: [ReactiveFormsModule, FormButtonComponent, NgClass, AsyncPipe],
-  templateUrl: './signup-form.component.html',
-  styleUrl: './signup-form.component.scss',
+  selector: 'app-user-form',
+  imports: [ReactiveFormsModule, FormButtonComponent, NgClass],
+  templateUrl: './user-form.component.html',
+  styleUrl: './user-form.component.scss',
 })
-export class SignupFormComponent {
-  protected error$: Observable<string | null>;
+export class UserFormComponent implements OnInit, OnDestroy {
+  protected error: string | null = null;
+  protected user: UserCredentials | null = null;
+  private sub!: Subscription;
 
-  public constructor(private store: Store) {
-    this.error$ = this.store.select(selectError);
+  public constructor(private store: Store<AppState>) {}
+
+  public ngOnInit(): void {
+    this.store.select(selectError).subscribe((error) => {
+      this.error = error;
+    });
+
+    this.store.select(selectUser).subscribe((user) => {
+      this.user = user;
+      if (user) {
+        this.userForm.patchValue({
+          firstName: user.firstName,
+          lastName: user.lastName,
+          username: user.username,
+          email: user.email,
+          passwordGroup: {
+            password: '',
+            confirmPassword: '',
+          },
+        });
+      }
+    });
   }
 
-  protected signupForm: FormGroup<SignupForm> = new FormGroup<SignupForm>({
+  public ngOnDestroy(): void {
+    this.sub.unsubscribe();
+  }
+
+  protected userForm: FormGroup<UserForm> = new FormGroup<UserForm>({
     firstName: new FormControl('', {
       validators: [
         Validators.required,
@@ -95,7 +122,7 @@ export class SignupFormComponent {
   }
 
   protected get firstNameErrors(): string | null {
-    const firstNameControl = this.signupForm.controls.firstName;
+    const firstNameControl = this.userForm.controls.firstName;
     if (firstNameControl.errors) {
       if (firstNameControl.errors['required']) {
         return 'First name is required.';
@@ -119,7 +146,7 @@ export class SignupFormComponent {
   }
 
   protected get lastNameErrors(): string | null {
-    const lastNameControl = this.signupForm.controls.lastName;
+    const lastNameControl = this.userForm.controls.lastName;
     if (lastNameControl.errors) {
       if (lastNameControl.errors['required']) {
         return 'Last name is required.';
@@ -143,7 +170,7 @@ export class SignupFormComponent {
   }
 
   protected get usernameErrors(): string | null {
-    const usernameControl = this.signupForm.controls.username;
+    const usernameControl = this.userForm.controls.username;
     if (usernameControl.errors) {
       if (usernameControl.errors['required']) {
         return 'Username is required.';
@@ -167,7 +194,7 @@ export class SignupFormComponent {
   }
 
   protected get emailErrors(): string | null {
-    const emailCotnrol = this.signupForm.controls.email;
+    const emailCotnrol = this.userForm.controls.email;
     if (emailCotnrol.errors) {
       if (emailCotnrol.errors['required']) {
         return 'Email is required.';
@@ -185,8 +212,7 @@ export class SignupFormComponent {
   }
 
   protected get passwordErrors(): string | null {
-    const passwordErrors =
-      this.signupForm.controls.passwordGroup.get('password');
+    const passwordErrors = this.userForm.controls.passwordGroup.get('password');
     if (passwordErrors?.errors) {
       if (passwordErrors.errors['required']) {
         return 'Password is required.';
@@ -208,7 +234,7 @@ export class SignupFormComponent {
 
   protected get confirmPasswordErrors(): string | null {
     const confirmPasswordErrors =
-      this.signupForm.controls.passwordGroup.get('confirmPassword');
+      this.userForm.controls.passwordGroup.get('confirmPassword');
     if (confirmPasswordErrors?.errors) {
       if (confirmPasswordErrors.errors['required']) {
         return 'Password is required.';
@@ -227,24 +253,40 @@ export class SignupFormComponent {
     return null;
   }
 
+  // podmień wysyłanie hasła
   protected onSubmit(): void {
-    if (this.signupForm.valid) {
-      this.store.dispatch(
-        AuthActions.register({
-          credentials: {
-            firstName: this.signupForm.value.firstName!,
-            lastName: this.signupForm.value.lastName!,
-            username: this.signupForm.value.username!,
-            email: this.signupForm.value.email!,
-            password: this.signupForm.value.passwordGroup?.password as string,
-          },
-        })
-      );
+    if (this.userForm.valid) {
+      console.log(this.user);
+      if (this.user) {
+        this.store.dispatch(
+          AuthActions.updateUser({
+            credentials: {
+              firstName: this.userForm.value.firstName!,
+              lastName: this.userForm.value.lastName!,
+              username: this.userForm.value.username!,
+              email: this.userForm.value.email!,
+              password: this.userForm.value.passwordGroup?.password as string,
+            },
+          })
+        );
+      } else {
+        this.store.dispatch(
+          AuthActions.register({
+            credentials: {
+              firstName: this.userForm.value.firstName!,
+              lastName: this.userForm.value.lastName!,
+              username: this.userForm.value.username!,
+              email: this.userForm.value.email!,
+              password: this.userForm.value.passwordGroup?.password as string,
+            },
+          })
+        );
+      }
     }
   }
 
   protected isFieldInvalid(fieldName: string): boolean {
-    const field = this.signupForm.get(fieldName);
+    const field = this.userForm.get(fieldName);
 
     return !!field && field.touched && field.invalid && field.dirty;
   }

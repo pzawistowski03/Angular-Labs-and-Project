@@ -19,7 +19,6 @@ interface LoginForm {
 
 @Component({
   selector: 'app-login-form',
-  standalone: true,
   imports: [NgClass, FormButtonComponent, AsyncPipe, ReactiveFormsModule],
   templateUrl: './login-form.component.html',
   styleUrl: './login-form.component.scss',

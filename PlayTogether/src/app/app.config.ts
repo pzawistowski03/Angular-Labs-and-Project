@@ -43,6 +43,10 @@ export const appConfig: ApplicationConfig = {
     provideEffects([AuthEffects]),
     provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
     provideAnimations(),
-    provideToastr(),
+    provideToastr({
+      progressBar: true,
+      preventDuplicates: true,
+      maxOpened: 3,
+    }),
   ],
 };

@@ -2,12 +2,11 @@ import { Component } from '@angular/core';
 import { CardComponent } from '../../shared/components/card/card.component';
 import { LogoComponent } from '../../shared/components/logo/logo.component';
 import { ButtonComponent } from '../../shared/components/button/button.component';
-import { SignupFormComponent } from './components/signup-form/signup-form.component';
+import { UserFormComponent } from '../../shared/components/user-form/user-form.component';
 
 @Component({
   selector: 'app-signup',
-  standalone: true,
-  imports: [CardComponent, LogoComponent, ButtonComponent, SignupFormComponent],
+  imports: [CardComponent, LogoComponent, ButtonComponent, UserFormComponent],
   templateUrl: './signup.component.html',
   styleUrl: './signup.component.scss',
 })

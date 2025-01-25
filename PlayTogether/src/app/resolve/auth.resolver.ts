@@ -7,6 +7,7 @@ import { selectUser } from '../store/auth/auth.selector';
 import { catchError, map, of, take } from 'rxjs';
 import { AppState } from '../store/auth';
 export const authResolver: ResolveFn<UserCredentials | null> = () => {
+  // zaktualizuj auth.resolver, że jak token jest nieważny, ogólnie jak jest nicht gut to żeby usuwało token i wywalało do strony głównej
   const store = inject(Store<AppState>);
   store.dispatch(AuthActions.getUser());
 

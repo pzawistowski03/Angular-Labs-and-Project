@@ -1,5 +1,5 @@
 <form
-  [formGroup]="signupForm"
+  [formGroup]="userForm"
   class="max-w-md mx-auto w-full"
   (ngSubmit)="onSubmit()"
 >
@@ -10,7 +10,8 @@
         name="first_name"
         id="first_name"
         [ngClass]="{
-          'border-red-500 focus:border-red-500': isFieldInvalid('firstName')
+          'border-red-500 focus:border-red-500': isFieldInvalid('firstName'),
+          'border-slate-50': !isFieldInvalid('firstName')
         }"
         class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-slate-50 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-slate-50 peer"
         placeholder=" "
@@ -41,7 +42,8 @@
         name="last_name"
         id="last_name"
         [ngClass]="{
-          'border-red-500 focus:border-red-500': isFieldInvalid('lastName')
+          'border-red-500 focus:border-red-500': isFieldInvalid('lastName'),
+          'border-slate-50': !isFieldInvalid('lastName')
         }"
         class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-slate-50 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-slate-50 peer"
         placeholder=" "
@@ -69,7 +71,8 @@
   <div class="relative z-0 w-full mb-5 group">
     <input
       [ngClass]="{
-        'border-red-500 focus:border-red-500': isFieldInvalid('username')
+        'border-red-500 focus:border-red-500': isFieldInvalid('username'),
+        'border-slate-50': !isFieldInvalid('username')
       }"
       type="text"
       name="username"
@@ -99,7 +102,8 @@
   <div class="relative z-0 w-full mb-5 group">
     <input
       [ngClass]="{
-        'border-red-500 focus:border-red-500': isFieldInvalid('email')
+        'border-red-500 focus:border-red-500': isFieldInvalid('email'),
+        'border-slate-50': !isFieldInvalid('email')
       }"
       type="email"
       name="email"
@@ -131,7 +135,8 @@
       [ngClass]="{
         'border-red-500 focus:border-red-500': isFieldInvalid(
           'passwordGroup.password'
-        )
+        ),
+        'border-slate-50': !isFieldInvalid('passwordGroup.password')
       }"
       type="password"
       name="password"
@@ -165,7 +170,8 @@
       [ngClass]="{
         'border-red-500 focus:border-red-500': isFieldInvalid(
           'passwordGroup.confirmPassword'
-        )
+        ),
+        'border-slate-50': !isFieldInvalid('passwordGroup.confirmPassword')
       }"
       type="password"
       name="confirm_password"
@@ -192,7 +198,7 @@
     >
       {{ confirmPasswordErrors }}
     </div>
-    } @if(error$ | async; as error ) {
+    } @if(error) {
     <div
       id="standard_error_help"
       class="mt-2 w-full text-xs text-red-600 dark:text-red-400"
@@ -203,6 +209,8 @@
   </div>
 
   <div class="flex justify-center items-center">
-    <app-form-button [disabled]="signupForm.invalid"> Sign Up </app-form-button>
+    <app-form-button [disabled]="userForm.invalid">
+      Update profile
+    </app-form-button>
   </div>
 </form>

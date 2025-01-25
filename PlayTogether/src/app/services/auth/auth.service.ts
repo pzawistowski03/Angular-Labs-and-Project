@@ -8,6 +8,7 @@ import {
   UserCredentials,
 } from '../../features/dto/auth.model';
 import { Store } from '@ngrx/store';
+import { AppState } from '../../store/auth';
 
 @Injectable({
   providedIn: 'root',
@@ -15,7 +16,10 @@ import { Store } from '@ngrx/store';
 export class AuthService {
   private baseUrl = 'http://localhost:8080/api/v1/auth';
 
-  public constructor(private http: HttpClient, private store: Store) {}
+  public constructor(
+    private http: HttpClient,
+    private store: Store<AppState>
+  ) {}
 
   public login(credentials: LoginRequestDto): Observable<AuthUser> {
     return this.http.post<AuthUser>(`${this.baseUrl}/authenticate`, {
@@ -31,5 +35,13 @@ export class AuthService {
 
   public getUserByToken(): Observable<UserCredentials> {
     return this.http.get<UserCredentials>(`${this.baseUrl}/user`);
+  }
+
+  public updateUser(
+    credentials: RegisterRequestDto
+  ): Observable<UserCredentials> {
+    return this.http.patch<UserCredentials>(this.baseUrl, {
+      ...credentials,
+    });
   }
 }

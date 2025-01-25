@@ -30,5 +30,13 @@ export const authReducer = createReducer(
   on(AuthActions.userSuccess, (state, { user }) => ({
     ...state,
     user,
+  })),
+  on(AuthActions.updateUserSuccess, (state, { user }) => ({
+    ...state,
+    user,
+  })),
+  on(AuthActions.updateUserFailue, (state, { error }) => ({
+    ...state,
+    error,
   }))
 );
