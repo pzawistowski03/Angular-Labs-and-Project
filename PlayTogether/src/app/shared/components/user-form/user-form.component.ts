@@ -6,14 +6,15 @@ import {
   Validators,
 } from '@angular/forms';
 import { FormButtonComponent } from '../form-button/form-button.component';
-import { NgClass } from '@angular/common';
-import { Subscription } from 'rxjs';
+import { AsyncPipe, NgClass } from '@angular/common';
+import { Observable, Subscription } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../../store/auth';
 import { selectError, selectUser } from '../../../store/auth/auth.selector';
 import { confirmPassword } from '../../validators/confirm-password.validator';
 import * as AuthActions from '../../../store/auth/auth.actions';
 import { UserCredentials } from '../../../features/dto/auth.model';
+
 interface UserForm {
   readonly firstName: FormControl<string | null>;
   readonly lastName: FormControl<string | null>;
@@ -29,23 +30,21 @@ interface PasswordsForm {
 
 @Component({
   selector: 'app-user-form',
-  imports: [ReactiveFormsModule, FormButtonComponent, NgClass],
+  imports: [ReactiveFormsModule, FormButtonComponent, NgClass, AsyncPipe],
   templateUrl: './user-form.component.html',
   styleUrl: './user-form.component.scss',
 })
 export class UserFormComponent implements OnInit, OnDestroy {
-  protected error: string | null = null;
+  protected error$!: Observable<string | null>;
   protected user: UserCredentials | null = null;
-  private sub!: Subscription;
+  private userSubscription!: Subscription;
 
   public constructor(private store: Store<AppState>) {}
 
   public ngOnInit(): void {
-    this.store.select(selectError).subscribe((error) => {
-      this.error = error;
-    });
+    this.error$ = this.store.select(selectError);
 
-    this.store.select(selectUser).subscribe((user) => {
+    this.userSubscription = this.store.select(selectUser).subscribe((user) => {
       this.user = user;
       if (user) {
         this.userForm.patchValue({
@@ -63,7 +62,7 @@ export class UserFormComponent implements OnInit, OnDestroy {
   }
 
   public ngOnDestroy(): void {
-    this.sub.unsubscribe();
+    this.userSubscription.unsubscribe();
   }
 
   protected userForm: FormGroup<UserForm> = new FormGroup<UserForm>({
@@ -253,10 +252,8 @@ export class UserFormComponent implements OnInit, OnDestroy {
     return null;
   }
 
-  // podmień wysyłanie hasła
   protected onSubmit(): void {
     if (this.userForm.valid) {
-      console.log(this.user);
       if (this.user) {
         this.store.dispatch(
           AuthActions.updateUser({
@@ -269,6 +266,7 @@ export class UserFormComponent implements OnInit, OnDestroy {
             },
           })
         );
+        this.userForm.reset();
       } else {
         this.store.dispatch(
           AuthActions.register({

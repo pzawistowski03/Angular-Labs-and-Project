@@ -2,7 +2,15 @@ import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { AuthService } from '../../services/auth/auth.service';
 import * as AuthActions from './auth.actions';
-import { catchError, map, mergeMap, of, tap } from 'rxjs';
+import {
+  catchError,
+  concatMap,
+  exhaustMap,
+  map,
+  of,
+  switchMap,
+  tap,
+} from 'rxjs';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 
@@ -19,7 +27,7 @@ export class AuthEffects {
   public login$ = createEffect(() =>
     this.actions$.pipe(
       ofType(AuthActions.login),
-      mergeMap((action) =>
+      exhaustMap((action) =>
         this.authService.login(action.credentials).pipe(
           map((response) => {
             this.toastr.success('Successfully logged in');
@@ -43,6 +51,33 @@ export class AuthEffects {
     )
   );
 
+  public register$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(AuthActions.register),
+      exhaustMap((action) =>
+        this.authService.register(action.credentials).pipe(
+          map((response) => {
+            this.toastr.success('Successfully registered');
+
+            return AuthActions.registerSuccess({
+              token: response.token,
+              user: response.user,
+            });
+          }),
+          catchError((error) => {
+            this.toastr.error(error.error.message);
+
+            return of(
+              AuthActions.registerFailure({
+                error: error.error.message as string,
+              })
+            );
+          })
+        )
+      )
+    )
+  );
+
   public navigateOnLoginSuccess$ = createEffect(
     () =>
       this.actions$.pipe(
@@ -57,7 +92,7 @@ export class AuthEffects {
   public getUser$ = createEffect(() =>
     this.actions$.pipe(
       ofType(AuthActions.getUser),
-      mergeMap(() =>
+      switchMap(() =>
         this.authService.getUserByToken().pipe(
           map((response) => {
             return AuthActions.userSuccess({
@@ -79,7 +114,7 @@ export class AuthEffects {
   public updateUser$ = createEffect(() =>
     this.actions$.pipe(
       ofType(AuthActions.updateUser),
-      mergeMap((action) =>
+      concatMap((action) =>
         this.authService.updateUser(action.credentials).pipe(
           map((response) => {
             this.toastr.success('Successfully updated');
@@ -102,30 +137,40 @@ export class AuthEffects {
     )
   );
 
-  public register$ = createEffect(() =>
+  public deleteUser$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(AuthActions.register),
-      mergeMap((action) =>
-        this.authService.register(action.credentials).pipe(
-          map((response) => {
-            this.toastr.success('Successfully registered');
+      ofType(AuthActions.deleteUser),
+      switchMap((action) => {
+        return this.authService.deleteUser(action.token).pipe(
+          map(() => {
+            this.toastr.success('Successfully deleted');
 
-            return AuthActions.registerSuccess({
-              token: response.token,
-              user: response.user,
-            });
+            return AuthActions.deleteUserSuccess();
           }),
-          catchError((error) => {
-            this.toastr.error(error.error.message);
+          catchError(() => {
+            this.toastr.error('Something went wrong');
 
             return of(
-              AuthActions.registerFailure({
-                error: error.error.message as string,
+              AuthActions.deleteUserFailure({
+                error: 'Something went wrong',
               })
             );
           })
-        )
-      )
+        );
+      })
     )
+  );
+
+  public logout$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(AuthActions.logout, AuthActions.deleteUserSuccess),
+        tap(() => {
+          this.toastr.success('Successfully logout');
+
+          return this.router.navigate(['/login']);
+        })
+      ),
+    { dispatch: false }
   );
 }

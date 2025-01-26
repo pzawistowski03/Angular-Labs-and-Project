@@ -64,6 +64,13 @@
             >{{ username$ | async }}</a
           >
         </li>
+        <li
+          class="md:p-2 rounded-lg transition bg-transparent hover:bg-black/15 hover:text-slate-50 cursor-pointer hover:shadow-md grow"
+        >
+          <button (click)="onClick()">
+            {{ "Logout" }}
+          </button>
+        </li>
       </ul>
     </div>
   </div>

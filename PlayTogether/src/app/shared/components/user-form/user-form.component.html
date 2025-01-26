@@ -198,7 +198,7 @@
     >
       {{ confirmPasswordErrors }}
     </div>
-    } @if(error) {
+    } @if(error$ | async; as error) {
     <div
       id="standard_error_help"
       class="mt-2 w-full text-xs text-red-600 dark:text-red-400"
@@ -210,7 +210,7 @@
 
   <div class="flex justify-center items-center">
     <app-form-button [disabled]="userForm.invalid">
-      Update profile
+      {{ user ? "Update profile" : "Sign up" }}
     </app-form-button>
   </div>
 </form>

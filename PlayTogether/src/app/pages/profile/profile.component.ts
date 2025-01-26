@@ -1,11 +1,19 @@
 import { Component } from '@angular/core';
 import { UserFormComponent } from '../../shared/components/user-form/user-form.component';
 import { CardComponent } from '../../shared/components/card/card.component';
+import { DeleteUserComponent } from './components/delete-user/delete-user.component';
 
 @Component({
   selector: 'app-profile',
-  imports: [UserFormComponent, CardComponent],
+  imports: [UserFormComponent, CardComponent, DeleteUserComponent],
   templateUrl: './profile.component.html',
   styleUrl: './profile.component.scss',
+  styles: [
+    `
+      :host {
+        flex: 1;
+      }
+    `,
+  ],
 })
 export class ProfileComponent {}

@@ -57,8 +57,20 @@ export const updateUserFailue = createAction(
 );
 
 export const updateUserSuccess = createAction(
-  '[User] Register Success',
+  '[User] Update Success',
   props<{ user: UserCredentials }>()
+);
+
+export const deleteUser = createAction(
+  '[User] Delete',
+  props<{ token: string }>()
+);
+
+export const deleteUserSuccess = createAction('[User] Delete success');
+
+export const deleteUserFailure = createAction(
+  '[User] Delete failure',
+  props<{ error: string }>()
 );
 
 export const logout = createAction('[Auth] Logout');
