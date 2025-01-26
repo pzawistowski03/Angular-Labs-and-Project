@@ -18,6 +18,7 @@ import { provideAnimations } from '@angular/platform-browser/animations';
 
 import { provideToastr } from 'ngx-toastr';
 import { AppState, reducers } from './store/auth';
+import { PostEffects } from './store/post/post.effects';
 
 export function localStorageSyncReducer(
   reducer: ActionReducer<AppState>
@@ -40,7 +41,7 @@ export const appConfig: ApplicationConfig = {
     provideStore(reducers, {
       metaReducers: [localStorageSyncReducer],
     }),
-    provideEffects([AuthEffects]),
+    provideEffects([AuthEffects, PostEffects]),
     provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() }),
     provideAnimations(),
     provideToastr({

@@ -7,8 +7,6 @@ import {
   RegisterRequestDto,
   UserCredentials,
 } from '../../features/dto/auth.model';
-import { Store } from '@ngrx/store';
-import { AppState } from '../../store/auth';
 
 @Injectable({
   providedIn: 'root',
@@ -16,10 +14,7 @@ import { AppState } from '../../store/auth';
 export class AuthService {
   private baseUrl = 'http://localhost:8080/api/v1/auth';
 
-  public constructor(
-    private http: HttpClient,
-    private store: Store<AppState>
-  ) {}
+  public constructor(private http: HttpClient) {}
 
   public login(credentials: LoginRequestDto): Observable<AuthUser> {
     return this.http.post<AuthUser>(`${this.baseUrl}/authenticate`, {

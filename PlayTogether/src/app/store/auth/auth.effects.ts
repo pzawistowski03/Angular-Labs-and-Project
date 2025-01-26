@@ -100,6 +100,8 @@ export class AuthEffects {
             });
           }),
           catchError((error) => {
+            this.toastr.error('Something went wrong');
+
             return of(
               AuthActions.userFaliure({
                 error: error.error.message as string,

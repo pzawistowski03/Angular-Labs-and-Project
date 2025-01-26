@@ -20,14 +20,14 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
       }
 
       // tymczasowe
-      console.log('Wysłane zapytanie z nagłówkiem:', req);
+      // console.log('Wysłane zapytanie z nagłówkiem:', req);
 
       return next(req).pipe(
         tap((response) => {
-          console.log('Odpowiedź serwera:', response);
+          // console.log('Odpowiedź serwera:', response);
         }),
         catchError((error) => {
-          console.error('Błąd zapytania:', error);
+          // console.error('Błąd zapytania:', error);
 
           return of(error);
         })

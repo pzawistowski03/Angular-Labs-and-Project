@@ -17,3 +17,8 @@ export const selectError = createSelector(
   selectAuthState,
   (state) => state.error
 );
+
+export const selectUserLoading = createSelector(
+  selectAuthState,
+  (state) => state.isLoaded
+);

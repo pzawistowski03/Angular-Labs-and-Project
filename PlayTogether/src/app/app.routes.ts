@@ -9,6 +9,7 @@ import { guestGuard } from './guards/guest.guard';
 import { MainComponent } from './shared/components/main/main.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
 import { ProfileComponent } from './pages/profile/profile.component';
+import { postResolver } from './resolve/post/post.resolver';
 
 export const routes: Routes = [
   {
@@ -38,6 +39,9 @@ export const routes: Routes = [
       {
         path: 'dashboard',
         component: DashboardComponent,
+        // resolve: {
+        //   postResolver,
+        // },
       },
       {
         path: 'profile',

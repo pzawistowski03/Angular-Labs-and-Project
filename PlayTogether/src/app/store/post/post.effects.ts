@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
 import { catchError, map, mergeMap } from 'rxjs/operators';
@@ -9,10 +9,11 @@ import { ToastrService } from 'ngx-toastr';
 @Injectable()
 export class PostEffects {
   public constructor(
-    private actions$: Actions,
     private postService: PostService,
     private toastr: ToastrService
   ) {}
+
+  private actions$ = inject(Actions);
 
   public loadPosts$ = createEffect(() =>
     this.actions$.pipe(
