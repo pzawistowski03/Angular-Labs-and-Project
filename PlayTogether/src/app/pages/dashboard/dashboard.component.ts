@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 import { PostListComponent } from './components/post-list/post-list.component';
-import { CardComponent } from '../../shared/components/card/card.component';
 
 @Component({
   selector: 'app-dashboard',

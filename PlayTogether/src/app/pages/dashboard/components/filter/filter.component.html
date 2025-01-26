@@ -1,0 +1,37 @@
+<form
+  [formGroup]="filterForm"
+  (ngSubmit)="onFilter()"
+  class="flex flex-col gap-2 justify-between"
+>
+  <label class="flex justify-center items-center">
+    Title:
+    <input
+      formControlName="filterTitle"
+      type="text"
+      class="text-white bg-transparent border-0 border-b-2 border-slate-50 focus:outline-none focus:ring-0 focus:border-slate-50 peer"
+    />
+  </label>
+  <label class="flex justify-center items-center">
+    Microphone:
+    <input
+      formControlName="filterMicrophone"
+      type="checkbox"
+      class="text-black"
+    />
+  </label>
+  <div class="relative">
+    <select
+      formControlName="filterGame"
+      id="filterGame"
+      class="block w-full text-black px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm bg-white max-h-20 overflow-y-auto z-10"
+      size="3"
+    >
+      @for(game of games; track game.title) {
+      <option [value]="game.title">
+        {{ game.title }}
+      </option>
+      }
+    </select>
+  </div>
+  <app-form-button [disabled]="filterForm.invalid"> Filter</app-form-button>
+</form>

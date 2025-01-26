@@ -4,17 +4,25 @@
       class="text-center text-white font-bold sm:text-2xl text-lg px-2 w-full flex flex-col gap-4"
     >
       <div>Posts</div>
-      <div class="w-full">
-        <div class="text-start sm:text-xl text-md">
-          {{ "Filters:" }}
+      <div class="w-full flex gap-4 justify-between">
+        <div class="flex-1 flex flex-col justify-center">
+          <div class="sm:text-xl text-md">
+            {{ "Filters:" }}
+          </div>
+          <app-filter (filterChanged)="onFilterChanged($event)" />
         </div>
-        <div>Filtry</div>
+        <div class="flex-1 flex flex-col justify-center">
+          <div class="sm:text-xl text-md">
+            {{ "Sort:" }}
+          </div>
+          <app-sort (sortChanged)="onSortChanged($event)" />
+        </div>
       </div>
     </div>
   </app-card>
 
   <ul class="flex gap-8 flex-col justify-center">
-    @for(post of posts; track post.id; let idx = $index) {
+    @for(post of filteredAndSorted; track post.id; let idx = $index) {
     <li class="">
       <a [href]="'/posts/' + post.id" class="">
         <app-card

@@ -3,6 +3,7 @@ import { DashboardComponent } from '../pages/dashboard/dashboard.component';
 import { postResolver } from '../resolve/post/post.resolver';
 import { PostComponent } from '../pages/post/post/post.component';
 import { selectedPostResolver } from '../resolve/selectedPost/selected-post.resolver';
+import { gamesResolver } from '../resolve/games/games.resolver';
 
 export const POST_ROUTES: Routes = [
   {
@@ -10,6 +11,7 @@ export const POST_ROUTES: Routes = [
     component: DashboardComponent,
     resolve: {
       postResolver,
+      gamesResolver,
     },
   },
   {

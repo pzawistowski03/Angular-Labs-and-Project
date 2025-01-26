@@ -1,0 +1,47 @@
+<form
+  [formGroup]="sortForm"
+  (ngSubmit)="onSort()"
+  class="flex flex-col justify-between"
+>
+  <div class="flex gap-4 justify-between">
+    <ul class="sm:text-xl text-md">
+      <li>
+        <label>
+          <input
+            type="radio"
+            formControlName="sortCriteria"
+            value="createdAt"
+          />
+          {{ "Created At" }}
+        </label>
+      </li>
+      <li>
+        <label>
+          <input type="radio" formControlName="sortCriteria" value="age" />
+          {{ "Minimal age" }}
+        </label>
+      </li>
+      <li>
+        <label>
+          <input type="radio" formControlName="sortCriteria" value="title" />
+          {{ "Title" }}
+        </label>
+      </li>
+    </ul>
+    <ul class="sm:text-xl text-md">
+      <li>
+        <label>
+          <input type="radio" formControlName="sortOrder" value="asc" />
+          {{ "ASC" }}
+        </label>
+      </li>
+      <li>
+        <label>
+          <input type="radio" formControlName="sortOrder" value="desc" />
+          {{ "DESC" }}
+        </label>
+      </li>
+    </ul>
+  </div>
+  <app-form-button [disabled]="sortForm.invalid"> Sort </app-form-button>
+</form>

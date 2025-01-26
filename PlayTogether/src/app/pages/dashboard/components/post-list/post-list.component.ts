@@ -1,46 +1,37 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { Observable, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 import { Post } from '../../../../features/dto/post.model';
 import { AppState } from '../../../../store/auth';
 import { selectPosts } from '../../../../store/post/post.selector';
 import { DatePipe } from '@angular/common';
 import { CardComponent } from '../../../../shared/components/card/card.component';
-import {
-  FormControl,
-  FormGroup,
-  ReactiveFormsModule,
-  Validators,
-} from '@angular/forms';
-
-interface FilterSortForm {
-  readonly sortCriteria: FormControl<'createdAt' | 'age' | 'title' | null>;
-  readonly sortOrder: FormControl<'asc' | 'desc' | null>;
-  readonly filterTitle: FormControl<string | null>;
-  readonly filterMicrophone: FormControl<boolean | null>;
-  readonly filterGames: FormControl<string | null>;
-}
+import { SortComponent, SortValues } from '../sort/sort.component';
+import { FilterComponent, FilterValues } from '../filter/filter.component';
+import { PostService } from '../../../../services/post/post.service';
 
 @Component({
   selector: 'app-post-list',
-  imports: [CardComponent, DatePipe, ReactiveFormsModule],
+  imports: [CardComponent, DatePipe, SortComponent, FilterComponent],
   templateUrl: './post-list.component.html',
   styleUrl: './post-list.component.scss',
 })
 export class PostListComponent implements OnInit, OnDestroy {
   protected posts: Post[] = [];
-
   protected filteredAndSorted: Post[] = [];
-  protected posts$!: Observable<Post[]>;
   private sub!: Subscription;
-
-  public constructor(private store: Store<AppState>) {}
+  public constructor(
+    private store: Store<AppState>,
+    private postService: PostService
+  ) {}
 
   public ngOnInit(): void {
-    this.posts$ = this.store.select(selectPosts);
     this.sub = this.store.select(selectPosts).subscribe((res) => {
-      this.posts = res;
-      this.filteredAndSorted = [...res];
+      this.posts = res.map((post) => ({
+        ...post,
+        createdAt: new Date(post.createdAt),
+      }));
+      this.filteredAndSorted = [...this.posts];
     });
   }
 
@@ -48,14 +39,57 @@ export class PostListComponent implements OnInit, OnDestroy {
     this.sub.unsubscribe();
   }
 
-  protected filterSortForm: FormGroup<FilterSortForm> =
-    new FormGroup<FilterSortForm>({
-      sortCriteria: new FormControl('title'),
-      sortOrder: new FormControl('asc'),
-      filterTitle: new FormControl('', {
-        validators: [Validators.maxLength(50)],
-      }),
-      filterMicrophone: new FormControl(null),
-      filterGames: new FormControl(null),
-    });
+  protected onSortChanged(sortValues: SortValues): void {
+    this.applySort(sortValues);
+  }
+
+  protected onFilterChanged(filterValues: FilterValues): void {
+    console.log(filterValues);
+  }
+
+  private applySort(sortValues: SortValues): void {
+    const initalSortValues: SortValues = {
+      sortCriteria: 'createdAt',
+      sortOrder: 'asc',
+    };
+
+    const initialFilterValues: FilterValues = {
+      filterTitle: null,
+      filterGame: null,
+      filterMicrophone: null,
+    };
+    console.log(sortValues);
+    const sortedPosts = [...this.posts];
+
+    if (sortValues.sortCriteria === 'createdAt') {
+      sortedPosts.sort((a, b) =>
+        sortValues.sortOrder === 'asc'
+          ? a.createdAt.getTime() - b.createdAt.getTime()
+          : b.createdAt.getTime() - a.createdAt.getTime()
+      );
+      this.filteredAndSorted = sortedPosts;
+
+      return;
+    }
+
+    if (sortValues.sortCriteria === 'age') {
+      sortedPosts.sort((a, b) =>
+        sortValues.sortOrder === 'asc'
+          ? a.minimumAge - b.minimumAge
+          : b.minimumAge - a.minimumAge
+      );
+
+      this.filteredAndSorted = sortedPosts;
+
+      return;
+    }
+
+    sortedPosts.sort((a, b) =>
+      sortValues.sortOrder === 'asc'
+        ? a.title.localeCompare(b.title)
+        : b.title.localeCompare(a.title)
+    );
+
+    this.filteredAndSorted = sortedPosts;
+  }
 }
