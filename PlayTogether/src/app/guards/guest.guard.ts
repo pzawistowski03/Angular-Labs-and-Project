@@ -13,7 +13,7 @@ export const guestGuard: CanActivateFn = () => {
     take(1),
     map((token) => {
       if (token) {
-        router.navigate(['/dashboard']);
+        router.navigate(['/posts']);
 
         return false;
       }

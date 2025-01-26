@@ -1,0 +1,58 @@
+@if (post$ | async; as post) {
+<div class="h-[calc(100vh-72px)] relative flex flex-col justify-center">
+  <main class="max-h-full grow flex justify-center">
+    <div
+      class="h-full flex flex-col justify-center gap-8 mx-auto px-4 py-6 sm:px-6 lg:px-8 max-w-3xl xl:w-1/2"
+    >
+      <app-card additionalStyles="border-gradient-tertiary ">
+        <div class="w-full flex justify-between text-white flex-1">
+          <div>
+            {{ "Author: " + post.ownerUsername }}
+          </div>
+          <div>
+            {{ post.createdAt | date : "yyyy-MM-dd HH:mm:ss" }}
+          </div>
+        </div>
+        <div class="text-white font-bold sm:text-2xl text-lg w-full">
+          {{ post.title }}
+        </div>
+        <div class="text-white font-bold sm:text-lg text-sm w-full">
+          {{ post.content }}
+        </div>
+        <div class="text-white font-bold sm:text-lg text-sm w-full">
+          <div class="sm:text-lg text-md text-rose-600">
+            {{ "Requriments: " }}
+          </div>
+          <ul class="sm:text-lg text-md">
+            <li>
+              {{ "Minimal age - " }}
+              <span class="text-emerald-600">{{ post.minimumAge }}</span>
+            </li>
+            <li>
+              {{ "Microphone - " }}
+              @if(post.microphoneRequired) {
+              <ng-icon name="ionMic" class="text-lg text-emerald-600" />
+              } @else {
+              <ng-icon name="ionMicOff" class="text-lg text-red-600" />
+              }
+            </li>
+            <li>
+              <div class="mt-4">
+                <div class="text-emerald-600">{{ "Games:" }}</div>
+                <ul>
+                  @for(game of post.games; track game.title) {
+                  <li>
+                    {{ game.title }}
+                  </li>
+                  }
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </app-card>
+    </div>
+  </main>
+</div>
+
+}

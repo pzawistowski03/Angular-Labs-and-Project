@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { LogoComponent } from './../logo/logo.component';
 import { Store } from '@ngrx/store';
 import { selectToken, selectUser } from '../../../store/auth/auth.selector';
-import { Observable, map, take, tap } from 'rxjs';
+import { Observable, map, take } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import * as AuthActions from '../../../store/auth/auth.actions';
 @Component({

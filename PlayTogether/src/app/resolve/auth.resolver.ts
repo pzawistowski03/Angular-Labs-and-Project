@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { ResolveFn, Router } from '@angular/router';
+import { ResolveFn } from '@angular/router';
 import { Store } from '@ngrx/store';
 import * as AuthActions from '../store/auth/auth.actions';
 import { AppState } from '../store/auth';
@@ -8,7 +8,6 @@ import { catchError, map, switchMap, take, throwError } from 'rxjs';
 export const authResolver: ResolveFn<any> = () => {
   // zaktualizuj auth.resolver, że jak token jest nieważny, ogólnie jak jest nicht gut to żeby usuwało token i wywalało do strony głównej
   const store = inject(Store<AppState>);
-  const router = inject(Router);
   /* 
   dałem coś takiego, bo nie wiedziałem, jak to rozwiązać, bo mam ten cały stan ngrx
   więc po co tutaj teraz pobierać i w jakimś komponencie bawić się w subskrybcje i odsubskrybowanie
@@ -35,8 +34,6 @@ export const authResolver: ResolveFn<any> = () => {
       store.select(selectUser).pipe(
         take(1),
         catchError(() => {
-          router.navigate(['/login']);
-
           return throwError(() => new Error('User not found'));
         })
       )

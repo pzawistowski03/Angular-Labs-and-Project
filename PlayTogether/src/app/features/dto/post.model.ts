@@ -5,8 +5,8 @@ export interface Post {
   readonly title: string;
   readonly content: string;
   readonly ownerUsername: string;
-  readonly microphone: boolean;
-  readonly age: number;
+  readonly microphoneRequired: boolean;
+  readonly minimumAge: number;
   readonly createdAt: Date;
   readonly games: Game[];
 }

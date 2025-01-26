@@ -83,7 +83,7 @@ export class AuthEffects {
       this.actions$.pipe(
         ofType(AuthActions.loginSuccess, AuthActions.registerSuccess),
         tap(() => {
-          this.router.navigate(['/dashboard']);
+          this.router.navigate(['/posts']);
         })
       ),
     { dispatch: false }

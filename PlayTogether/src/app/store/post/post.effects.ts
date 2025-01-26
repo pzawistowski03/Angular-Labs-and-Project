@@ -35,6 +35,26 @@ export class PostEffects {
     )
   );
 
+  public loadPost$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(PostActions.loadPost),
+      mergeMap((action) =>
+        this.postService.getPost(action.id).pipe(
+          map((post) => PostActions.loadPostSuccess({ post })),
+          catchError((error) => {
+            this.toastr.error('Could not load posts');
+
+            return of(
+              PostActions.loadPostFailure({
+                error: error.error.message as string,
+              })
+            );
+          })
+        )
+      )
+    )
+  );
+
   // public createPost$ = createEffect(() =>
   //   this.actions$.pipe(
   //     ofType(PostActions.createPost),

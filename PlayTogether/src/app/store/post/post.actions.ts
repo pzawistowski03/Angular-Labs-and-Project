@@ -1,5 +1,6 @@
 import { createAction, props } from '@ngrx/store';
 import { Post } from '../../features/dto/post.model';
+
 export const loadPosts = createAction('[Post] Load Posts');
 
 export const loadPostsSuccess = createAction(
@@ -9,6 +10,21 @@ export const loadPostsSuccess = createAction(
 
 export const loadPostsFailure = createAction(
   '[Post] Load Posts Failure',
+  props<{ error: string }>()
+);
+
+export const loadPost = createAction(
+  '[Post] Load Post',
+  props<{ id: string }>()
+);
+
+export const loadPostSuccess = createAction(
+  '[Post] Load Post Success',
+  props<{ post: Post }>()
+);
+
+export const loadPostFailure = createAction(
+  '[Post] Load Post Failure',
   props<{ error: string }>()
 );
 

@@ -17,3 +17,8 @@ export const selectPostError = createSelector(
   selectPostState,
   (state) => state.error
 );
+
+export const selectPostLoading = createSelector(
+  selectPostState,
+  (state) => state.loading
+);

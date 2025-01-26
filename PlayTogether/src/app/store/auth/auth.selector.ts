@@ -20,5 +20,5 @@ export const selectError = createSelector(
 
 export const selectUserLoading = createSelector(
   selectAuthState,
-  (state) => state.isLoaded
+  (state) => state.loading
 );

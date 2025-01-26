@@ -1,4 +1,9 @@
-<div>
-  <p>dashboard works!</p>
-  <app-post-list />
+<div class="h-[calc(100vh-72px)] relative flex flex-col justify-center">
+  <main class="max-h-full grow flex justify-center">
+    <div
+      class="h-full flex flex-col gap-3 mx-auto px-4 py-6 sm:px-6 lg:px-8 max-w-3xl xl:w-1/2"
+    >
+      <app-post-list class="flex-grow overflow-auto max-h-full" />
+    </div>
+  </main>
 </div>

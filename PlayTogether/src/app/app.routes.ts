@@ -37,11 +37,9 @@ export const routes: Routes = [
     canActivateChild: [authGuard],
     children: [
       {
-        path: 'dashboard',
-        component: DashboardComponent,
-        // resolve: {
-        //   postResolver,
-        // },
+        path: 'posts',
+        loadChildren: () =>
+          import('./routes/post.routes').then((r) => r.POST_ROUTES),
       },
       {
         path: 'profile',

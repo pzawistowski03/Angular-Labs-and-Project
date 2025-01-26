@@ -1,1 +1,54 @@
-<ul></ul>
+<div class="flex flex-col gap-4">
+  <app-card>
+    <div
+      class="text-center text-white font-bold sm:text-2xl text-lg px-2 w-full flex flex-col gap-4"
+    >
+      <div>Posts</div>
+      <div class="w-full">
+        <div class="text-start sm:text-xl text-md">
+          {{ "Filters:" }}
+        </div>
+        <div>Filtry</div>
+      </div>
+    </div>
+  </app-card>
+
+  <ul class="flex gap-8 flex-col justify-center">
+    @for(post of posts; track post.id; let idx = $index) {
+    <li class="">
+      <a [href]="'/posts/' + post.id" class="">
+        <app-card
+          additionalStyles="border-gradient-tertiary hover:bg-opacity-15 hover:grayscale"
+        >
+          <div class="w-full flex justify-between text-white flex-1">
+            <div>
+              {{ "Author: " + post.ownerUsername }}
+            </div>
+            <div>
+              {{ post.createdAt | date : "yyyy-MM-dd HH:mm:ss" }}
+            </div>
+          </div>
+          <div class="text-white font-bold sm:text-2xl text-lg w-full">
+            {{ post.title }}
+          </div>
+        </app-card>
+      </a>
+    </li>
+    }
+  </ul>
+</div>
+<!-- 
+
+@if(idx%3===0) {
+    <app-card additionalStyles="border-gradient-tertiary ">
+      {{ post.title }}
+    </app-card>
+    } @else if (idx%3===1) {
+    <app-card additionalStyles="border-gradient-secondary ">
+      {{ post.title }}
+    </app-card>
+    } @else {
+    <app-card additionalStyles="border-gradient-primary ">
+      {{ post.title }}
+    </app-card>
+    } -->
