@@ -4,7 +4,7 @@ import { select, Store } from '@ngrx/store';
 import * as AuthActions from '../store/auth/auth.actions';
 import { UserCredentials } from '../features/dto/auth.model';
 import { selectUser } from '../store/auth/auth.selector';
-import { catchError, map, of, take } from 'rxjs';
+import { catchError, map, of } from 'rxjs';
 import { AppState } from '../store/auth';
 export const authResolver: ResolveFn<UserCredentials | null> = () => {
   // zaktualizuj auth.resolver, że jak token jest nieważny, ogólnie jak jest nicht gut to żeby usuwało token i wywalało do strony głównej
@@ -13,7 +13,6 @@ export const authResolver: ResolveFn<UserCredentials | null> = () => {
 
   return store.pipe(
     select(selectUser),
-    take(1),
     map((user) => {
       if (user) {
         return user;
