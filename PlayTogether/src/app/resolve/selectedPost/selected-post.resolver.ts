@@ -9,7 +9,7 @@ import {
 import { catchError, map, switchMap, take, throwError } from 'rxjs';
 import * as PostActions from '../../store/post/post.actions';
 import { Post } from '../../features/dto/post.model';
-export const selectedPostResolver: ResolveFn<Post | null> = (route, state) => {
+export const selectedPostResolver: ResolveFn<Post | null> = (route) => {
   const store = inject(Store<AppState>);
   const router = inject(Router);
   const id = route.paramMap.get('postId')!;

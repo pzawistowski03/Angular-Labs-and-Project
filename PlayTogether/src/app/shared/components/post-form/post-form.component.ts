@@ -1,5 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { FormButtonComponent } from '../../../shared/components/form-button/form-button.component';
+import { FormButtonComponent } from '../form-button/form-button.component';
 import {
   FormArray,
   FormControl,
@@ -14,6 +14,10 @@ import { Subscription } from 'rxjs';
 import { Game } from '../../../features/dto/game.model';
 import { selectGames } from '../../../store/games/game.selector';
 import * as PostActions from '../../../store/post/post.actions';
+import { UserCredentials } from '../../../features/dto/auth.model';
+import { selectUser } from '../../../store/auth/auth.selector';
+import { Post } from '../../../features/dto/post.model';
+import { selectSelectedPost } from '../../../store/post/post.selector';
 interface PostForm {
   readonly title: FormControl<string | null>;
   readonly content: FormControl<string | null>;
@@ -36,6 +40,8 @@ export class PostFormComponent implements OnInit, OnDestroy {
   private allGames: Game[] = [];
   protected remainGames: Game[] = [];
   private sub!: Subscription;
+  private user!: UserCredentials;
+  private selected!: Post;
   public constructor(private store: Store<AppState>) {}
 
   public ngOnInit(): void {
@@ -43,6 +49,20 @@ export class PostFormComponent implements OnInit, OnDestroy {
       this.allGames = res;
       this.remainGames = [...res];
     });
+    this.sub.add(
+      this.store.select(selectUser).subscribe((res) => {
+        if (res) {
+          this.user = res;
+        }
+      })
+    );
+    this.sub.add(
+      this.store.select(selectSelectedPost).subscribe((res) => {
+        if (res) {
+          this.selected = res;
+        }
+      })
+    );
   }
   public ngOnDestroy(): void {
     this.sub.unsubscribe();

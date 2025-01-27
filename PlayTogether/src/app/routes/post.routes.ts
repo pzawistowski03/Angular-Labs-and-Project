@@ -5,6 +5,7 @@ import { PostComponent } from '../pages/post/post/post.component';
 import { selectedPostResolver } from '../resolve/selectedPost/selected-post.resolver';
 import { gamesResolver } from '../resolve/games/games.resolver';
 import { AddPostComponent } from '../pages/addPost/add-post/add-post.component';
+import { EditPostComponent } from '../pages/edit-post/edit-post.component';
 
 export const POST_ROUTES: Routes = [
   {
@@ -24,9 +25,10 @@ export const POST_ROUTES: Routes = [
   },
   {
     path: ':postId/form',
-    component: AddPostComponent,
+    component: EditPostComponent,
     resolve: {
       gamesResolver,
+      selectedPostResolver,
     },
   },
 

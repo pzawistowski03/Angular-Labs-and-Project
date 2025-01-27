@@ -1,7 +1,7 @@
 import { createAction, props } from '@ngrx/store';
 import { Game } from '../../features/dto/game.model';
 
-export const loadGames = createAction('[Games] Load Posts');
+export const loadGames = createAction('[Games] Load Games');
 
 export const loadGamesSuccess = createAction(
   '[Games] Load Games Success',

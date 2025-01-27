@@ -40,7 +40,7 @@ export class PostEffects {
   public loadPost$ = createEffect(() =>
     this.actions$.pipe(
       ofType(PostActions.loadPost),
-      mergeMap((action) =>
+      exhaustMap((action) =>
         this.postService.getPost(action.id).pipe(
           map((post) => PostActions.loadPostSuccess({ post })),
           catchError((error) => {
@@ -56,6 +56,17 @@ export class PostEffects {
       )
     )
   );
+
+  // public navigateToPosts$ = createEffect(() =>
+  //   this.actions$.pipe(
+  //     ofType(PostActions.loadPostFailure),
+  //     tap((error) => {
+  //       // if (error) {
+  //       //   this.toastr.error(error);
+  //       // }
+  //     })
+  //   )
+  // );
 
   public navigateToPost$ = createEffect(
     () =>
