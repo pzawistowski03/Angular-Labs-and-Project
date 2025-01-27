@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Post, PostCreateDto } from '../../features/dto/post.model';
@@ -29,6 +29,14 @@ export class PostService {
     return this.http.put<Post>(`${this.baseUrl}/${id}`, {
       ...post,
     });
+  }
+
+  public deletePost(id: string, token: string): Observable<void> {
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`,
+    });
+
+    return this.http.delete<void>(`${this.baseUrl}/${id}`, { headers });
   }
 
   public sortAndFilterPosts(

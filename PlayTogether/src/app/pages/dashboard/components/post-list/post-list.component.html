@@ -6,7 +6,10 @@
       <div>Posts</div>
       <div class="w-full flex gap-4 justify-between">
         <div class="flex-1 flex flex-col justify-center">
-          <app-filter (filterChanged)="onSortAndFilterChanged($event)" />
+          <app-filter
+            class="dark:text-gray-400"
+            (filterChanged)="onSortAndFilterChanged($event)"
+          />
         </div>
       </div>
     </div>
@@ -19,7 +22,9 @@
         <app-card
           additionalStyles="border-gradient-tertiary hover:bg-opacity-15 hover:grayscale"
         >
-          <div class="w-full flex justify-between text-white flex-1">
+          <div
+            class="w-full flex justify-between text-white dark:text-gray-400 flex-1"
+          >
             <div>
               {{ "Author: " + post.ownerUsername }}
             </div>
@@ -27,7 +32,9 @@
               {{ post.createdAt | date : "yyyy-MM-dd HH:mm:ss" }}
             </div>
           </div>
-          <div class="text-white font-bold sm:text-2xl text-lg w-full">
+          <div
+            class="text-white dark:text-gray-400 font-bold sm:text-2xl text-lg w-full"
+          >
             {{ post.title }}
           </div>
         </app-card>

@@ -5,7 +5,9 @@
       class="h-full flex flex-col justify-center gap-8 mx-auto px-4 py-6 sm:px-6 lg:px-8 max-w-3xl xl:w-1/2"
     >
       <app-card additionalStyles="border-gradient-tertiary ">
-        <div class="w-full flex justify-between text-white flex-1">
+        <div
+          class="w-full flex justify-between text-white dark:text-gray-400 flex-1"
+        >
           <div>
             {{ "Author: " + post.ownerUsername }}
           </div>
@@ -13,13 +15,19 @@
             {{ post.createdAt | date : "yyyy-MM-dd HH:mm:ss" }}
           </div>
         </div>
-        <div class="text-white font-bold sm:text-2xl text-lg w-full">
+        <div
+          class="text-white dark:text-gray-400 font-bold sm:text-2xl text-lg w-full"
+        >
           {{ post.title }}
         </div>
-        <div class="text-white font-bold sm:text-lg text-sm w-full">
+        <div
+          class="text-white dark:text-gray-400 font-bold sm:text-lg text-sm w-full"
+        >
           {{ post.content }}
         </div>
-        <div class="text-white font-bold sm:text-lg text-sm w-full">
+        <div
+          class="text-white dark:text-gray-400 font-bold sm:text-lg text-sm w-full"
+        >
           <div class="sm:text-lg text-md text-rose-600">
             {{ "Requriments: " }}
           </div>

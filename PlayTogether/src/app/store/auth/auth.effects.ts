@@ -150,7 +150,7 @@ export class AuthEffects {
   public deleteUser$ = createEffect(() =>
     this.actions$.pipe(
       ofType(AuthActions.deleteUser),
-      switchMap((action) => {
+      exhaustMap((action) => {
         return this.authService.deleteUser(action.token).pipe(
           map(() => {
             this.toastr.success('Successfully deleted');

@@ -147,17 +147,45 @@ export class PostEffects {
     )
   );
 
-  // public deletePost$ = createEffect(() =>
-  //   this.actions$.pipe(
-  //     ofType(PostActions.deletePost),
-  //     mergeMap((action) =>
-  //       this.postService.deletePost(action.id).pipe(
-  //         map(() => PostActions.deletePostSuccess({ id: action.id })),
-  //         catchError((error) =>
-  //           of(PostActions.deletePostFailure({ error: error.message }))
-  //         )
-  //       )
-  //     )
-  //   )
-  // );
+  public deletePostSuccess$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(PostActions.deletePostSuccess),
+        tap(() => {
+          this.toastr.success('Successfully deleted');
+
+          return this.router.navigate(['/posts']);
+        })
+      ),
+    { dispatch: false }
+  );
+
+  public deletePostFailure$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(PostActions.deletePostFailure),
+        tap((action) => {
+          this.toastr.error(action.error);
+        })
+      ),
+    { dispatch: false }
+  );
+
+  public deletePost$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(PostActions.deletePost),
+      exhaustMap((action) =>
+        this.postService.deletePost(action.id, action.token).pipe(
+          map(() => PostActions.deletePostSuccess()),
+          catchError((error) =>
+            of(
+              PostActions.deletePostFailure({
+                error: error.error.message as string,
+              })
+            )
+          )
+        )
+      )
+    )
+  );
 }

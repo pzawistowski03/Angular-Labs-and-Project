@@ -41,6 +41,7 @@ export class AuthService {
   }
 
   public deleteUser(token: string): Observable<void> {
+    // interceptor nie dał nagłówka
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`,
     });

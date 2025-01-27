@@ -24,9 +24,8 @@ export const postReducer = createReducer(
     ...state,
     error,
   })),
-  on(PostActions.deletePostSuccess, (state, { id }) => ({
+  on(PostActions.deletePostSuccess, (state) => ({
     ...state,
-    posts: state.posts.filter((post) => post.id !== id),
   })),
   on(PostActions.deletePostFailure, (state, { error }) => ({
     ...state,

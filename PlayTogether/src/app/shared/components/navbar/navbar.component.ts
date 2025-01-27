@@ -5,9 +5,10 @@ import { selectToken, selectUser } from '../../../store/auth/auth.selector';
 import { Observable, map, take } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import * as AuthActions from '../../../store/auth/auth.actions';
+import { ToggleThemeButtonComponent } from '../toggle-theme-button/toggle-theme-button.component';
 @Component({
   selector: 'app-navbar',
-  imports: [LogoComponent, AsyncPipe],
+  imports: [LogoComponent, AsyncPipe, ToggleThemeButtonComponent],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',
 })
