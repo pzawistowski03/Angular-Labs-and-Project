@@ -6,16 +6,7 @@
       <div>Posts</div>
       <div class="w-full flex gap-4 justify-between">
         <div class="flex-1 flex flex-col justify-center">
-          <div class="sm:text-xl text-md">
-            {{ "Filters:" }}
-          </div>
-          <app-filter (filterChanged)="onFilterChanged($event)" />
-        </div>
-        <div class="flex-1 flex flex-col justify-center">
-          <div class="sm:text-xl text-md">
-            {{ "Sort:" }}
-          </div>
-          <app-sort (sortChanged)="onSortChanged($event)" />
+          <app-filter (filterChanged)="onSortAndFilterChanged($event)" />
         </div>
       </div>
     </div>

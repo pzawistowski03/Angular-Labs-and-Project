@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Post } from '../../features/dto/post.model';
+import { SortAndFilterValues } from '../../pages/dashboard/components/filter/filter.component';
 
 @Injectable({
   providedIn: 'root',
@@ -16,5 +17,60 @@ export class PostService {
 
   public getPost(id: string): Observable<Post> {
     return this.http.get<Post>(`${this.baseUrl}/${id}`);
+  }
+
+  public sortAndFilterPosts(
+    posts: Post[],
+    values: SortAndFilterValues
+  ): Post[] {
+    let sortedAndFilteredPosts = [...posts];
+
+    if (values.filterTitle) {
+      sortedAndFilteredPosts = sortedAndFilteredPosts.filter((post) =>
+        post.title.toLowerCase().includes(values.filterTitle!.toLowerCase())
+      );
+    }
+
+    if (values.filterMicrophone !== null) {
+      sortedAndFilteredPosts = sortedAndFilteredPosts.filter(
+        (post) => post.microphoneRequired === values.filterMicrophone
+      );
+    }
+
+    if (values.filterGame) {
+      sortedAndFilteredPosts = sortedAndFilteredPosts.filter((post) =>
+        post.games.some((game) => game.title === values.filterGame)
+      );
+    }
+
+    if (values.sortCriteria) {
+      if (values.sortCriteria === 'createdAt') {
+        sortedAndFilteredPosts.sort((a, b) =>
+          values.sortOrder === 'asc'
+            ? a.createdAt.getTime() - b.createdAt.getTime()
+            : b.createdAt.getTime() - a.createdAt.getTime()
+        );
+
+        return sortedAndFilteredPosts;
+      }
+
+      if (values.sortCriteria === 'age') {
+        sortedAndFilteredPosts.sort((a, b) =>
+          values.sortOrder === 'asc'
+            ? a.minimumAge - b.minimumAge
+            : b.minimumAge - a.minimumAge
+        );
+
+        return sortedAndFilteredPosts;
+      }
+
+      sortedAndFilteredPosts.sort((a, b) =>
+        values.sortOrder === 'asc'
+          ? a.title.localeCompare(b.title)
+          : b.title.localeCompare(a.title)
+      );
+    }
+
+    return sortedAndFilteredPosts;
   }
 }
