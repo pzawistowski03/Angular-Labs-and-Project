@@ -231,17 +231,17 @@ export class UserFormComponent implements OnInit, OnDestroy {
   protected onSubmit(): void {
     if (this.userForm.valid) {
       if (this.user) {
-        // this.store.dispatch(
-        //   AuthActions.updateUser({
-        //     credentials: {
-        //       firstName: this.userForm.value.firstName!,
-        //       lastName: this.userForm.value.lastName!,
-        //       username: this.userForm.value.username!,
-        //       email: this.userForm.value.email!,
-        //       password: this.userForm.value.passwordGroup?.password as string,
-        //     },
-        //   })
-        // );
+        this.store.dispatch(
+          AuthActions.updateUser({
+            credentials: {
+              firstName: this.userForm.value.firstName!,
+              lastName: this.userForm.value.lastName!,
+              username: this.userForm.value.username!,
+              email: this.userForm.value.email!,
+              password: this.userForm.value.passwordGroup?.password as string,
+            },
+          })
+        );
         this.userForm.reset();
       } else {
         this.store.dispatch(

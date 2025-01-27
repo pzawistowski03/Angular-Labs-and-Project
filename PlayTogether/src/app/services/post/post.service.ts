@@ -25,6 +25,12 @@ export class PostService {
     });
   }
 
+  public updatePost(post: PostCreateDto, id: string): Observable<Post> {
+    return this.http.put<Post>(`${this.baseUrl}/${id}`, {
+      ...post,
+    });
+  }
+
   public sortAndFilterPosts(
     posts: Post[],
     values: SortAndFilterValues

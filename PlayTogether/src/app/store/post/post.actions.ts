@@ -43,6 +43,21 @@ export const createPostFailure = createAction(
   props<{ error: string }>()
 );
 
+export const updatePost = createAction(
+  '[Post] Update Post',
+  props<{ post: PostCreateDto; id: string }>()
+);
+
+export const updatePostSuccess = createAction(
+  '[Post] Update Post Success',
+  props<{ post: Post }>()
+);
+
+export const updatePostFailure = createAction(
+  '[Post] Update Post Failure',
+  props<{ error: string }>()
+);
+
 export const deletePost = createAction(
   '[Post] Delete Post',
   props<{ id: string }>()

@@ -1,4 +1,4 @@
-@if (post$ | async; as post) {
+@if (post) {
 <div class="h-[calc(100vh-72px)] relative flex flex-col justify-center">
   <main class="max-h-full grow flex justify-center">
     <div
@@ -49,6 +49,13 @@
               </div>
             </li>
           </ul>
+          @if (user?.username === post.ownerUsername) {
+          <div class="w-full flex justify-center">
+            <app-button [routerLink]="'/posts/' + this.postId + '/form'">
+              Edytuj
+            </app-button>
+          </div>
+          }
         </div>
       </app-card>
     </div>

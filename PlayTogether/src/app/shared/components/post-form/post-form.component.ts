@@ -18,6 +18,7 @@ import { UserCredentials } from '../../../features/dto/auth.model';
 import { selectUser } from '../../../store/auth/auth.selector';
 import { Post } from '../../../features/dto/post.model';
 import { selectSelectedPost } from '../../../store/post/post.selector';
+import { ActivatedRoute } from '@angular/router';
 interface PostForm {
   readonly title: FormControl<string | null>;
   readonly content: FormControl<string | null>;
@@ -39,12 +40,17 @@ interface GameForm {
 export class PostFormComponent implements OnInit, OnDestroy {
   private allGames: Game[] = [];
   protected remainGames: Game[] = [];
+  private postId: string = '';
   private sub!: Subscription;
-  private user!: UserCredentials;
-  private selected!: Post;
-  public constructor(private store: Store<AppState>) {}
+  protected user: UserCredentials | null = null;
+  protected post: Post | null = null;
+  public constructor(
+    private store: Store<AppState>,
+    private route: ActivatedRoute
+  ) {}
 
   public ngOnInit(): void {
+    this.postId = this.route.snapshot.params['postId'] as string;
     this.sub = this.store.select(selectGames).subscribe((res) => {
       this.allGames = res;
       this.remainGames = [...res];
@@ -56,14 +62,35 @@ export class PostFormComponent implements OnInit, OnDestroy {
         }
       })
     );
-    this.sub.add(
-      this.store.select(selectSelectedPost).subscribe((res) => {
-        if (res) {
-          this.selected = res;
-        }
-      })
-    );
+    if (this.postId) {
+      this.sub.add(
+        this.store.select(selectSelectedPost).subscribe((res) => {
+          // czemu dwa razy się dzieje?
+          if (res) {
+            this.post = res;
+            if (this.user && this.post.ownerUsername === this.user.username) {
+              this.postForm.patchValue({
+                title: this.post.title,
+                content: this.post.content,
+                microphoneRequired: this.post.microphoneRequired,
+                minimumAge: this.post.minimumAge,
+              });
+              this.post.games.forEach((game) => {
+                if (
+                  !this.postForm.value.games?.some(
+                    (gaming) => gaming.title == game.title
+                  )
+                ) {
+                  this.addGame(game.title);
+                }
+              });
+            }
+          }
+        })
+      );
+    }
   }
+
   public ngOnDestroy(): void {
     this.sub.unsubscribe();
   }
@@ -182,6 +209,26 @@ export class PostFormComponent implements OnInit, OnDestroy {
 
   protected onSubmit(): void {
     if (this.postForm.valid) {
+      if (
+        this.post &&
+        this.user &&
+        this.post.ownerUsername == this.user.username
+      ) {
+        this.store.dispatch(
+          PostActions.updatePost({
+            post: {
+              title: this.postForm.value.title!,
+              content: this.postForm.value.content!,
+              minimumAge: this.postForm.value.minimumAge!,
+              microphoneRequired: this.postForm.value.microphoneRequired!,
+              games: this.postForm.value.games as Game[],
+            },
+            id: this.postId,
+          })
+        );
+
+        return;
+      }
       this.store.dispatch(
         PostActions.createPost({
           post: {

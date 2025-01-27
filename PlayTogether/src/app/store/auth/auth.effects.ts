@@ -38,8 +38,6 @@ export class AuthEffects {
             });
           }),
           catchError((error) => {
-            this.toastr.error(error.error.message);
-
             return of(
               AuthActions.loginFailure({
                 error: error.error.message as string,
@@ -65,8 +63,6 @@ export class AuthEffects {
             });
           }),
           catchError((error) => {
-            this.toastr.error(error.error.message);
-
             return of(
               AuthActions.registerFailure({
                 error: error.error.message as string,
@@ -76,6 +72,22 @@ export class AuthEffects {
         )
       )
     )
+  );
+
+  public authFailure$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(
+          AuthActions.deleteUserFailure,
+          AuthActions.loginFailure,
+          AuthActions.registerFailure,
+          AuthActions.updateUserFailue
+        ),
+        tap((action) => {
+          this.toastr.error(action.error);
+        })
+      ),
+    { dispatch: false }
   );
 
   public navigateOnLoginSuccess$ = createEffect(
@@ -100,8 +112,6 @@ export class AuthEffects {
             });
           }),
           catchError((error) => {
-            this.toastr.error('Something went wrong');
-
             return of(
               AuthActions.userFaliure({
                 error: error.error.message as string,
@@ -126,8 +136,6 @@ export class AuthEffects {
             });
           }),
           catchError((error) => {
-            this.toastr.error(error.error.message);
-
             return of(
               AuthActions.updateUserFailue({
                 error: error.error.message as string,
@@ -150,8 +158,6 @@ export class AuthEffects {
             return AuthActions.deleteUserSuccess();
           }),
           catchError(() => {
-            this.toastr.error('Something went wrong');
-
             return of(
               AuthActions.deleteUserFailure({
                 error: 'Something went wrong',

@@ -43,5 +43,17 @@ export const postReducer = createReducer(
     ...state,
     loading: false,
     error,
+  })),
+  on(PostActions.updatePost, (state) => ({ ...state, loading: true })),
+  on(PostActions.updatePostSuccess, (state, { post }) => ({
+    ...state,
+    selectedPost: post,
+    loading: false,
+    error: null,
+  })),
+  on(PostActions.updatePostFailure, (state, { error }) => ({
+    ...state,
+    loading: false,
+    error,
   }))
 );

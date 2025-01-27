@@ -137,7 +137,7 @@
   <div class="relative z-0 w-full flex gap-2">
     <ul class="flex gap-1 flex-wrap">
       @for (gameForm of games.controls; track $index) {
-      <li class="text-white text-sm">
+      <li key="$index" class="text-white text-sm">
         <button
           type="button"
           class="hover:text-red-600"
@@ -151,7 +151,11 @@
   </div>
   <div class="flex justify-center items-center">
     <app-form-button [disabled]="postForm.invalid">
-      {{ "Add post" }}
+      @if(user && post && user.username === post.ownerUsername) {
+      {{ "Edit Post " }}
+      } @else {
+      {{ "Add post " }}
+      }
     </app-form-button>
   </div>
 </form>

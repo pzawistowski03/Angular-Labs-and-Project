@@ -23,12 +23,10 @@ export class PostEffects {
       mergeMap(() =>
         this.postService.getAllPosts().pipe(
           map((posts) => PostActions.loadPostsSuccess({ posts })),
-          catchError((error) => {
-            this.toastr.error('Could not load posts');
-
+          catchError(() => {
             return of(
               PostActions.loadPostsFailure({
-                error: error.error.message as string,
+                error: 'Could not load posts',
               })
             );
           })
@@ -44,8 +42,6 @@ export class PostEffects {
         this.postService.getPost(action.id).pipe(
           map((post) => PostActions.loadPostSuccess({ post })),
           catchError((error) => {
-            this.toastr.error('Could not load posts');
-
             return of(
               PostActions.loadPostFailure({
                 error: error.error.message as string,
@@ -57,16 +53,18 @@ export class PostEffects {
     )
   );
 
-  // public navigateToPosts$ = createEffect(() =>
-  //   this.actions$.pipe(
-  //     ofType(PostActions.loadPostFailure),
-  //     tap((error) => {
-  //       // if (error) {
-  //       //   this.toastr.error(error);
-  //       // }
-  //     })
-  //   )
-  // );
+  public navigateToPosts$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(PostActions.loadPostFailure),
+        tap((action) => {
+          this.toastr.error(action.error);
+
+          this.router.navigate(['/posts']);
+        })
+      ),
+    { dispatch: false }
+  );
 
   public navigateToPost$ = createEffect(
     () =>
@@ -76,6 +74,17 @@ export class PostEffects {
           this.toastr.success('Post added successfully');
 
           this.router.navigate([`/posts/${action.post.id}`]);
+        })
+      ),
+    { dispatch: false }
+  );
+
+  public postFailure$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(PostActions.createPostFailure),
+        tap((action) => {
+          this.toastr.error(action.error);
         })
       ),
     { dispatch: false }
@@ -94,6 +103,41 @@ export class PostEffects {
 
             return of(
               PostActions.createPostFailure({
+                error: error.error.message as string,
+              })
+            );
+          })
+        )
+      )
+    )
+  );
+
+  public updatePostSuccess$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(PostActions.updatePostSuccess),
+        tap((action) => {
+          this.toastr.success('Successfully updated');
+
+          this.router.navigate([`/posts/${action.post.id}`]);
+        })
+      ),
+    { dispatch: false }
+  );
+
+  public updatePost$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(PostActions.updatePost),
+      exhaustMap((action) =>
+        this.postService.updatePost(action.post, action.id).pipe(
+          map((post) => {
+            return PostActions.updatePostSuccess({ post });
+          }),
+          catchError((error) => {
+            this.toastr.error(error.error.message);
+
+            return of(
+              PostActions.updatePostFailure({
                 error: error.error.message as string,
               })
             );
