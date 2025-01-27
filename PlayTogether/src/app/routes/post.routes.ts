@@ -4,7 +4,6 @@ import { postResolver } from '../resolve/post/post.resolver';
 import { PostComponent } from '../pages/post/post/post.component';
 import { selectedPostResolver } from '../resolve/selectedPost/selected-post.resolver';
 import { gamesResolver } from '../resolve/games/games.resolver';
-import { PageNotFoundComponent } from '../pages/page-not-found/page-not-found.component';
 import { AddPostComponent } from '../pages/addPost/add-post/add-post.component';
 
 export const POST_ROUTES: Routes = [
@@ -19,6 +18,9 @@ export const POST_ROUTES: Routes = [
   {
     path: 'form',
     component: AddPostComponent,
+    resolve: {
+      gamesResolver,
+    },
   },
   // popraw, że jak nie znajdzie to żeby przekierowywało na not found
   {

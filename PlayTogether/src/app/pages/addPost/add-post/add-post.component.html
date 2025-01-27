@@ -1,112 +1,16 @@
-<form
-  [formGroup]="postForm"
-  class="max-w-md mx-auto w-full"
-  (ngSubmit)="onSubmit()"
->
-  <div class="relative z-0 w-full mb-5 group">
-    <input
-      [ngClass]="{
-        'border-red-500 focus:border-red-500': isFieldInvalid('title'),
-        'border-slate-50': !isFieldInvalid('title')
-      }"
-      type="text"
-      name="title"
-      id="title"
-      class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-slate-50 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-slate-50 peer"
-      placeholder=" "
-      formControlName="title"
-    />
-    <label
-      [ngClass]="{
-        'text-red-600 peer-focus:text-red-600': isFieldInvalid('title'),
-        'text-white': !isFieldInvalid('title')
-      }"
-      class="peer-focus:font-medium text-white absolute text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-      for="username"
-      >Title</label
-    >
-    <!-- @if(usernameIsInvalid) {
+<div class="h-full relative flex flex-col justify-center items-center">
+  <main class="flex-1 flex items-center justify-center w-full">
     <div
-      id="standard_error_help"
-      class="mt-2 w-full text-xs text-red-600 dark:text-red-400"
+      class="h-full w-4/5 max-w-xl flex flex-col gap-8 justify-center px-4 py-6 sm:px-6 lg:px-8"
     >
-      {{ usernameErrors }}
+      <app-card additionalStyles="border-gradient-tertiary ">
+        <div class="text-center text-white font-bold sm:text-2xl text-lg">
+          <span> Add post </span>
+        </div>
+      </app-card>
+      <app-card additionalStyles="border-gradient-primary ">
+        <app-post-form class="w-full" />
+      </app-card>
     </div>
-    } -->
-  </div>
-  <div class="relative z-0 w-full mb-5 group">
-    <label
-      for="content"
-      class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-      >Your description</label
-    >
-    <textarea
-      id="content"
-      rows="4"
-      class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-blue-500 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-      placeholder="Leave a comment..."
-      formControlName="content"
-    ></textarea>
-    <div class="flex items-start mb-5">
-      <div class="flex items-center h-5">
-        <input
-          id="microphoneRequired"
-          type="checkbox"
-          value=""
-          class="w-4 h-4 border border-gray-300 rounded-sm bg-gray-50 focus:ring-3 focus:ring-blue-300 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-blue-600 dark:ring-offset-gray-800 dark:focus:ring-offset-gray-800"
-          required
-          formControlName="microphoneRequired"
-        />
-      </div>
-      <label
-        for="microphoneRequired"
-        class="ms-2 text-sm font-medium text-gray-900 dark:text-gray-300"
-        >Microphone required</label
-      >
-    </div>
-    <label
-      for="countries"
-      class="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-      >Select your country</label
-    >
-    <select
-      id="countries"
-      class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-    >
-      <option>United States</option>
-      <option>Canada</option>
-      <option>France</option>
-      <option>Germany</option>
-    </select>
-    <!-- @if(emailIsInvalid) {
-    <div
-      id="standard_error_help"
-      class="mt-2 w-full text-xs text-red-600 dark:text-red-400"
-    >
-      {{ emailErrors }}
-    </div>
-    } -->
-
-    <!-- @if(confirmPasswordIsInvalid) {
-    <div
-      id="standard_error_help"
-      class="mt-2 w-full text-xs text-red-600 dark:text-red-400"
-    >
-      {{ confirmPasswordErrors }}
-    </div>
-    } @if(error$ | async; as error) {
-    <div
-      id="standard_error_help"
-      class="mt-2 w-full text-xs text-red-600 dark:text-red-400"
-    >
-      {{ error }}
-    </div>
-    } -->
-  </div>
-
-  <div class="flex justify-center items-center">
-    <app-form-button [disabled]="postForm.invalid">
-      {{ "Add post" }}
-    </app-form-button>
-  </div>
-</form>
+  </main>
+</div>

@@ -1,0 +1,139 @@
+<form
+  [formGroup]="postForm"
+  class="max-w-md mx-auto w-full flex flex-col gap-4"
+  (ngSubmit)="onSubmit()"
+>
+  <div class="relative z-0 w-full">
+    <input
+      [ngClass]="{
+        'border-red-600 focus:border-red-600': isFieldInvalid('title'),
+        'border-slate-50': !isFieldInvalid('title')
+      }"
+      type="text"
+      name="title"
+      id="title"
+      class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-slate-50 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-slate-50 peer"
+      placeholder=" "
+      formControlName="title"
+    />
+    <label
+      [ngClass]="{
+        'text-red-600 peer-focus:text-red-600': isFieldInvalid('title'),
+        'text-white': !isFieldInvalid('title')
+      }"
+      class="peer-focus:font-medium text-white absolute text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
+      for="username"
+      >Title</label
+    >
+    @if(isFieldInvalid('title')) {
+    <p
+      id="standard_error_help"
+      class="mt-2 text-xs text-red-600 dark:text-red-400"
+    >
+      {{ titleError }}
+    </p>
+    }
+  </div>
+  <div class="relative z-0 w-full">
+    <label
+      [ngClass]="{
+        'text-red-600 peer-focus:text-red-600': isFieldInvalid('content'),
+        'text-white': !isFieldInvalid('content')
+      }"
+      for="content"
+      class="block mb-2 text-sm font-medium text-white dark:text-white"
+      >Your description</label
+    >
+    <textarea
+      [ngClass]="{
+        ' focus:ring-red-600 focus:border-red-600 border-red-600':
+          isFieldInvalid('content'),
+        ' focus:ring-blue-500 ': !isFieldInvalid('content')
+      }"
+      id="content"
+      rows="4"
+      class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border-2 border-gray-300 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+      placeholder="Leave a comment..."
+      formControlName="content"
+    ></textarea>
+  </div>
+  <div class="relative z-0 w-full">
+    <div class="flex justify-between items-center">
+      <div class="flex items-start">
+        <div class="flex items-center h-5">
+          <input
+            id="microphoneRequired"
+            type="checkbox"
+            value=""
+            class="w-4 h-4 border border-gray-300 rounded-sm active:border-none focus:ring-0 focus:outline-none bg-gray-50 active:outline-none dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-blue-600 dark:ring-offset-gray-800 dark:focus:ring-offset-gray-800"
+            formControlName="microphoneRequired"
+          />
+        </div>
+        <label
+          for="microphoneRequired"
+          class="ms-2 text-sm font-medium text-white dark:text-gray-300"
+          >Microphone required</label
+        >
+      </div>
+      <div class="flex items-center gap-2">
+        <label for="number-input" class="block text-sm font-medium text-white"
+          >Age:</label
+        >
+        <input
+          type="number"
+          id="minimumAge"
+          formControlName="minimumAge"
+          aria-describedby="helper-text-explanation"
+          class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          min="14"
+          max="100"
+        />
+      </div>
+    </div>
+  </div>
+  <div class="relative z-0 w-full flex gap-2">
+    <div class="flex-1">
+      <label for="underline_select" class="sr-only">Underline select</label>
+      <!-- https://angular.dev/guide/templates/variables#template-reference-variables -->
+      <select
+        #gameSelect
+        id="underline_select"
+        class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-gray-200 appearance-none dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-gray-200 peer"
+      >
+        <option value="" disabled selected>Choose the game</option>
+        @for (game of remainGames; track game.id) {
+        <option class="text-black" [value]="game.title">
+          {{ game.title }}
+        </option>
+        }
+      </select>
+    </div>
+    <button
+      class="text-white bg-gradient-secondary hover:bg-hover-gradient-secondary transition active:ring-2 sm:w-auto active:outline-none active:ring-purple-200 font-medium rounded-lg text-sm px-5 py-2.5 text-center"
+      type="button"
+      (click)="addGame(gameSelect.value)"
+    >
+      +
+    </button>
+  </div>
+  <div class="relative z-0 w-full flex gap-2">
+    <ul class="flex gap-1 flex-wrap">
+      @for (gameForm of games.controls; track $index) {
+      <li class="text-white text-sm">
+        <button
+          type="button"
+          class="hover:text-red-600"
+          (click)="deleteGame($index, gameForm.value.name!)"
+        >
+          {{ gameForm.value.name + "," }}
+        </button>
+      </li>
+      }
+    </ul>
+  </div>
+  <div class="flex justify-center items-center">
+    <app-form-button [disabled]="postForm.invalid">
+      {{ "Add post" }}
+    </app-form-button>
+  </div>
+</form>
