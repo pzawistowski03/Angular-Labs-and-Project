@@ -7,7 +7,6 @@ import {
   concatMap,
   exhaustMap,
   map,
-  mergeMap,
   of,
   switchMap,
   tap,
@@ -28,7 +27,7 @@ export class AuthEffects {
   public login$ = createEffect(() =>
     this.actions$.pipe(
       ofType(AuthActions.login),
-      mergeMap((action) =>
+      exhaustMap((action) =>
         this.authService.login(action.credentials).pipe(
           map((response) => {
             this.toastr.success('Successfully logged in');
@@ -93,7 +92,7 @@ export class AuthEffects {
   public getUser$ = createEffect(() =>
     this.actions$.pipe(
       ofType(AuthActions.getUser),
-      mergeMap(() =>
+      switchMap(() =>
         this.authService.getUserByToken().pipe(
           map((response) => {
             return AuthActions.userSuccess({
