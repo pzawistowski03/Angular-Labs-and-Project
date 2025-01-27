@@ -10,3 +10,11 @@ export interface Post {
   readonly createdAt: Date;
   readonly games: Game[];
 }
+
+export interface PostCreateDto {
+  readonly title: string;
+  readonly content: string;
+  readonly microphoneRequired: boolean;
+  readonly minimumAge: number;
+  readonly games: Game[];
+}

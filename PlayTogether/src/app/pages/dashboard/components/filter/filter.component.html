@@ -3,8 +3,8 @@
   (ngSubmit)="onSortAndFilter()"
   class="flex flex-col gap-2 justify-between"
 >
-  <div class="flex md:flex-row flex-col gap-6 text-base md:text-xl">
-    <ul class="flex-1">
+  <div class="flex md:flex-row flex-col text-base md:text-xl">
+    <ul class="flex-1 flex flex-col gap-2">
       <div>{{ "Filter" }}</div>
       <li>
         <label class="flex justify-center items-center">
@@ -17,17 +17,7 @@
         </label>
       </li>
       <li>
-        <label class="flex justify-center items-center">
-          Microphone:
-          <input
-            formControlName="filterMicrophone"
-            type="checkbox"
-            class="text-black"
-          />
-        </label>
-      </li>
-      <li>
-        <label for="filterGame">Select game</label>
+        <label for="filterGame">Select game:</label>
         <select
           formControlName="filterGame"
           id="filterGame"
@@ -40,11 +30,22 @@
           }
         </select>
       </li>
+      <li>
+        <label class="flex justify-center items-center">
+          Microphone:
+          <input
+            formControlName="filterMicrophone"
+            type="checkbox"
+            class="text-black"
+          />
+        </label>
+      </li>
     </ul>
+    <div class="mx-3 border-l-2 border-gray-700"></div>
     <div class="flex-1 flex-col">
       <div>{{ "Sort" }}</div>
       <div class="flex-1 flex justify-between items-center h-full">
-        <ul class="text-base md:text-xl">
+        <ul class="text-base md:text-xl text-start">
           <li>
             <label>
               <input
@@ -72,7 +73,7 @@
             </label>
           </li>
         </ul>
-        <ul class="text-base md:text-xl">
+        <ul class="text-base md:text-xl text-start">
           <li>
             <label>
               <input type="radio" formControlName="sortOrder" value="asc" />
@@ -89,7 +90,7 @@
       </div>
     </div>
   </div>
-  <app-form-button [disabled]="sortAndFilterForm.invalid">
+  <app-form-button [disabled]="sortAndFilterForm.invalid" class="mt-4">
     Apply</app-form-button
   >
 </form>

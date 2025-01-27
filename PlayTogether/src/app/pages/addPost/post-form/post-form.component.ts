@@ -13,7 +13,7 @@ import { AppState } from '../../../store/auth';
 import { Subscription } from 'rxjs';
 import { Game } from '../../../features/dto/game.model';
 import { selectGames } from '../../../store/games/game.selector';
-
+import * as PostActions from '../../../store/post/post.actions';
 interface PostForm {
   readonly title: FormControl<string | null>;
   readonly content: FormControl<string | null>;
@@ -23,7 +23,7 @@ interface PostForm {
 }
 
 interface GameForm {
-  name: FormControl<string | null>;
+  title: FormControl<string | null>;
 }
 
 @Component({
@@ -69,7 +69,7 @@ export class PostFormComponent implements OnInit, OnDestroy {
     minimumAge: new FormControl(14, {
       validators: [
         Validators.required,
-        Validators.min(12),
+        Validators.min(14),
         Validators.max(100),
       ],
     }),
@@ -95,6 +95,40 @@ export class PostFormComponent implements OnInit, OnDestroy {
     return null;
   }
 
+  protected get contentError(): string | null {
+    const contentControl = this.postForm.controls.content;
+    if (contentControl.errors) {
+      if (contentControl.errors['required']) {
+        return 'Content is required.';
+      }
+      if (
+        contentControl.errors['minlength'] ||
+        contentControl.errors['maxlength']
+      ) {
+        return `Must have 2 - 500 characters.`;
+      }
+    }
+
+    return null;
+  }
+
+  protected get ageError(): string | null {
+    const ageControl = this.postForm.controls.minimumAge;
+    if (ageControl.errors) {
+      if (ageControl.errors['required']) {
+        return 'Age is required.';
+      }
+      if (ageControl.errors['max']) {
+        return `Must be a bit younger.`;
+      }
+      if (ageControl.errors['min']) {
+        return 'O.O';
+      }
+    }
+
+    return null;
+  }
+
   protected get games(): FormArray<FormGroup<GameForm>> {
     return this.postForm.controls.games as FormArray<FormGroup<GameForm>>;
   }
@@ -106,7 +140,7 @@ export class PostFormComponent implements OnInit, OnDestroy {
       );
       this.postForm.controls.games.push(
         new FormGroup<GameForm>({
-          name: new FormControl<string | null>(game),
+          title: new FormControl<string | null>(game),
         })
       );
     }
@@ -127,7 +161,18 @@ export class PostFormComponent implements OnInit, OnDestroy {
   }
 
   protected onSubmit(): void {
-    console.log(this.postForm.controls.content.valid);
-    console.log(this.postForm.value);
+    if (this.postForm.valid) {
+      this.store.dispatch(
+        PostActions.createPost({
+          post: {
+            title: this.postForm.value.title!,
+            content: this.postForm.value.content!,
+            minimumAge: this.postForm.value.minimumAge!,
+            microphoneRequired: this.postForm.value.microphoneRequired!,
+            games: this.postForm.value.games as Game[],
+          },
+        })
+      );
+    }
   }
 }

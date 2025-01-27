@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { Post } from '../../features/dto/post.model';
+import { Post, PostCreateDto } from '../../features/dto/post.model';
 import { SortAndFilterValues } from '../../pages/dashboard/components/filter/filter.component';
 
 @Injectable({
@@ -17,6 +17,12 @@ export class PostService {
 
   public getPost(id: string): Observable<Post> {
     return this.http.get<Post>(`${this.baseUrl}/${id}`);
+  }
+
+  public createPost(post: PostCreateDto): Observable<Post> {
+    return this.http.post<Post>(this.baseUrl, {
+      ...post,
+    });
   }
 
   public sortAndFilterPosts(

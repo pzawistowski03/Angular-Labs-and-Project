@@ -26,7 +26,7 @@
         class="peer-focus:font-medium text-white absolute text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
         >First name</label
       >
-      @if(firstNameIsInvalid) {
+      @if(isFieldInvalid('firstName')) {
       <p
         id="standard_error_help"
         class="mt-2 text-xs text-red-600 dark:text-red-400"
@@ -58,7 +58,7 @@
         class="peer-focus:font-medium absolute text-white text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
         >Last name</label
       >
-      @if(lastNameIsInvalid) {
+      @if(isFieldInvalid('lastName')) {
       <div
         id="standard_error_help"
         class="mt-2 w-full text-xs text-red-600 dark:text-red-400"
@@ -90,7 +90,7 @@
       for="username"
       >Username</label
     >
-    @if(usernameIsInvalid) {
+    @if(isFieldInvalid('username')) {
     <div
       id="standard_error_help"
       class="mt-2 w-full text-xs text-red-600 dark:text-red-400"
@@ -121,7 +121,7 @@
       for="email"
       >Email address</label
     >
-    @if(emailIsInvalid) {
+    @if(isFieldInvalid('email')) {
     <div
       id="standard_error_help"
       class="mt-2 w-full text-xs text-red-600 dark:text-red-400"
@@ -156,7 +156,7 @@
       for="password"
       >Password</label
     >
-    @if(passwordIsInvalid) {
+    @if(isFieldInvalid('passwordGroup.password')) {
     <div
       id="standard_error_help"
       class="mt-2 w-full text-xs text-red-600 dark:text-red-400"
@@ -191,7 +191,7 @@
       for="confirm_password"
       >Confirm password</label
     >
-    @if(confirmPasswordIsInvalid) {
+    @if(isFieldInvalid('passwordGroup.confirmPassword')) {
     <div
       id="standard_error_help"
       class="mt-2 w-full text-xs text-red-600 dark:text-red-400"

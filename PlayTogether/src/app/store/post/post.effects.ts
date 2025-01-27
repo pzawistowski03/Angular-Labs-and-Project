@@ -1,16 +1,18 @@
 import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
-import { catchError, map, mergeMap } from 'rxjs/operators';
+import { catchError, exhaustMap, map, mergeMap, tap } from 'rxjs/operators';
 import { PostService } from '../../services/post/post.service';
 import * as PostActions from './post.actions';
 import { ToastrService } from 'ngx-toastr';
+import { Router } from '@angular/router';
 
 @Injectable()
 export class PostEffects {
   public constructor(
     private postService: PostService,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private router: Router
   ) {}
 
   private actions$ = inject(Actions);
@@ -55,19 +57,40 @@ export class PostEffects {
     )
   );
 
-  // public createPost$ = createEffect(() =>
-  //   this.actions$.pipe(
-  //     ofType(PostActions.createPost),
-  //     mergeMap((action) =>
-  //       this.postService.createPost(action.post).pipe(
-  //         map((post) => PostActions.createPostSuccess({ post })),
-  //         catchError((error) =>
-  //           of(PostActions.createPostFailure({ error: error.message }))
-  //         )
-  //       )
-  //     )
-  //   )
-  // );
+  public navigateToPost$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(PostActions.createPostSuccess),
+        tap((action) => {
+          this.toastr.success('Post added successfully');
+
+          this.router.navigate([`/posts/${action.post.id}`]);
+        })
+      ),
+    { dispatch: false }
+  );
+
+  public createPost$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(PostActions.createPost),
+      exhaustMap((action) =>
+        this.postService.createPost(action.post).pipe(
+          map((post) => {
+            return PostActions.createPostSuccess({ post });
+          }),
+          catchError((error) => {
+            this.toastr.error(error.error.message);
+
+            return of(
+              PostActions.createPostFailure({
+                error: error.error.message as string,
+              })
+            );
+          })
+        )
+      )
+    )
+  );
 
   // public deletePost$ = createEffect(() =>
   //   this.actions$.pipe(

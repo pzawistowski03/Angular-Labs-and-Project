@@ -22,7 +22,14 @@ export const POST_ROUTES: Routes = [
       gamesResolver,
     },
   },
-  // popraw, że jak nie znajdzie to żeby przekierowywało na not found
+  {
+    path: ':postId/form',
+    component: AddPostComponent,
+    resolve: {
+      gamesResolver,
+    },
+  },
+
   {
     path: ':postId',
     component: PostComponent,

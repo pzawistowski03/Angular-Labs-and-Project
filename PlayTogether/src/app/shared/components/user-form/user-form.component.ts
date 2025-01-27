@@ -116,10 +116,6 @@ export class UserFormComponent implements OnInit, OnDestroy {
     }),
   });
 
-  protected get firstNameIsInvalid(): boolean {
-    return this.isFieldInvalid('firstName');
-  }
-
   protected get firstNameErrors(): string | null {
     const firstNameControl = this.userForm.controls.firstName;
     if (firstNameControl.errors) {
@@ -138,10 +134,6 @@ export class UserFormComponent implements OnInit, OnDestroy {
     }
 
     return null;
-  }
-
-  protected get lastNameIsInvalid(): boolean {
-    return this.isFieldInvalid('lastName');
   }
 
   protected get lastNameErrors(): string | null {
@@ -164,10 +156,6 @@ export class UserFormComponent implements OnInit, OnDestroy {
     return null;
   }
 
-  protected get usernameIsInvalid(): boolean {
-    return this.isFieldInvalid('username');
-  }
-
   protected get usernameErrors(): string | null {
     const usernameControl = this.userForm.controls.username;
     if (usernameControl.errors) {
@@ -188,10 +176,6 @@ export class UserFormComponent implements OnInit, OnDestroy {
     return null;
   }
 
-  protected get emailIsInvalid(): boolean {
-    return this.isFieldInvalid('email');
-  }
-
   protected get emailErrors(): string | null {
     const emailCotnrol = this.userForm.controls.email;
     if (emailCotnrol.errors) {
@@ -204,10 +188,6 @@ export class UserFormComponent implements OnInit, OnDestroy {
     }
 
     return null;
-  }
-
-  protected get passwordIsInvalid(): boolean {
-    return this.isFieldInvalid('passwordGroup.password');
   }
 
   protected get passwordErrors(): string | null {
@@ -225,10 +205,6 @@ export class UserFormComponent implements OnInit, OnDestroy {
     }
 
     return null;
-  }
-
-  protected get confirmPasswordIsInvalid(): boolean {
-    return this.isFieldInvalid('passwordGroup.confirmPassword');
   }
 
   protected get confirmPasswordErrors(): string | null {
