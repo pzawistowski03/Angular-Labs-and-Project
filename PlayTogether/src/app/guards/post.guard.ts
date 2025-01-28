@@ -26,10 +26,12 @@ export const postGuard: CanActivateFn = (route) => {
 
   return getPost().pipe(
     switchMap(() => {
-      router.navigate(['/posts']);
-
       return of(true);
     }),
-    catchError(() => of(false))
+    catchError(() => {
+      router.navigate(['/posts']);
+
+      return of(false);
+    })
   );
 };
