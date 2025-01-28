@@ -13,13 +13,15 @@ import {
 } from 'rxjs';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
+import { TranslateService } from '@ngx-translate/core';
 
 @Injectable()
 export class AuthEffects {
   public constructor(
     private authService: AuthService,
     private router: Router,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private translate: TranslateService
   ) {}
 
   private actions$ = inject(Actions);
@@ -83,8 +85,12 @@ export class AuthEffects {
           AuthActions.registerFailure,
           AuthActions.updateUserFailue
         ),
-        tap((action) => {
-          this.toastr.error(action.error);
+        switchMap((action) => {
+          return this.translate.get('ERROR.' + action.error).pipe(
+            tap((translatedError) => {
+              this.toastr.error(translatedError);
+            })
+          );
         })
       ),
     { dispatch: false }

@@ -14,6 +14,7 @@ import { selectError, selectUser } from '../../../store/auth/auth.selector';
 import { confirmPassword } from '../../validators/confirm-password.validator';
 import * as AuthActions from '../../../store/auth/auth.actions';
 import { UserCredentials } from '../../../features/dto/auth.model';
+import { TranslatePipe } from '@ngx-translate/core';
 
 interface UserForm {
   readonly firstName: FormControl<string | null>;
@@ -30,7 +31,13 @@ interface PasswordsForm {
 
 @Component({
   selector: 'app-user-form',
-  imports: [ReactiveFormsModule, FormButtonComponent, NgClass, AsyncPipe],
+  imports: [
+    ReactiveFormsModule,
+    FormButtonComponent,
+    TranslatePipe,
+    NgClass,
+    AsyncPipe,
+  ],
   templateUrl: './user-form.component.html',
   styleUrl: './user-form.component.scss',
 })
@@ -120,16 +127,16 @@ export class UserFormComponent implements OnInit, OnDestroy {
     const firstNameControl = this.userForm.controls.firstName;
     if (firstNameControl.errors) {
       if (firstNameControl.errors['required']) {
-        return 'First name is required.';
+        return 'SIGN_UP.FORM.FIRST_NAME_REQUIRED';
       }
       if (
         firstNameControl.errors['minlength'] ||
         firstNameControl.errors['maxlength']
       ) {
-        return `Must have 2 - 25 characters.`;
+        return `SIGN_UP.FORM.FIRST_NAME_LENGTH`;
       }
       if (firstNameControl.errors['pattern']) {
-        return 'Must contain letters only.';
+        return 'SIGN_UP.FORM.FIRST_NAME_PATTERN';
       }
     }
 
@@ -140,16 +147,16 @@ export class UserFormComponent implements OnInit, OnDestroy {
     const lastNameControl = this.userForm.controls.lastName;
     if (lastNameControl.errors) {
       if (lastNameControl.errors['required']) {
-        return 'Last name is required.';
+        return 'SIGN_UP.FORM.LAST_NAME_REQUIRED';
       }
       if (
         lastNameControl.errors['minlength'] ||
         lastNameControl.errors['maxlength']
       ) {
-        return `Must have 2 - 25 characters.`;
+        return `SIGN_UP.FORM.LAST_NAME_LENGTH`;
       }
       if (lastNameControl.errors['pattern']) {
-        return 'Must contain letters only.';
+        return 'SIGN_UP.FORM.LAST_NAME_PATTERN';
       }
     }
 
@@ -160,16 +167,16 @@ export class UserFormComponent implements OnInit, OnDestroy {
     const usernameControl = this.userForm.controls.username;
     if (usernameControl.errors) {
       if (usernameControl.errors['required']) {
-        return 'Username is required.';
+        return 'SIGN_UP.FORM.USERNAME_REQUIRED';
       }
       if (
         usernameControl.errors['minlength'] ||
         usernameControl.errors['maxlength']
       ) {
-        return `Must have 8 - 25 characters.`;
+        return `SIGN_UP.FORM.USERNAME_LENGTH`;
       }
       if (usernameControl.errors['pattern']) {
-        return 'Must contain letters and digitals only.';
+        return 'SIGN_UP.FORM.USERNAME_PATTERN';
       }
     }
 
@@ -177,13 +184,13 @@ export class UserFormComponent implements OnInit, OnDestroy {
   }
 
   protected get emailErrors(): string | null {
-    const emailCotnrol = this.userForm.controls.email;
-    if (emailCotnrol.errors) {
-      if (emailCotnrol.errors['required']) {
-        return 'Email is required.';
+    const emailControl = this.userForm.controls.email;
+    if (emailControl.errors) {
+      if (emailControl.errors['required']) {
+        return 'SIGN_UP.FORM.EMAIL_REQUIRED';
       }
-      if (emailCotnrol.errors['email']) {
-        return 'Email is not valid.';
+      if (emailControl.errors['email']) {
+        return 'SIGN_UP.FORM.EMAIL_INVALID';
       }
     }
 
@@ -194,13 +201,13 @@ export class UserFormComponent implements OnInit, OnDestroy {
     const passwordErrors = this.userForm.controls.passwordGroup.get('password');
     if (passwordErrors?.errors) {
       if (passwordErrors.errors['required']) {
-        return 'Password is required.';
+        return 'SIGN_UP.FORM.PASSWORD_REQUIRED';
       }
       if (
         passwordErrors.errors['minlength'] ||
         passwordErrors.errors['maxlength']
       ) {
-        return `Must have 8 - 50 characters.`;
+        return 'SIGN_UP.FORM.PASSWORD_LENGTH';
       }
     }
 
@@ -212,16 +219,16 @@ export class UserFormComponent implements OnInit, OnDestroy {
       this.userForm.controls.passwordGroup.get('confirmPassword');
     if (confirmPasswordErrors?.errors) {
       if (confirmPasswordErrors.errors['required']) {
-        return 'Password is required.';
+        return 'SIGN_UP.FORM.CONFIRM_PASSWORD_REQUIRED';
       }
       if (
         confirmPasswordErrors.errors['minlength'] ||
         confirmPasswordErrors.errors['maxlength']
       ) {
-        return `Must have 8 - 50 characters.`;
+        return 'SIGN_UP.FORM.PASSWORD_LENGTH';
       }
       if (confirmPasswordErrors.errors['isEqual']) {
-        return 'Passwords do not match.';
+        return 'SIGN_UP.FORM.CONFIRM_PASSWORD_MATCH';
       }
     }
 

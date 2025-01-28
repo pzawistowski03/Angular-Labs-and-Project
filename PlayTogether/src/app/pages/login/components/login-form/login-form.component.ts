@@ -11,6 +11,7 @@ import { Store } from '@ngrx/store';
 import { selectError } from '../../../../store/auth/auth.selector';
 import { Observable } from 'rxjs';
 import { AsyncPipe, NgClass } from '@angular/common';
+import { TranslatePipe } from '@ngx-translate/core';
 
 interface LoginForm {
   readonly email: FormControl<string | null>;
@@ -19,7 +20,13 @@ interface LoginForm {
 
 @Component({
   selector: 'app-login-form',
-  imports: [NgClass, FormButtonComponent, AsyncPipe, ReactiveFormsModule],
+  imports: [
+    NgClass,
+    FormButtonComponent,
+    AsyncPipe,
+    ReactiveFormsModule,
+    TranslatePipe,
+  ],
   templateUrl: './login-form.component.html',
   styleUrl: './login-form.component.scss',
 })
@@ -50,10 +57,10 @@ export class LoginFormComponent {
     const emailCotnrol = this.loginForm.controls.email;
     if (emailCotnrol.errors) {
       if (emailCotnrol.errors['required']) {
-        return 'Email is required.';
+        return 'LOGIN.FORM.EMAIL_REQUIRED';
       }
       if (emailCotnrol.errors['email']) {
-        return 'Email is not valid.';
+        return 'LOGIN.FORM.EMAIL_INVALID';
       }
     }
 
@@ -68,13 +75,13 @@ export class LoginFormComponent {
     const passwordControl = this.loginForm.controls.password;
     if (passwordControl.errors) {
       if (passwordControl.errors['required']) {
-        return 'Password is required.';
+        return 'LOGIN.FORM.PASSWORD_REQUIRED';
       }
       if (
         passwordControl.errors['minlength'] ||
         passwordControl.errors['maxlength']
       ) {
-        return `Must have 8 - 50 characters.`;
+        return `LOGIN.FORM.PASSWORD_LENGTH`;
       }
     }
 

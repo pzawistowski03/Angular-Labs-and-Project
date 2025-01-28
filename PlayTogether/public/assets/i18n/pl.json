@@ -1,0 +1,45 @@
+{
+  "ERROR": {
+    "BAD_CREDENTIALS": "Email lub hasło są niepoprawne."
+  },
+  "LOGIN": {
+    "FORM": {
+      "EMAIL": "Adres email",
+      "EMAIL_REQUIRED": "Email jest wymagany.",
+      "EMAIL_INVALID": "Email jest niepoprawny",
+      "PASSWORD": "Hasło",
+      "PASSWORD_REQUIRED": "Hasło jest wymagane",
+      "PASSWORD_LENGTH": "Hasło musi mieć od 8 do 50 znaków."
+    },
+    "NO_ACCOUNT": "Nie masz konta?",
+    "HAVE_ACCOUNT": "Masz już konto?",
+    "SIGN_UP": "Zarejestruj się",
+    "SIGN_IN": "Zaloguj się"
+  },
+  "SIGN_UP": {
+    "FORM": {
+      "FIRST_NAME": "Imię",
+      "FIRST_NAME_REQUIRED": "Imię jest wymagane.",
+      "FIRST_NAME_LENGTH": "Musi mieć 2 - 25 znaków.",
+      "FIRST_NAME_PATTERN": "Musi zawierać tylko litery.",
+      "LAST_NAME": "Nazwisko",
+      "LAST_NAME_REQUIRED": "Nazwisko jest wymagane.",
+      "LAST_NAME_LENGTH": "Musi mieć 2 - 25 znaków.",
+      "LAST_NAME_PATTERN": "Musi zawierać tylko litery.",
+      "USERNAME": "Nazwa użytkownika",
+      "USERNAME_REQUIRED": "Nazwa użytkownika jest wymagana.",
+      "USERNAME_LENGTH": "Musi mieć od 8 do 25 znaków.",
+      "USERNAME_PATTERN": "Musi zawierać tylko litery i cyfry",
+      "EMAIL": "Adres email",
+      "EMAIL_REQUIRED": "Email jest wymagany.",
+      "EMAIL_INVALID": "Email jest niepoprawny.",
+      "PASSWORD": "Hasło",
+      "PASSWORD_REQUIRED": "Hasło jest wymagane.",
+      "PASSWORD_LENGTH": "Musi mieć od 8 do 50 znaków.",
+      "CONFIRM_PASSWORD": "Potwierdź hasło",
+      "CONFIRM_PASSWORD_REQUIRED": "Potwierdzenie hasła jest wymagane.",
+      "CONFIRM_PASSWORD_LENGTH": "Musi mieć od 8 do 50 znaków.",
+      "CONFIRM_PASSWORD_MATCH": "Hasła muszą się zgadzać."
+    }
+  }
+}

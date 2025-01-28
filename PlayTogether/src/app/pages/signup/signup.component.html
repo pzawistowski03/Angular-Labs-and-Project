@@ -17,13 +17,13 @@
       </app-card>
       <app-card additionalStyles="border-gradient-tertiary">
         <div class="text-center text-white font-bold sm:text-2xl text-lg">
-          <span> Already have an account? </span>
+          <span> {{ "LOGIN.HAVE_ACCOUNT" | translate }} </span>
         </div>
         <app-button
           additionalStyles="bg-gradient-secondary hover:bg-hover-gradient-secondary"
           [routerLink]="'/login'"
         >
-          Sign In
+          {{ "LOGIN.SIGN_IN" | translate }}
         </app-button>
       </app-card>
     </div>
