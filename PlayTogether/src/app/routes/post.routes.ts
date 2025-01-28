@@ -6,6 +6,8 @@ import { selectedPostResolver } from '../resolve/selectedPost/selected-post.reso
 import { gamesResolver } from '../resolve/games/games.resolver';
 import { AddPostComponent } from '../pages/addPost/add-post/add-post.component';
 import { EditPostComponent } from '../pages/edit-post/edit-post.component';
+import { guestPostGuard } from '../guards/guest-post.guard';
+import { postGuard } from '../guards/post.guard';
 
 export const POST_ROUTES: Routes = [
   {
@@ -30,6 +32,7 @@ export const POST_ROUTES: Routes = [
       gamesResolver,
       selectedPostResolver,
     },
+    canActivate: [guestPostGuard],
   },
 
   {
@@ -38,5 +41,6 @@ export const POST_ROUTES: Routes = [
     resolve: {
       selectedPostResolver,
     },
+    canActivate: [postGuard],
   },
 ];

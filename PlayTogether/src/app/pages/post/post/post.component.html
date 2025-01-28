@@ -9,10 +9,14 @@
           class="w-full flex justify-between text-white dark:text-gray-400 flex-1"
         >
           <div>
-            {{ "Author: " + post.ownerUsername }}
+            {{ ("POST.AUTHOR" | translate) + post.ownerUsername }}
           </div>
           <div>
-            {{ post.createdAt | date : "yyyy-MM-dd HH:mm:ss" }}
+            {{
+              post.createdAt
+                | date
+                  : (currentLang === "pl" ? "yyyy-MM-dd HH:mm:ss" : "short")
+            }}
           </div>
         </div>
         <div
@@ -29,15 +33,15 @@
           class="text-white dark:text-gray-400 font-bold sm:text-lg text-sm w-full"
         >
           <div class="sm:text-lg text-md text-rose-600">
-            {{ "Requriments: " }}
+            {{ "POST.REQURIMENTS" | translate }}
           </div>
           <ul class="sm:text-lg text-md">
             <li>
-              {{ "Minimal age - " }}
+              {{ "POST.AGE" | translate }}
               <span class="text-emerald-600">{{ post.minimumAge }}</span>
             </li>
             <li>
-              {{ "Microphone - " }}
+              {{ "POST.MIC" | translate }}
               @if(post.microphoneRequired) {
               <ng-icon name="ionMic" class="text-lg text-emerald-600" />
               } @else {
@@ -46,7 +50,9 @@
             </li>
             <li>
               <div class="mt-4">
-                <div class="text-emerald-600">{{ "Games:" }}</div>
+                <div class="text-emerald-600">
+                  {{ "POST.GAMES" | translate }}
+                </div>
                 <ul>
                   @for(game of post.games; track game.title) {
                   <li>
@@ -60,7 +66,7 @@
           @if (user?.username === post.ownerUsername) {
           <div class="w-full flex justify-center">
             <app-button [routerLink]="'/posts/' + this.postId + '/form'">
-              Edytuj
+              {{ "POST.EDIT" | translate }}
             </app-button>
           </div>
           }

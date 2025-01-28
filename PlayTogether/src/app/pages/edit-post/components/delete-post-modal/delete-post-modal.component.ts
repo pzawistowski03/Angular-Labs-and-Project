@@ -7,9 +7,10 @@ import { Subscription } from 'rxjs';
 import { selectSelectedPost } from '../../../../store/post/post.selector';
 import * as PostActions from '../../../../store/post/post.actions';
 import { selectToken } from '../../../../store/auth/auth.selector';
+import { TranslatePipe } from '@ngx-translate/core';
 @Component({
   selector: 'app-delete-post-modal',
-  imports: [ButtonComponent, CardComponent],
+  imports: [ButtonComponent, CardComponent, TranslatePipe],
   templateUrl: './delete-post-modal.component.html',
   styleUrl: './delete-post-modal.component.scss',
 })
@@ -17,6 +18,7 @@ export class DeletePostModalComponent implements OnInit, OnDestroy {
   private postId: string = '';
   private token: string = '';
   private sub!: Subscription;
+  protected isVisible: boolean = false;
   public constructor(private store: Store<AppState>) {}
 
   public ngOnInit(): void {
@@ -37,7 +39,6 @@ export class DeletePostModalComponent implements OnInit, OnDestroy {
   public ngOnDestroy(): void {
     this.sub.unsubscribe();
   }
-  protected isVisible: boolean = false;
 
   protected onClick(): void {
     this.isVisible = !this.isVisible;

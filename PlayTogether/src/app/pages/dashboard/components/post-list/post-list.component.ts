@@ -11,10 +11,11 @@ import {
   SortAndFilterValues,
 } from '../filter/filter.component';
 import { PostService } from '../../../../services/post/post.service';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-post-list',
-  imports: [CardComponent, DatePipe, FilterComponent],
+  imports: [CardComponent, FilterComponent, TranslatePipe, DatePipe],
   templateUrl: './post-list.component.html',
   styleUrl: './post-list.component.scss',
 })
@@ -22,9 +23,11 @@ export class PostListComponent implements OnInit, OnDestroy {
   protected posts: Post[] = [];
   protected filteredAndSorted: Post[] = [];
   private sub!: Subscription;
+  protected currentLang: string = '';
   public constructor(
     private store: Store<AppState>,
-    private postService: PostService
+    private postService: PostService,
+    private translate: TranslateService
   ) {}
 
   public ngOnInit(): void {
@@ -35,6 +38,8 @@ export class PostListComponent implements OnInit, OnDestroy {
       }));
       this.filteredAndSorted = [...this.posts];
     });
+
+    this.currentLang = this.translate.currentLang;
   }
 
   public ngOnDestroy(): void {

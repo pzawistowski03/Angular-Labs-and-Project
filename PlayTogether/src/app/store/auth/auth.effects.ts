@@ -32,11 +32,10 @@ export class AuthEffects {
       exhaustMap((action) =>
         this.authService.login(action.credentials).pipe(
           map((response) => {
-            this.toastr.success('Successfully logged in');
-
             return AuthActions.loginSuccess({
               token: response.token,
               user: response.user,
+              message: 'LOGIN.FORM.SUCCESS',
             });
           }),
           catchError((error) => {
@@ -57,11 +56,10 @@ export class AuthEffects {
       exhaustMap((action) =>
         this.authService.register(action.credentials).pipe(
           map((response) => {
-            this.toastr.success('Successfully registered');
-
             return AuthActions.registerSuccess({
               token: response.token,
               user: response.user,
+              message: 'SIGN_UP.FORM.SUCCESS',
             });
           }),
           catchError((error) => {
@@ -73,6 +71,24 @@ export class AuthEffects {
           })
         )
       )
+    )
+  );
+
+  public authSuccess = createEffect(() =>
+    this.actions$.pipe(
+      ofType(
+        AuthActions.loginSuccess,
+        AuthActions.registerSuccess,
+        AuthActions.updateUserSuccess,
+        AuthActions.deleteUserSuccess
+      ),
+      switchMap((action) => {
+        return this.translate.get(action.message).pipe(
+          tap((translatedMessage) => {
+            this.toastr.success(translatedMessage);
+          })
+        );
+      })
     )
   );
 
@@ -135,10 +151,9 @@ export class AuthEffects {
       concatMap((action) =>
         this.authService.updateUser(action.credentials).pipe(
           map((response) => {
-            this.toastr.success('Successfully updated');
-
             return AuthActions.updateUserSuccess({
               user: response,
+              message: 'UPDATE.FORM.SUCCESS',
             });
           }),
           catchError((error) => {
@@ -159,14 +174,14 @@ export class AuthEffects {
       exhaustMap((action) => {
         return this.authService.deleteUser(action.token).pipe(
           map(() => {
-            this.toastr.success('Successfully deleted');
-
-            return AuthActions.deleteUserSuccess();
+            return AuthActions.deleteUserSuccess({
+              message: 'DELETE.SUCCESS',
+            });
           }),
           catchError(() => {
             return of(
               AuthActions.deleteUserFailure({
-                error: 'Something went wrong',
+                error: 'ERROR.INTERNAL',
               })
             );
           })
@@ -179,11 +194,14 @@ export class AuthEffects {
     () =>
       this.actions$.pipe(
         ofType(AuthActions.logout, AuthActions.deleteUserSuccess),
-        tap(() => {
-          this.toastr.success('Successfully logout');
-
-          return this.router.navigate(['/login']);
-        })
+        switchMap(() =>
+          this.translate.get('LOGOUT.SUCCESS').pipe(
+            tap((translatedMessage) => {
+              this.toastr.success(translatedMessage);
+              this.router.navigate(['/login']);
+            })
+          )
+        )
       ),
     { dispatch: false }
   );

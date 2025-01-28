@@ -211,7 +211,9 @@
 
   <div class="flex justify-center items-center">
     <app-form-button [disabled]="userForm.invalid">
-      {{ user ? "Update profile" : ("LOGIN.SIGN_UP" | translate) }}
+      {{
+        user ? ("PROFILE.UPDATE" | translate) : ("LOGIN.SIGN_UP" | translate)
+      }}
     </app-form-button>
   </div>
 </form>

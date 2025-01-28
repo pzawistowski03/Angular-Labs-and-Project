@@ -23,14 +23,14 @@
       }"
       class="peer-focus:font-medium text-white absolute text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
       for="username"
-      >Title</label
+      >{{ "POST.FORM.TITLE" | translate }}</label
     >
-    @if(isFieldInvalid('title')) {
+    @if(isFieldInvalid('title') && titleError) {
     <p
       id="standard_error_help"
       class="mt-2 text-xs text-red-600 dark:text-red-400"
     >
-      {{ titleError }}
+      {{ titleError | translate }}
     </p>
     }
   </div>
@@ -42,7 +42,7 @@
       }"
       for="content"
       class="block mb-2 text-sm font-medium text-white dark:text-white"
-      >Your description</label
+      >{{ "POST.FORM.CONTENT" | translate }}</label
     >
     <textarea
       [ngClass]="{
@@ -53,15 +53,15 @@
       id="content"
       rows="4"
       class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border-2 border-gray-300 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-      placeholder="Leave a comment..."
+      placeholder=""
       formControlName="content"
     ></textarea>
-    @if(isFieldInvalid('content')) {
+    @if(isFieldInvalid('content') && contentError) {
     <p
       id="standard_error_help"
       class="mt-2 text-xs text-red-600 dark:text-red-400"
     >
-      {{ contentError }}
+      {{ contentError | translate }}
     </p>
     }
   </div>
@@ -80,13 +80,15 @@
         <label
           for="microphoneRequired"
           class="ms-2 text-sm font-medium text-white dark:text-gray-300"
-          >Microphone required</label
+          >{{ "POST.FORM.MIC" | translate }}</label
         >
       </div>
       <div class="flex flex-col gap-2">
         <div class="flex items-center gap-2">
-          <label for="number-input" class="block text-sm font-medium text-white"
-            >Age:</label
+          <label
+            for="number-input"
+            class="block text-sm font-medium text-white"
+            >{{ "POST.FORM.AGE" | translate }}</label
           >
           <input
             type="number"
@@ -98,12 +100,12 @@
             max="100"
           />
         </div>
-        @if(isFieldInvalid('minimumAge')) {
+        @if(isFieldInvalid('minimumAge') && ageError) {
         <p
           id="standard_error_help"
           class="text-end text-xs text-red-600 dark:text-red-400"
         >
-          {{ ageError }}
+          {{ ageError | translate }}
         </p>
         }
       </div>
@@ -118,7 +120,9 @@
         id="underline_select"
         class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-gray-200 appearance-none dark:text-gray-400 dark:border-gray-700 focus:outline-none focus:ring-0 focus:border-gray-200 peer"
       >
-        <option value="" disabled selected>Choose the game</option>
+        <option value="" disabled selected>
+          {{ "POST.FORM.GAME" | translate }}
+        </option>
         @for (game of remainGames; track game.id) {
         <option class="text-black" [value]="game.title">
           {{ game.title }}
@@ -152,9 +156,9 @@
   <div class="flex justify-center items-center">
     <app-form-button [disabled]="postForm.invalid">
       @if(user && post && user.username === post.ownerUsername) {
-      {{ "Edit Post " }}
+      {{ "POST.FORM.EDIT" | translate }}
       } @else {
-      {{ "Add post " }}
+      {{ "POST.FORM.ADD" | translate }}
       }
     </app-form-button>
   </div>

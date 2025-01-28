@@ -17,6 +17,7 @@ import { Store } from '@ngrx/store';
 import { AppState } from '../../../../store/auth';
 import { Game } from '../../../../features/dto/game.model';
 import { selectGames } from '../../../../store/games/game.selector';
+import { TranslatePipe } from '@ngx-translate/core';
 
 interface SortAndFilterForm {
   readonly sortCriteria: FormControl<'createdAt' | 'age' | 'title' | null>;
@@ -36,7 +37,7 @@ export interface SortAndFilterValues {
 
 @Component({
   selector: 'app-filter',
-  imports: [ReactiveFormsModule, FormButtonComponent],
+  imports: [ReactiveFormsModule, FormButtonComponent, TranslatePipe],
   templateUrl: './filter.component.html',
   styleUrl: './filter.component.scss',
 })

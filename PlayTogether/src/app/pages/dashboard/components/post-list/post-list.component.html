@@ -3,7 +3,7 @@
     <div
       class="text-center text-white font-bold sm:text-2xl text-lg px-2 w-full flex flex-col gap-4"
     >
-      <div>Posts</div>
+      <div>{{ "POST.POSTS" | translate }}</div>
       <div class="w-full flex gap-4 justify-between">
         <div class="flex-1 flex flex-col justify-center">
           <app-filter
@@ -26,16 +26,43 @@
             class="w-full flex justify-between text-white dark:text-gray-400 flex-1"
           >
             <div>
-              {{ "Author: " + post.ownerUsername }}
+              {{ ("POST.AUTHOR" | translate) + post.ownerUsername }}
             </div>
             <div>
-              {{ post.createdAt | date : "yyyy-MM-dd HH:mm:ss" }}
+              {{
+                post.createdAt
+                  | date
+                    : (currentLang === "pl" ? "yyyy-MM-dd HH:mm:ss" : "short")
+              }}
             </div>
           </div>
           <div
             class="text-white dark:text-gray-400 font-bold sm:text-2xl text-lg w-full"
           >
             {{ post.title }}
+          </div>
+          <div
+            class="flex w-full justify-between items-center text-white dark:text-gray-600"
+          >
+            <div class="">
+              <span>
+                {{ "POST.AGE" | translate }}
+              </span>
+              <span class="text-emerald-500">
+                {{ post.minimumAge }}
+              </span>
+            </div>
+            <div>
+              <span>
+                {{ "POST.GAMES" | translate }}
+              </span>
+              <span>
+                {{ post.games[0].title }}
+              </span>
+              @if(post.games.length > 1) {
+              <span>...</span>
+              }
+            </div>
           </div>
         </app-card>
       </a>

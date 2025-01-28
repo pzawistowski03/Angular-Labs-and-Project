@@ -11,7 +11,6 @@ import * as PostActions from '../../store/post/post.actions';
 import { Post } from '../../features/dto/post.model';
 export const selectedPostResolver: ResolveFn<Post | null> = (route) => {
   const store = inject(Store<AppState>);
-  const router = inject(Router);
   const id = route.paramMap.get('postId')!;
 
   return store.select(selectPostLoading).pipe(
@@ -27,8 +26,6 @@ export const selectedPostResolver: ResolveFn<Post | null> = (route) => {
       store.select(selectSelectedPost).pipe(
         take(1),
         catchError(() => {
-          router.navigate(['/posts']);
-
           return throwError(() => new Error('Posts not found'));
         })
       )

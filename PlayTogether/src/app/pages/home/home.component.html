@@ -16,26 +16,21 @@
       <app-card class="text-center" additionalStyles="border-gradient-tertiary">
         <div class="flex flex-col gap-4 justify-center items-center">
           <div class="text-center text-white font-bold sm:text-2xl text-lg">
-            <span>Welcome to </span>
+            <span>{{ "HOME.WELCOME" | translate }}</span>
 
             <span
               class="self-center font-semibold whitespace-nowrap text-cyan-900"
               >Play<span class="text-emerald-600">Together!</span>
             </span>
             <span>
-              Looking for teammates to share your gaming adventures with? You've
-              come to the right place! Our webiste is designed to help you
-              connect with players who share your interests, skill levels, and
-              favorite games. Whether you're into casual fun or competitive
-              challenges, start your journey by finding the perfect companions
-              here. Let’s play together and make gaming even more enjoyable!
+              {{ "HOME.MESSAGE" | translate }}
             </span>
           </div>
           <div>
             <app-button
               additionalStyles="text-xl bg-gradient-secondary hover:bg-hover-gradient-secondary"
               [routerLink]="'/login'"
-              >Join Now!</app-button
+              >{{ "HOME.JOIN" | translate }}</app-button
             >
           </div>
         </div></app-card

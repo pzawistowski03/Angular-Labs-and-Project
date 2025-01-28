@@ -12,12 +12,17 @@ import { initFlowbite } from 'flowbite';
 export class AppComponent implements OnInit {
   protected title = 'PlayTogether';
 
-  public constructor(private translate: TranslateService) {
-    // this.translate.use('pl');
-    this.translate.setDefaultLang('pl');
-  }
+  public constructor(private translate: TranslateService) {}
 
   public ngOnInit(): void {
+    const lang = localStorage.getItem('lang');
+    if (lang) {
+      this.translate.use(lang);
+    } else {
+      localStorage.setItem('lang', 'en');
+      this.translate.use('en');
+    }
+
     initFlowbite();
   }
 }

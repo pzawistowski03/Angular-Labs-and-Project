@@ -6,10 +6,11 @@ import { AppState } from '../../../../store/auth';
 import * as AuthActions from '../../../../store/auth/auth.actions';
 import { selectToken } from '../../../../store/auth/auth.selector';
 import { Subscription } from 'rxjs';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-delete-user',
-  imports: [CardComponent, ButtonComponent],
+  imports: [CardComponent, ButtonComponent, TranslatePipe],
   templateUrl: './delete-user.component.html',
   styleUrl: './delete-user.component.scss',
 })

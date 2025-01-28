@@ -8,6 +8,8 @@ import { AppState } from '../store/auth';
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const store = inject(Store<AppState>);
 
+  // nie do konca rozumiem zastosowanie interceptora, skoro mam guarda, ktory potrzebuje cos pobrac do sprawdzenia, to potem w interceptorze pobieram to drugi
+
   return store.select(selectToken).pipe(
     take(1),
     switchMap((token) => {

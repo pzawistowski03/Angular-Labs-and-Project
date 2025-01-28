@@ -19,6 +19,7 @@ import { selectUser } from '../../../store/auth/auth.selector';
 import { Post } from '../../../features/dto/post.model';
 import { selectSelectedPost } from '../../../store/post/post.selector';
 import { ActivatedRoute } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 interface PostForm {
   readonly title: FormControl<string | null>;
   readonly content: FormControl<string | null>;
@@ -33,7 +34,7 @@ interface GameForm {
 
 @Component({
   selector: 'app-post-form',
-  imports: [NgClass, FormButtonComponent, ReactiveFormsModule],
+  imports: [NgClass, FormButtonComponent, ReactiveFormsModule, TranslatePipe],
   templateUrl: './post-form.component.html',
   styleUrl: './post-form.component.scss',
 })
@@ -129,13 +130,13 @@ export class PostFormComponent implements OnInit, OnDestroy {
     const titleControl = this.postForm.controls.title;
     if (titleControl.errors) {
       if (titleControl.errors['required']) {
-        return 'Title is required.';
+        return 'POST.FORM.TITLE_REQUIRED';
       }
       if (
         titleControl.errors['minlength'] ||
         titleControl.errors['maxlength']
       ) {
-        return `Must have 2 - 50 characters.`;
+        return `POST.FORM.TITLE_LENGTH`;
       }
     }
 
@@ -146,13 +147,13 @@ export class PostFormComponent implements OnInit, OnDestroy {
     const contentControl = this.postForm.controls.content;
     if (contentControl.errors) {
       if (contentControl.errors['required']) {
-        return 'Content is required.';
+        return 'POST.FORM.CONTENT_REQUIRED';
       }
       if (
         contentControl.errors['minlength'] ||
         contentControl.errors['maxlength']
       ) {
-        return `Must have 2 - 500 characters.`;
+        return 'POST.FORM.CONTENT_LENGTH';
       }
     }
 
@@ -163,13 +164,13 @@ export class PostFormComponent implements OnInit, OnDestroy {
     const ageControl = this.postForm.controls.minimumAge;
     if (ageControl.errors) {
       if (ageControl.errors['required']) {
-        return 'Age is required.';
+        return 'POST.FORM.AGE_REQUIRED';
       }
       if (ageControl.errors['max']) {
-        return `Must be a bit younger.`;
+        return `POST.FORM.AGE_MAX`;
       }
       if (ageControl.errors['min']) {
-        return 'O.O';
+        return 'POST.FORM.AGE_MIN';
       }
     }
 

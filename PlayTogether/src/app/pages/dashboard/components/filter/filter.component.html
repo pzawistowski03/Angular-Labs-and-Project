@@ -5,10 +5,10 @@
 >
   <div class="flex md:flex-row flex-col text-base md:text-xl">
     <ul class="flex-1 flex flex-col gap-2">
-      <div>{{ "Filter" }}</div>
+      <div>{{ "FILTER.FILTER" | translate }}</div>
       <li>
         <label class="flex justify-center items-center">
-          Title:
+          {{ "FILTER.TITLE" | translate }}
           <input
             formControlName="filterTitle"
             type="text"
@@ -17,7 +17,7 @@
         </label>
       </li>
       <li>
-        <label for="filterGame">Select game:</label>
+        <label for="filterGame">{{ "FILTER.GAME" | translate }}</label>
         <select
           formControlName="filterGame"
           id="filterGame"
@@ -32,7 +32,7 @@
       </li>
       <li>
         <label class="flex justify-center items-center">
-          Microphone:
+          {{ "FILTER.MIC" | translate }}
           <input
             formControlName="filterMicrophone"
             type="checkbox"
@@ -43,7 +43,7 @@
     </ul>
     <div class="mx-3 border-l-2 border-gray-700"></div>
     <div class="flex-1 flex-col">
-      <div>{{ "Sort" }}</div>
+      <div>{{ "SORT.SORT" | translate }}</div>
       <div class="flex-1 flex justify-between items-center h-full">
         <ul class="text-base md:text-xl text-start">
           <li>
@@ -53,13 +53,13 @@
                 formControlName="sortCriteria"
                 value="createdAt"
               />
-              {{ "Created At" }}
+              {{ "SORT.CREATED_AT" | translate }}
             </label>
           </li>
           <li>
             <label>
               <input type="radio" formControlName="sortCriteria" value="age" />
-              {{ "Minimal age" }}
+              {{ "SORT.AGE" | translate }}
             </label>
           </li>
           <li>
@@ -69,7 +69,7 @@
                 formControlName="sortCriteria"
                 value="title"
               />
-              {{ "Title" }}
+              {{ "SORT.TITLE" | translate }}
             </label>
           </li>
         </ul>
@@ -77,13 +77,13 @@
           <li>
             <label>
               <input type="radio" formControlName="sortOrder" value="asc" />
-              {{ "ASC" }}
+              {{ "SORT.ASC" | translate }}
             </label>
           </li>
           <li>
             <label>
               <input type="radio" formControlName="sortOrder" value="desc" />
-              {{ "DESC" }}
+              {{ "SORT.DESC" | translate }}
             </label>
           </li>
         </ul>

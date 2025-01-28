@@ -4,6 +4,7 @@ export interface AuthState {
   token: string | null;
   user: UserCredentials | null;
   error: string | null;
+  message: string | null;
   loading: boolean;
 }
 
@@ -12,4 +13,5 @@ export const initialAuthState: AuthState = {
   user: null,
   error: null,
   loading: false,
+  message: null,
 };

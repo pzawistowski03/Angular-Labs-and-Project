@@ -1,11 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { CanActivateFn } from '@angular/router';
 
-import { ownerPostGuard } from './owner-post.guard';
+import { postGuard } from './post.guard';
 
-describe('ownerPostGuard', () => {
+describe('postGuard', () => {
   const executeGuard: CanActivateFn = (...guardParameters) => 
-      TestBed.runInInjectionContext(() => ownerPostGuard(...guardParameters));
+      TestBed.runInInjectionContext(() => postGuard(...guardParameters));
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
