@@ -11,7 +11,12 @@
       <app-card additionalStyles="border-gradient-primary ">
         <app-post-form class="w-full" />
       </app-card>
-      <app-delete-post-modal />
+      <!-- <app-delete-post-modal /> -->
+      <app-confirm-modal
+        [buttonContent]="'POST.DELETE.DELETE'"
+        [modalContent]="'POST.DELETE.MESSAGE'"
+        (handleAction)="deletePost()"
+      />
     </div>
   </main>
 </div>

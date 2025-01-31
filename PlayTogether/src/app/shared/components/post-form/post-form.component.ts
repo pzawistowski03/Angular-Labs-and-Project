@@ -54,7 +54,14 @@ export class PostFormComponent implements OnInit, OnDestroy {
     this.postId = this.route.snapshot.params['postId'] as string;
     this.sub = this.store.select(selectGames).subscribe((res) => {
       this.allGames = res;
-      this.remainGames = [...res];
+      this.remainGames = [
+        ...res.filter(
+          (game) =>
+            !this.postForm.controls.games.value.find(
+              (existingGame) => existingGame.title === game.title
+            )
+        ),
+      ];
     });
     this.sub.add(
       this.store.select(selectUser).subscribe((res) => {

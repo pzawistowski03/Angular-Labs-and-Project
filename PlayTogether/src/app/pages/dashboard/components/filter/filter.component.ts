@@ -65,7 +65,9 @@ export class FilterComponent implements OnInit, OnDestroy {
       }),
       filterMicrophone: new FormControl(null),
       filterGame: new FormControl(null),
-      sortCriteria: new FormControl<'createdAt' | 'age' | 'title' | null>(null),
+      sortCriteria: new FormControl<'createdAt' | 'age' | 'title' | null>(
+        'createdAt'
+      ),
       sortOrder: new FormControl<'asc' | 'desc' | null>(null),
     });
 

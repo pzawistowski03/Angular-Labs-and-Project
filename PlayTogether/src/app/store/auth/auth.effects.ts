@@ -2,15 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { AuthService } from '../../services/auth/auth.service';
 import * as AuthActions from './auth.actions';
-import {
-  catchError,
-  concatMap,
-  exhaustMap,
-  map,
-  of,
-  switchMap,
-  tap,
-} from 'rxjs';
+import { catchError, map, of, switchMap, tap } from 'rxjs';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
@@ -29,7 +21,7 @@ export class AuthEffects {
   public login$ = createEffect(() =>
     this.actions$.pipe(
       ofType(AuthActions.login),
-      exhaustMap((action) =>
+      switchMap((action) =>
         this.authService.login(action.credentials).pipe(
           map((response) => {
             return AuthActions.loginSuccess({
@@ -52,7 +44,7 @@ export class AuthEffects {
   public register$ = createEffect(() =>
     this.actions$.pipe(
       ofType(AuthActions.register),
-      exhaustMap((action) =>
+      switchMap((action) =>
         this.authService.register(action.credentials).pipe(
           map((response) => {
             return AuthActions.registerSuccess({
@@ -72,30 +64,34 @@ export class AuthEffects {
     )
   );
 
-  public registerSuccess$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(AuthActions.registerSuccess),
-      switchMap(() => {
-        return this.translate.get('SIGN_UP.FORM.SUCCESS').pipe(
-          tap((translatedMessage) => {
-            this.toastr.success(translatedMessage);
-          })
-        );
-      })
-    )
+  public registerSuccess$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(AuthActions.registerSuccess),
+        switchMap(() => {
+          return this.translate.get('SIGN_UP.FORM.SUCCESS').pipe(
+            tap((translatedMessage) => {
+              this.toastr.success(translatedMessage);
+            })
+          );
+        })
+      ),
+    { dispatch: false }
   );
 
-  public deleteSuccess$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(AuthActions.deleteUserSuccess),
-      switchMap(() => {
-        return this.translate.get('DELETE.SUCCESS').pipe(
-          tap((translatedMessage) => {
-            this.toastr.success(translatedMessage);
-          })
-        );
-      })
-    )
+  public deleteSuccess$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(AuthActions.deleteUserSuccess),
+        switchMap(() => {
+          return this.translate.get('DELETE.SUCCESS').pipe(
+            tap((translatedMessage) => {
+              this.toastr.success(translatedMessage);
+            })
+          );
+        })
+      ),
+    { dispatch: false }
   );
 
   public loginSuccess$ = createEffect(
@@ -197,7 +193,7 @@ export class AuthEffects {
   public updateUser$ = createEffect(() =>
     this.actions$.pipe(
       ofType(AuthActions.updateUser),
-      concatMap((action) =>
+      switchMap((action) =>
         this.authService.updateUser(action.credentials).pipe(
           map((response) => {
             return AuthActions.updateUserSuccess({

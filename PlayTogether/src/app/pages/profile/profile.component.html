@@ -12,7 +12,11 @@
       <app-card additionalStyles="border-gradient-primary ">
         <app-user-form class="w-full" />
       </app-card>
-      <app-delete-user />
+      <app-confirm-modal
+        [buttonContent]="'PROFILE.DELETE.DELETE'"
+        [modalContent]="'PROFILE.DELETE.MESSAGE'"
+        (handleAction)="onDelete()"
+      />
     </div>
   </main>
 </div>

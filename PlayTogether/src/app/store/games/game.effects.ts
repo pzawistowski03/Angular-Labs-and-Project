@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
-import { catchError, map, mergeMap } from 'rxjs/operators';
+import { catchError, map, mergeMap, switchMap } from 'rxjs/operators';
 import * as GameActions from './game.actions';
 import { ToastrService } from 'ngx-toastr';
 import { GameService } from '../../services/game/game.service';
@@ -18,7 +18,7 @@ export class GameEffects {
   public loadPosts$ = createEffect(() =>
     this.actions$.pipe(
       ofType(GameActions.loadGames),
-      mergeMap(() =>
+      switchMap(() =>
         this.gameService.getAllGame().pipe(
           map((games) => GameActions.loadGamesSuccess({ games })),
           catchError((error) => {

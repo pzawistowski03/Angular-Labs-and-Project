@@ -1,7 +1,14 @@
 import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
-import { catchError, exhaustMap, map, mergeMap, tap } from 'rxjs/operators';
+import {
+  catchError,
+  exhaustMap,
+  map,
+  mergeMap,
+  switchMap,
+  tap,
+} from 'rxjs/operators';
 import { PostService } from '../../services/post/post.service';
 import * as PostActions from './post.actions';
 import { ToastrService } from 'ngx-toastr';
@@ -20,7 +27,7 @@ export class PostEffects {
   public loadPosts$ = createEffect(() =>
     this.actions$.pipe(
       ofType(PostActions.loadPosts),
-      mergeMap(() =>
+      switchMap(() =>
         this.postService.getAllPosts().pipe(
           map((posts) => PostActions.loadPostsSuccess({ posts })),
           catchError(() => {
@@ -38,7 +45,7 @@ export class PostEffects {
   public loadPost$ = createEffect(() =>
     this.actions$.pipe(
       ofType(PostActions.loadPost),
-      exhaustMap((action) =>
+      switchMap((action) =>
         this.postService.getPost(action.id).pipe(
           map((post) => PostActions.loadPostSuccess({ post })),
           catchError((error) => {
@@ -93,7 +100,7 @@ export class PostEffects {
   public createPost$ = createEffect(() =>
     this.actions$.pipe(
       ofType(PostActions.createPost),
-      exhaustMap((action) =>
+      switchMap((action) =>
         this.postService.createPost(action.post).pipe(
           map((post) => {
             return PostActions.createPostSuccess({ post });
@@ -128,7 +135,7 @@ export class PostEffects {
   public updatePost$ = createEffect(() =>
     this.actions$.pipe(
       ofType(PostActions.updatePost),
-      exhaustMap((action) =>
+      switchMap((action) =>
         this.postService.updatePost(action.post, action.id).pipe(
           map((post) => {
             return PostActions.updatePostSuccess({ post });
@@ -174,7 +181,7 @@ export class PostEffects {
   public deletePost$ = createEffect(() =>
     this.actions$.pipe(
       ofType(PostActions.deletePost),
-      exhaustMap((action) =>
+      switchMap((action) =>
         this.postService.deletePost(action.id, action.token).pipe(
           map(() => PostActions.deletePostSuccess()),
           catchError((error) =>

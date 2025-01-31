@@ -81,11 +81,19 @@
         >
           <app-toggle-theme-button class="flex justify-center md:px-0 px-2" />
         </li>
+        @if(isVisible) {
         <li
-          class="md:p-2 h-[44px] rounded-lg flex md:px-0 px-4 transition bg-transparent hover:bg-black/15 hover:text-slate-50 cursor-pointer hover:shadow-md grow"
+          class="p-2 rounded-lg flex transition bg-transparent hover:bg-black/15 hover:text-slate-50 cursor-pointer hover:shadow-md grow"
         >
-          <app-toggle-language-button />
+          <app-toggle-language-button class="" />
         </li>
+        } @else {
+        <li
+          class="justify-center items-center md:p-2 h-[44px] rounded-lg flex md:px-0 px-4 transition bg-transparent hover:bg-black/15 hover:text-slate-50 cursor-pointer hover:shadow-md grow"
+        >
+          <app-toggle-language-button class="h-[24px]" />
+        </li>
+        }
       </ul>
     </div>
   </div>

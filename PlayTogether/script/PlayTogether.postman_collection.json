@@ -1,0 +1,406 @@
+{
+	"info": {
+		"_postman_id": "2ebfe42f-28a0-43fc-83bf-c7c003fc099b",
+		"name": "PlayTogether",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "31639583"
+	},
+	"item": [
+		{
+			"name": "authenticate Copy",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200 ok\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response contains authenticated data\", function () {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.user.firstName).to.be.a(\"string\");\r",
+							"    pm.expect(jsonData.user.firstName).to.not.be.null;\r",
+							"    pm.expect(jsonData.user.firstName).to.not.eql(\"\");\r",
+							"    pm.expect(jsonData.user.lastName).to.be.a(\"string\");\r",
+							"    pm.expect(jsonData.user.lastName).to.not.be.null;\r",
+							"    pm.expect(jsonData.user.lastName).to.not.eql(\"\");\r",
+							"    pm.expect(jsonData.user.email).to.be.a(\"string\");\r",
+							"    pm.expect(jsonData.user.email).to.not.be.null;\r",
+							"    pm.expect(jsonData.user.email).to.not.eql(\"\");\r",
+							"    pm.expect(jsonData.user.username).to.be.a(\"string\");\r",
+							"    pm.expect(jsonData.user.username).to.not.be.null;\r",
+							"    pm.expect(jsonData.user.username).to.not.eql(\"\");\r",
+							"    pm.collectionVariables.set(\"tokenAdmin\", jsonData.token)\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\": \"johndoe@mail.com\",\r\n    \"password\": \"@Haslo123\"\r\n}\r\n\r\n// {\r\n//     \"email\": \"robert.lewandowski@mail.com\",\r\n//     \"password\": \"@Haslo123\"\r\n// }\r\n// {    \r\n//     \"email\": \"michael.johnson@example.com\",\r\n//     \"password\": \"1qazXSW@\"\r\n// }\r\n\r\n// {\r\n//     \"email\": \"test4@mail.com\",\r\n//     \"password\": \"dsaDF@gdfgrdsa23\"\r\n// }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/api/v1/auth/authenticate",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"auth",
+						"authenticate"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "register Copy",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201 Created\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response contains registered data\", function () {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    pm.expect(jsonData.user.firstName).to.be.a(\"string\");\r",
+							"    pm.expect(jsonData.user.firstName).to.not.be.null;\r",
+							"    pm.expect(jsonData.user.firstName).to.not.eql(\"\");\r",
+							"    pm.expect(jsonData.user.lastName).to.be.a(\"string\");\r",
+							"    pm.expect(jsonData.user.lastName).to.not.be.null;\r",
+							"    pm.expect(jsonData.user.lastName).to.not.eql(\"\");\r",
+							"    pm.expect(jsonData.user.email).to.be.a(\"string\");\r",
+							"    pm.expect(jsonData.user.email).to.not.be.null;\r",
+							"    pm.expect(jsonData.user.email).to.not.eql(\"\");\r",
+							"    pm.expect(jsonData.user.username).to.be.a(\"string\");\r",
+							"    pm.expect(jsonData.user.username).to.not.be.null;\r",
+							"    pm.expect(jsonData.user.username).to.not.eql(\"\");\r",
+							"    pm.expect(jsonData).to.have.property(\"token\");\r",
+							"    pm.collectionVariables.set(\"tokenUser\", jsonData.token)\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Location header is correct\", function () {\r",
+							"    const jsonData = pm.response.json();\r",
+							"    const locationHeader = pm.response.headers.get(\"Location\");\r",
+							"    const username = jsonData.user.username;\r",
+							"    pm.expect(locationHeader).to.include(`/api/v1/auth/register/${username}`);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "// {\r\n//     \"username\": \"Pawel_dran2\",\r\n//     \"firstName\": \"Paweł\",\r\n//     \"lastName\": \"Szczęka\",\r\n//     \"email\": \"test4@mail.com\",\r\n//     \"password\": \"dsaDF@gdfgrdsa23\"\r\n// }\r\n// {\r\n//         \"username\": \"maria_wisniewska\",\r\n//         \"firstName\": \"Maria\",\r\n//         \"lastName\": \"Wiśniewska\",\r\n//         \"email\": \"maria.wisniewska@mail.com\",\r\n//         \"password\": \"@Haslo123\"\r\n// }\r\n// {\r\n//     \"username\": \"john_doe\",\r\n//     \"firstName\": \"John\",\r\n//     \"lastName\": \"Doe\",\r\n//     \"email\": \"johndoe@mail.com\",\r\n//     \"password\": \"@Haslo123\"\r\n// }\r\n\r\n{\r\n        \"username\": \"jan_kowalski\",\r\n        \"firstName\": \"Jan\",\r\n        \"lastName\": \"Kowalski\",\r\n        \"email\": \"jan.kowalski@mail.com\",\r\n        \"password\": \"@Haslo123\"\r\n}\r\n\r\n// {\r\n//         \"username\": \"robert_lewandowski\",\r\n//         \"firstName\": \"Robert\",\r\n//         \"lastName\": \"Lewandowski\",\r\n//         \"email\": \"robert.lewandowski@mail.com\",\r\n//         \"password\": \"@Haslo123\"\r\n// }\r\n\r\n//   \"password\": \"@Haslo123\"",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/api/v1/auth/register",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"auth",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add game",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{tokenAdmin}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\": \"Metin2\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/api/v1/games",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"games"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Games",
+			"request": {
+				"method": "GET",
+				"header": []
+			},
+			"response": []
+		},
+		{
+			"name": "Get All Posts",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{tokenAdmin}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8080/api/v1/posts",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"posts"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Add post",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{tokenAdmin}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"title\": \"Szukam ekipy do gry\",\r\n    \"content\": \"Tak jak w opisie szukam ekipy do baletów, dziwki dragi lasery, o tak pyk pyk pypk eluwina dla ojca matki curki syna\",\r\n    // \"microphoneRequired\": false,\r\n    \"minimumAge\": 64,\r\n    \"games\": [\r\n        {\r\n            \"title\": \"League Of Legends\"\r\n        },\r\n        {\r\n            \"title\": \"Tibia\"\r\n        }\r\n    ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/api/v1/posts",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"posts"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{tokenAdmin}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "localhost:8080/api/v1/posts/f8e2a07f-9075-468d-8207-48b1ed3896c8",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"posts",
+						"f8e2a07f-9075-468d-8207-48b1ed3896c8"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{tokenAdmin}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "localhost:8080/api/v1/auth",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"auth"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{tokenAdmin}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n        \"title\": \"Szukam ekipy do gry\",\r\n        \"content\": \"Contencik 2.0\",\r\n        \"microphoneRequired\": false,\r\n        \"minimumAge\": 14,\r\n        \"games\": [\r\n            {\r\n                \"title\": \"League Of Legends\"\r\n            },\r\n            {\r\n                \"title\": \"Rayman 2\"\r\n            }\r\n        ]\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/api/v1/posts/eedd7741-3430-42b0-97ae-fcd93b08cdc5",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"posts",
+						"eedd7741-3430-42b0-97ae-fcd93b08cdc5"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "New Request",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{tokenAdmin}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "localhost:8080/api/v1/posts/e44e0457-0b42-4b5f-89df-1fd88afaf16b",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"v1",
+						"posts",
+						"e44e0457-0b42-4b5f-89df-1fd88afaf16b"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "tokenAdmin",
+			"value": ""
+		},
+		{
+			"key": "tokenUser",
+			"value": ""
+		}
+	]
+}

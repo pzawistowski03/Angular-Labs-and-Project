@@ -1,6 +1,7 @@
 {
   "ERROR": {
     "FORBIDDEN": "Forbidden",
+    "DATA_EXSIST": "Data already exsist.",
     "INTERNAL": "Something went wrong",
     "BAD_CREDENTIALS": "Email or Password is incorrect. ",
     "FIRST_NAME": "First name",
