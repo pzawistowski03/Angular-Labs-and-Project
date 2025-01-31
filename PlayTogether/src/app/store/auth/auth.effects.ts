@@ -35,7 +35,6 @@ export class AuthEffects {
             return AuthActions.loginSuccess({
               token: response.token,
               user: response.user,
-              message: 'LOGIN.FORM.SUCCESS',
             });
           }),
           catchError((error) => {
@@ -59,7 +58,6 @@ export class AuthEffects {
             return AuthActions.registerSuccess({
               token: response.token,
               user: response.user,
-              message: 'SIGN_UP.FORM.SUCCESS',
             });
           }),
           catchError((error) => {
@@ -74,22 +72,60 @@ export class AuthEffects {
     )
   );
 
-  public authSuccess = createEffect(() =>
+  public registerSuccess$ = createEffect(() =>
     this.actions$.pipe(
-      ofType(
-        AuthActions.loginSuccess,
-        AuthActions.registerSuccess,
-        AuthActions.updateUserSuccess,
-        AuthActions.deleteUserSuccess
-      ),
-      switchMap((action) => {
-        return this.translate.get(action.message).pipe(
+      ofType(AuthActions.registerSuccess),
+      switchMap(() => {
+        return this.translate.get('SIGN_UP.FORM.SUCCESS').pipe(
           tap((translatedMessage) => {
             this.toastr.success(translatedMessage);
           })
         );
       })
     )
+  );
+
+  public deleteSuccess$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(AuthActions.deleteUserSuccess),
+      switchMap(() => {
+        return this.translate.get('DELETE.SUCCESS').pipe(
+          tap((translatedMessage) => {
+            this.toastr.success(translatedMessage);
+          })
+        );
+      })
+    )
+  );
+
+  public loginSuccess$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(AuthActions.loginSuccess),
+        switchMap(() => {
+          return this.translate.get('LOGIN.FORM.SUCCESS').pipe(
+            tap((translatedMessage) => {
+              this.toastr.success(translatedMessage);
+            })
+          );
+        })
+      ),
+    { dispatch: false }
+  );
+
+  public updateSuccess$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(AuthActions.updateUserSuccess),
+        switchMap(() => {
+          return this.translate.get('UPDATE.FORM.SUCCESS').pipe(
+            tap((translatedMessage) => {
+              this.toastr.success(translatedMessage);
+            })
+          );
+        })
+      ),
+    { dispatch: false }
   );
 
   public authFailure$ = createEffect(
@@ -133,16 +169,29 @@ export class AuthEffects {
               user: response,
             });
           }),
-          catchError((error) => {
+          catchError(() => {
             return of(
               AuthActions.userFaliure({
-                error: error.error.message as string,
+                error: 'FORBIDDEN',
               })
             );
           })
         )
       )
     )
+  );
+
+  public getUserFailure$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(AuthActions.userFaliure),
+        switchMap(() => {
+          this.router.navigate(['/login']);
+
+          return of(false);
+        })
+      ),
+    { dispatch: false }
   );
 
   public updateUser$ = createEffect(() =>
@@ -153,7 +202,6 @@ export class AuthEffects {
           map((response) => {
             return AuthActions.updateUserSuccess({
               user: response,
-              message: 'UPDATE.FORM.SUCCESS',
             });
           }),
           catchError((error) => {
@@ -171,7 +219,7 @@ export class AuthEffects {
   public deleteUser$ = createEffect(() =>
     this.actions$.pipe(
       ofType(AuthActions.deleteUser),
-      exhaustMap((action) => {
+      switchMap((action) => {
         return this.authService.deleteUser(action.token).pipe(
           map(() => {
             return AuthActions.deleteUserSuccess({

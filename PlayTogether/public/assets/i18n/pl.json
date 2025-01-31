@@ -1,5 +1,6 @@
 {
   "ERROR": {
+    "FORBIDDEN": "Brak dostępu",
     "INTERNAL": "Coś poszło nie tak",
     "BAD_CREDENTIALS": "Email lub hasło są niepoprawne.",
     "FIRST_NAME": "Imię",
@@ -141,5 +142,10 @@
       "NO": "Nie"
     },
     "UPDATE": "Zaktualizuj profil"
+  },
+  "UPDATE": {
+    "FORM": {
+      "SUCCESS": "Pomyślnie zaktualizowano"
+    }
   }
 }

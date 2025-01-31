@@ -12,8 +12,3 @@ export const selectGameError = createSelector(
   selectGameState,
   (state) => state.error
 );
-
-export const selectGameLoading = createSelector(
-  selectGameState,
-  (state) => state.loading
-);

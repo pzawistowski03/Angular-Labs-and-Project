@@ -4,16 +4,14 @@ import { initalGameState } from './game.state';
 
 export const gameReducer = createReducer(
   initalGameState,
-  on(GameActions.loadGames, (state) => ({ ...state, loading: true })),
+  on(GameActions.loadGames, (state) => ({ ...state })),
   on(GameActions.loadGamesSuccess, (state, { games }) => ({
     ...state,
     games,
-    loading: false,
     error: null,
   })),
   on(GameActions.loadGamesFailure, (state, { error }) => ({
     ...state,
-    loading: false,
     error,
   }))
 );

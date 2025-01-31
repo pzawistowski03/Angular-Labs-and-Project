@@ -3,7 +3,7 @@ import { HomeComponent } from './pages/home/home.component';
 import { LoginComponent } from './pages/login/login.component';
 import { SignupComponent } from './pages/signup/signup.component';
 import { DashboardComponent } from './pages/dashboard/dashboard.component';
-import { authResolver } from './resolve/auth.resolver';
+// import { authResolver } from './resolve/auth.resolver';
 import { authGuard } from './guards/auth.guard';
 import { guestGuard } from './guards/guest.guard';
 import { MainComponent } from './shared/components/main/main.component';
@@ -30,9 +30,9 @@ export const routes: Routes = [
   {
     path: '',
     component: MainComponent,
-    resolve: {
-      authResolver,
-    },
+    // resolve: {
+    //   authResolver,
+    // },
     canActivate: [authGuard],
     canActivateChild: [authGuard],
     children: [

@@ -11,7 +11,7 @@ export const login = createAction(
 
 export const loginSuccess = createAction(
   '[Auth] Login Success',
-  props<{ token: string; user: UserCredentials; message: string }>()
+  props<{ token: string; user: UserCredentials }>()
 );
 
 export const userSuccess = createAction(
@@ -38,7 +38,7 @@ export const register = createAction(
 
 export const registerSuccess = createAction(
   '[Auth] Register Success',
-  props<{ token: string; user: UserCredentials; message: string }>()
+  props<{ token: string; user: UserCredentials }>()
 );
 
 export const registerFailure = createAction(
@@ -58,7 +58,7 @@ export const updateUserFailue = createAction(
 
 export const updateUserSuccess = createAction(
   '[User] Update Success',
-  props<{ user: UserCredentials; message: string }>()
+  props<{ user: UserCredentials }>()
 );
 
 export const deleteUser = createAction(

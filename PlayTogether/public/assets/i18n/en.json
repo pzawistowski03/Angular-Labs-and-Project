@@ -1,5 +1,6 @@
 {
   "ERROR": {
+    "FORBIDDEN": "Forbidden",
     "INTERNAL": "Something went wrong",
     "BAD_CREDENTIALS": "Email or Password is incorrect. ",
     "FIRST_NAME": "First name",
@@ -141,5 +142,10 @@
       "NO": "No, cancel"
     },
     "UPDATE": "Update profile"
+  },
+  "UPDATE": {
+    "FORM": {
+      "SUCCESS": "Updated successfully"
+    }
   }
 }
