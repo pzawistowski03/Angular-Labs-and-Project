@@ -1,0 +1,32 @@
+services:
+  database:
+    image: postgres:latest
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: my_password
+      POSTGRES_USER: my_user
+      POSTGRES_DB: playtogether_database
+
+#  backend:
+#    build:
+#      context: .
+#      dockerfile: Dockerfile
+#    restart: always
+#    ports:
+#      - "8080:8080"
+#    depends_on:
+#      - database
+#    networks:
+#      - playtogether-network
+#    develop:
+#      watch:
+#        - action: sync+restart
+#          path: .
+#          target: /opt/
+#
+#networks:
+#  playtogether-network:
+#    name: playtogether-network
+

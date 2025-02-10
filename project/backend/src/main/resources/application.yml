@@ -1,0 +1,24 @@
+spring:
+  profiles:
+    active: dev
+springdoc:
+  default-produces-media-type: application/json
+
+server:
+  servlet:
+    context-path: /api/v1/
+  port: 8080
+
+
+
+
+logging:
+  file:
+    name: logs/application.log
+    path: logs
+  level:
+    root: INFO
+    com.playtogether: DEBUG
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB

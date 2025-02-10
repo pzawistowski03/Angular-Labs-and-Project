@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Project Summary</title>
+</head>
+<body>
+<h1>Project Summary</h1>
+<div th:each="user : ${users}">
+    <h4>Nazwa użytkownika: <span th:text="${user.getUsername()}"></span></h4>
+    <h4>Liczba zadań: <span th:text="${user.getTaskCount()}"></span></h4>
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Project Summary</title>
+</head>
+<body>
+<form th:action="@{/view/search}" method="get">
+    <label for="search-input">
+        <input id="search-input" type="text" name="projectName">
+    </label>
+    <label for="search-input2">
+        <input id="search-input2" type="text" name="username">
+    </label>
+    <label for="date-input">
+        <input id="date-input" type="date" name="date" placeholder="Select Date">
+    </label>
+    <button type="submit"></button>
+</form>
+<table>
+    <thead>
+    <tr>
+        <th>Id</th>
+        <th>Owner Name</th>
+        <th>message</th>
+        <th>date</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="l : ${notifications}" th:field="${l}">
+        <td th:text="${l.getId()}"></td>
+        <td th:text="${l.getUser().getUsername()}"></td>
+        <td th:text="${l.getMessage()}"></td>
+        <td th:text="${l.getDate()}"></td>
+<!--        <td>-->
+<!--            <a th:href="@{/update/{id}(id=${l.id})}"><i class="fa fa-edit"></i></a>-->
+<!--            <a th:href="@{/delete/{id}(id=${l.id})}"><i class="fa fa-remove"></i></a>-->
+<!--        </td>-->
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,44 @@
+services:
+  database:
+    image: postgres:latest
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: my_password
+      POSTGRES_USER: my_user
+      POSTGRES_DB: playtogether_database
+    networks:
+      - server-network
+    volumes:
+      - db-volume:/var/lib/postgresql/data
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/playtogether_database
+    depends_on:
+      - database
+    networks:
+      - client-network
+      - server-network
+  frontend:
+    build:
+      context: ../play-together
+    restart: always
+    ports:
+      - '4200:4200'
+    networks:
+      - client-network
+
+networks:
+  client-network:
+  server-network:
+
+
+volumes:
+  db-volume:

@@ -1,0 +1,9 @@
+docker run --name postgres-playtogether -e POSTGRES_USER=my_user -e POSTGRES_PASSWORD=my_password -e POSTGRES_DB=playtogether_database -p 5432:5432 postgres:latest
+
+psql -U my_user -d playtogether_database
+
+UPDATE users
+SET role = 'ADMIN'
+WHERE username = 'john_doe';
+
+Zamiana List na Set
