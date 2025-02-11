@@ -7,26 +7,24 @@ services:
     environment:
       POSTGRES_PASSWORD: my_password
       POSTGRES_USER: my_user
-      POSTGRES_DB: manageit_database
+      POSTGRES_DB: playtogether_database
     networks:
       - server-network
     volumes:
       - db-volume:/var/lib/postgresql/data
   backend:
-    image: siwy0909/backend-playtogether:2.1
+    build:
+      context: ../backend
     restart: always
     ports:
       - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/playtogether_database
     depends_on:
       - database
     networks:
       - client-network
       - server-network
-    develop:
-      watch:
-        - action: sync+restart
-          path: .
-          target: /opt/
   frontend:
     build:
       context: .
