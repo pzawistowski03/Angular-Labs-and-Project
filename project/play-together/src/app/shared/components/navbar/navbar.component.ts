@@ -7,6 +7,7 @@ import { AsyncPipe, NgClass } from '@angular/common';
 import * as AuthActions from '../../../store/auth/auth.actions';
 import { ToggleThemeButtonComponent } from '../toggle-theme-button/toggle-theme-button.component';
 import { TranslatePipe } from '@ngx-translate/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { ToggleLanguageButtonComponent } from '../toggle-language-button/toggle-language-button.component';
 @Component({
   selector: 'app-navbar',
@@ -17,6 +18,8 @@ import { ToggleLanguageButtonComponent } from '../toggle-language-button/toggle-
     NgClass,
     TranslatePipe,
     ToggleLanguageButtonComponent,
+    RouterLink,
+    RouterLinkActive,
   ],
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.scss',

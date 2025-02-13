@@ -15,11 +15,11 @@ export const postGuard: CanActivateFn = (route) => {
   function getPost(): Observable<Post | null> {
     return store.select(selectSelectedPost).pipe(
       tap((post) => {
-        if (!post && id) {
+        if (id && post?.id !== id) {
           store.dispatch(PostActions.loadPost({ id }));
         }
       }),
-      filter((data) => !!data),
+      filter((data) => data?.id === id),
       take(1)
     );
   }

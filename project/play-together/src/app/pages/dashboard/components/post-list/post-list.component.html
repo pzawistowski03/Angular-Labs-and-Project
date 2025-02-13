@@ -18,7 +18,7 @@
   <ul class="flex gap-8 flex-col justify-center">
     @for(post of filteredAndSorted; track post.id; let idx = $index) {
     <li class="">
-      <a [href]="'/posts/' + post.id" class="">
+      <a [routerLink]="['/posts', post.id]" class="">
         <app-card
           additionalStyles="border-gradient-tertiary hover:bg-opacity-15 hover:grayscale"
         >

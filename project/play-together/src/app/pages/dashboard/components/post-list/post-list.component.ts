@@ -1,5 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
+import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { Post } from '../../../../features/dto/post.model';
 import { AppState } from '../../../../store/auth';
@@ -15,7 +16,13 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-post-list',
-  imports: [CardComponent, FilterComponent, TranslatePipe, DatePipe],
+  imports: [
+    CardComponent,
+    FilterComponent,
+    TranslatePipe,
+    DatePipe,
+    RouterLink,
+  ],
   templateUrl: './post-list.component.html',
   styleUrl: './post-list.component.scss',
 })
