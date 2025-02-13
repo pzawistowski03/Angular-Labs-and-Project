@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PostListComponent } from './post-list.component';
+import { TEST_PROVIDERS } from '../../../../../testing/test-providers';
 
 describe('PostListComponent', () => {
   let component: PostListComponent;
@@ -8,6 +9,7 @@ describe('PostListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      providers: [...TEST_PROVIDERS],
       imports: [PostListComponent]
     })
     .compileComponents();

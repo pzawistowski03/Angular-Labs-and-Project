@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LogoComponent } from './logo.component';
+import { TEST_PROVIDERS } from '../../../../testing/test-providers';
 
 describe('LogoComponent', () => {
   let component: LogoComponent;
@@ -8,6 +9,7 @@ describe('LogoComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
+      providers: [...TEST_PROVIDERS],
       imports: [LogoComponent]
     })
     .compileComponents();

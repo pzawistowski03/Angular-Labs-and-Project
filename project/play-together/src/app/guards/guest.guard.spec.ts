@@ -2,13 +2,15 @@ import { TestBed } from '@angular/core/testing';
 import { CanActivateFn } from '@angular/router';
 
 import { guestGuard } from './guest.guard';
+import { TEST_PROVIDERS } from '../../testing/test-providers';
 
 describe('guestGuard', () => {
   const executeGuard: CanActivateFn = (...guardParameters) => 
       TestBed.runInInjectionContext(() => guestGuard(...guardParameters));
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({
+      providers: [...TEST_PROVIDERS],});
   });
 
   it('should be created', () => {

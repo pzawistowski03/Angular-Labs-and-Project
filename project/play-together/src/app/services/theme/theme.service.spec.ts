@@ -1,12 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 
 import { ThemeService } from './theme.service';
+import { TEST_PROVIDERS } from '../../../testing/test-providers';
 
 describe('ThemeService', () => {
   let service: ThemeService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({
+      providers: [...TEST_PROVIDERS],});
     service = TestBed.inject(ThemeService);
   });
 
