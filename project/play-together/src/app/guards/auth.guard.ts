@@ -8,7 +8,7 @@ import { UserCredentials } from '../features/dto/auth.model';
 import * as AuthActions from '../store/auth/auth.actions';
 export const authGuard: CanActivateFn & CanActivateChildFn = () => {
   const store = inject(Store<AppState>);
-  // nie do konca rozumiem zastosowanie resolvera, skoro mam guarda, ktory potrzebuje cos pobrac do sprawdzenia, to potem w interceptorze pobieram to drugi
+  // Load the current user (if not yet in the store) before letting the route activate
   function getUser(): Observable<UserCredentials | null> {
     return store.select(selectUser).pipe(
       tap((user) => {

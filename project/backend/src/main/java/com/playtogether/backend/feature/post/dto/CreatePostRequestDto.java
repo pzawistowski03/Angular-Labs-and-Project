@@ -25,7 +25,7 @@ public class CreatePostRequestDto {
     private boolean microphoneRequired;
 
     @Min(value = 12, message = "Minimum age is 12")
-    @Max(value = 100, message = "You are sick")
+    @Max(value = 100, message = "Maximum age is 100")
     @NotNull(message = "Message cannot be blank")
     private Integer minimumAge;
 

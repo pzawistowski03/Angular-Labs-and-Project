@@ -57,7 +57,4 @@ export const guestPostGuard: CanActivateFn = (route) => {
     ),
     catchError(() => of(false))
   );
-
-  // nie rozumiem tego, za duże problemy z tym są
-  // wróc do tego by omówić to z Panią. Jakby totalnie bez sesnu sie wydaje, że guard wykonuej sie przed resolverem
 };

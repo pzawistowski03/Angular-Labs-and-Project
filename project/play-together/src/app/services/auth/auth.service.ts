@@ -41,7 +41,7 @@ export class AuthService {
   }
 
   public deleteUser(token: string): Observable<void> {
-    // interceptor nie dał nagłówka
+    // The token is already cleared from the store when this runs, so the interceptor cannot attach it
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`,
     });

@@ -106,8 +106,8 @@
       "MIC": "Microphone required",
       "AGE": "Age:",
       "AGE_REQUIRED": "Age is required",
-      "AGE_MAX": "Must be a bit younger.",
-      "AGE_MIN": "PDF",
+      "AGE_MAX": "Maximum age is 100.",
+      "AGE_MIN": "Minimum age is 14.",
       "GAME": "Choose the game",
       "EDIT": "Edit post",
       "ADD": "Add post"

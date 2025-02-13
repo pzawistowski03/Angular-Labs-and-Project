@@ -106,8 +106,8 @@
       "MIC": "Mikrofon wymagany",
       "AGE": "Wiek:",
       "AGE_REQUIRED": "Wiek jest wymagany",
-      "AGE_MAX": "Musi być młodsza",
-      "AGE_MIN": "ECPU Polska",
+      "AGE_MAX": "Maksymalny wiek to 100.",
+      "AGE_MIN": "Minimalny wiek to 14.",
       "GAME": "Wybierz grę",
       "EDIT": "Edytuj post",
       "ADD": "Dodaj post"
