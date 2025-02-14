@@ -20,7 +20,9 @@ services:
     ports:
       - "8080:8080"
     environment:
+      SPRING_PROFILES_ACTIVE: dev
       SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/playtogether_database
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in a .env file, see .env.example}
     depends_on:
       - database
     networks:

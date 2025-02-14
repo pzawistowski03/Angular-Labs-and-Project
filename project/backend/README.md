@@ -36,27 +36,34 @@ Requirements: JDK 21, Docker.
    docker compose up -d database
    ```
 
-2. Start the application:
+2. Generate a JWT signing key and start the application with the `dev` profile:
 
    ```bash
-   ./mvnw spring-boot:run
+   export JWT_SECRET=$(openssl rand -base64 32)   # or: python -c "import base64, os; print(base64.b64encode(os.urandom(32)).decode())"
+   SPRING_PROFILES_ACTIVE=dev ./mvnw spring-boot:run
    ```
+
+   On Windows PowerShell: `$env:JWT_SECRET = "<key>"; $env:SPRING_PROFILES_ACTIVE = "dev"; .\mvnw.cmd spring-boot:run`.
 
 The API is then available at `http://localhost:8080/api/v1/`.
 
 To run the whole stack (database, backend and the Angular frontend) in Docker, use
 [`docker-compose-front.yml`](docker-compose-front.yml) or the compose file in
-[`../play-together`](../play-together).
+[`../play-together`](../play-together). Copy `.env.example` to `.env` and set `JWT_SECRET` first;
+compose refuses to start without it.
 
 ## Configuration
 
-The `dev` profile is active by default (`src/main/resources/application-dev.yml`).
+No profile is active by default. The `dev` profile (`SPRING_PROFILES_ACTIVE=dev`, see `src/main/resources/application-dev.yml`)
+adds local database credentials and verbose SQL logging. Outside local development provide the datasource
+settings (`SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`) through the environment.
 
 | Setting | Default | Notes |
 |---------|---------|-------|
-| `spring.datasource.*` | `localhost:5432/playtogether_database`, `my_user` / `my_password` | Local development credentials only |
-| `JWT_SECRET` (env) | random development key | Base64-encoded HMAC key. **Set your own value anywhere outside local development.** |
-| `application.security.frontend.url` | `http://localhost:4200` | Allowed frontend origin |
+| `JWT_SECRET` (env) | none, **required** | Base64-encoded HMAC key of at least 32 bytes. The application refuses to start without a valid one. |
+| `JWT_EXPIRATION_MS` (env) | `86400000` (24 h) | Token lifetime |
+| `FRONTEND_URL` (env) | `http://localhost:4200` | Allowed frontend origin (CORS) |
+| `spring.datasource.*` (`dev` profile) | `localhost:5432/playtogether_database`, `my_user` / `my_password` | Local development credentials only |
 
 ## Project layout
 

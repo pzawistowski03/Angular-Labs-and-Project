@@ -1,6 +1,3 @@
-spring:
-  profiles:
-    active: dev
 springdoc:
   default-produces-media-type: application/json
 
@@ -11,6 +8,15 @@ server:
 
 
 
+
+application:
+  security:
+    jwt:
+      # Required, no default: Base64-encoded HMAC key of at least 256 bits.
+      secret-key: ${JWT_SECRET}
+      expiration: ${JWT_EXPIRATION_MS:86400000}
+    frontend:
+      url: ${FRONTEND_URL:http://localhost:4200}
 
 logging:
   file:

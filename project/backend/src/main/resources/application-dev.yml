@@ -18,11 +18,3 @@ spring:
           batch_size: 20
     database: postgresql
     database-platform: org.hibernate.dialect.PostgreSQLDialect
-
-application:
-  security:
-    jwt:
-      secret-key: ${JWT_SECRET:ebb76ef03d0d401b4fe501e87ddaad9fdbb4dc7000dc53e659971fef97851fa9}
-      expiration: 86400000
-    frontend:
-      url: http://localhost:4200
