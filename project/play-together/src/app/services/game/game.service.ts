@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
+import { API_BASE_URL } from '../../config/api.config';
 import { Game } from '../../features/dto/game.model';
 import { Observable } from 'rxjs';
 
@@ -7,7 +8,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class GameService {
-  private baseUrl = 'http://localhost:8080/api/v1/games';
+  private baseUrl = `${inject(API_BASE_URL)}/games`;
   public constructor(private http: HttpClient) {}
 
   public getAllGame(): Observable<Game[]> {

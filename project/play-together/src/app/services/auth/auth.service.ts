@@ -1,5 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
+import { API_BASE_URL } from '../../config/api.config';
 import { Observable } from 'rxjs';
 import {
   AuthUser,
@@ -12,7 +13,7 @@ import {
   providedIn: 'root',
 })
 export class AuthService {
-  private baseUrl = 'http://localhost:8080/api/v1/auth';
+  private baseUrl = `${inject(API_BASE_URL)}/auth`;
 
   public constructor(private http: HttpClient) {}
 

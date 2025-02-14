@@ -1,5 +1,6 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
+import { API_BASE_URL } from '../../config/api.config';
 import { Observable } from 'rxjs';
 import { Post, PostCreateDto } from '../../features/dto/post.model';
 import { SortAndFilterValues } from '../../pages/dashboard/components/filter/filter.component';
@@ -8,7 +9,7 @@ import { SortAndFilterValues } from '../../pages/dashboard/components/filter/fil
   providedIn: 'root',
 })
 export class PostService {
-  private baseUrl = 'http://localhost:8080/api/v1/posts';
+  private baseUrl = `${inject(API_BASE_URL)}/posts`;
   public constructor(private http: HttpClient) {}
 
   public getAllPosts(): Observable<Post[]> {

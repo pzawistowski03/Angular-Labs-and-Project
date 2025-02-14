@@ -66,7 +66,8 @@
               "buildTarget": "PlayTogether:build:production"
             },
             "development": {
-              "buildTarget": "PlayTogether:build:development"
+              "buildTarget": "PlayTogether:build:development",
+              "proxyConfig": "proxy.conf.js"
             }
           },
           "defaultConfiguration": "development"

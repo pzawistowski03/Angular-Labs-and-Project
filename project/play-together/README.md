@@ -25,11 +25,13 @@ or, using the helper script:
 python script/run_docker_compose.py
 ```
 
-The application is available at <http://localhost:4200>, the API at <http://localhost:8080/api/v1/>.
+The application is available at <http://localhost:4200>, the API at <http://localhost:8080/api/v1/>. The frontend calls the API through relative `/api/v1` URLs; the dev server proxies them to the backend container.
 
 ## Running locally
 
-Requires Node.js and a running backend on `http://localhost:8080` (see the [backend README](../backend/README.md)).
+Requires Node.js and a running backend on `http://localhost:8080` (see the [backend README](../backend/README.md)). The dev server proxies `/api` to the backend; use `API_PROXY_TARGET` to point it at a different host, e.g. `API_PROXY_TARGET=http://other-host:8080 npm start`.
+
+For a production build the API URL is `/api/v1` relative to the host serving the app, so serve it behind a reverse proxy that forwards `/api` to the backend (or provide another `API_BASE_URL` in `app.config.ts`).
 
 ```bash
 npm install
