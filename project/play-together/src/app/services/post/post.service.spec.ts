@@ -8,7 +8,8 @@ describe('PostService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [...TEST_PROVIDERS],});
+      providers: [...TEST_PROVIDERS],
+    });
     service = TestBed.inject(PostService);
   });
 

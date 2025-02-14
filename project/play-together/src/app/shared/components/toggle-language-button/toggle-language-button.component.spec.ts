@@ -10,9 +10,8 @@ describe('ToggleLanguageButtonComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...TEST_PROVIDERS],
-      imports: [ToggleLanguageButtonComponent]
-    })
-    .compileComponents();
+      imports: [ToggleLanguageButtonComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(ToggleLanguageButtonComponent);
     component = fixture.componentInstance;

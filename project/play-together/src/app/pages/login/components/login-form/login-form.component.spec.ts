@@ -10,9 +10,8 @@ describe('LoginFormComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...TEST_PROVIDERS],
-      imports: [LoginFormComponent]
-    })
-    .compileComponents();
+      imports: [LoginFormComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(LoginFormComponent);
     component = fixture.componentInstance;

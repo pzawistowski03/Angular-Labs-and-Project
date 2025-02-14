@@ -10,9 +10,8 @@ describe('PostListComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...TEST_PROVIDERS],
-      imports: [PostListComponent]
-    })
-    .compileComponents();
+      imports: [PostListComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(PostListComponent);
     component = fixture.componentInstance;

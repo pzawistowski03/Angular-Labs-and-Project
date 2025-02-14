@@ -10,9 +10,8 @@ describe('ConfirmModalComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...TEST_PROVIDERS],
-      imports: [ConfirmModalComponent]
-    })
-    .compileComponents();
+      imports: [ConfirmModalComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(ConfirmModalComponent);
     component = fixture.componentInstance;

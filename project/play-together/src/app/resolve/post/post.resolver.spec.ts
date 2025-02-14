@@ -5,12 +5,13 @@ import { postResolver } from './post.resolver';
 import { TEST_PROVIDERS } from '../../../testing/test-providers';
 
 describe('postResolver', () => {
-  const executeResolver: ResolveFn<void> = (...resolverParameters) => 
-      TestBed.runInInjectionContext(() => postResolver(...resolverParameters));
+  const executeResolver: ResolveFn<void> = (...resolverParameters) =>
+    TestBed.runInInjectionContext(() => postResolver(...resolverParameters));
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [...TEST_PROVIDERS],});
+      providers: [...TEST_PROVIDERS],
+    });
   });
 
   it('should be created', () => {

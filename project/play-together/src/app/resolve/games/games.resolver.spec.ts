@@ -5,12 +5,13 @@ import { gamesResolver } from './games.resolver';
 import { TEST_PROVIDERS } from '../../../testing/test-providers';
 
 describe('gamesResolver', () => {
-  const executeResolver: ResolveFn<void> = (...resolverParameters) => 
-      TestBed.runInInjectionContext(() => gamesResolver(...resolverParameters));
+  const executeResolver: ResolveFn<void> = (...resolverParameters) =>
+    TestBed.runInInjectionContext(() => gamesResolver(...resolverParameters));
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [...TEST_PROVIDERS],});
+      providers: [...TEST_PROVIDERS],
+    });
   });
 
   it('should be created', () => {

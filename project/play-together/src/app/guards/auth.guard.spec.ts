@@ -5,12 +5,13 @@ import { authGuard } from './auth.guard';
 import { TEST_PROVIDERS } from '../../testing/test-providers';
 
 describe('authGuard', () => {
-  const executeGuard: CanActivateFn = (...guardParameters) => 
-      TestBed.runInInjectionContext(() => authGuard(...guardParameters));
+  const executeGuard: CanActivateFn = (...guardParameters) =>
+    TestBed.runInInjectionContext(() => authGuard(...guardParameters));
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [...TEST_PROVIDERS],});
+      providers: [...TEST_PROVIDERS],
+    });
   });
 
   it('should be created', () => {

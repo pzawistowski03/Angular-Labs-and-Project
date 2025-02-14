@@ -10,9 +10,8 @@ describe('EditPostComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...TEST_PROVIDERS],
-      imports: [EditPostComponent]
-    })
-    .compileComponents();
+      imports: [EditPostComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(EditPostComponent);
     component = fixture.componentInstance;

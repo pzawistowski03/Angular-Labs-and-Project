@@ -10,9 +10,8 @@ describe('FormButtonComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...TEST_PROVIDERS],
-      imports: [FormButtonComponent]
-    })
-    .compileComponents();
+      imports: [FormButtonComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(FormButtonComponent);
     component = fixture.componentInstance;

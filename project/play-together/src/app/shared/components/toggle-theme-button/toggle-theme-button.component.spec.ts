@@ -10,9 +10,8 @@ describe('ToggleThemeButtonComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [...TEST_PROVIDERS],
-      imports: [ToggleThemeButtonComponent]
-    })
-    .compileComponents();
+      imports: [ToggleThemeButtonComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(ToggleThemeButtonComponent);
     component = fixture.componentInstance;
