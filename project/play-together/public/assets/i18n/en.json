@@ -1,9 +1,9 @@
 {
   "ERROR": {
     "FORBIDDEN": "Forbidden",
-    "DATA_EXSIST": "Data already exsist.",
+    "DATA_EXISTS": "Data already exists.",
     "INTERNAL": "Something went wrong",
-    "BAD_CREDENTIALS": "Email or Password is incorrect. ",
+    "BAD_CREDENTIALS": "Email or password is incorrect.",
     "FIRST_NAME": "First name",
     "FIRST_NAME_REQUIRED": "First name is required.",
     "FIRST_NAME_LENGTH": "Must have 2 - 25 characters.",
@@ -15,7 +15,7 @@
     "USERNAME": "Username",
     "USERNAME_REQUIRED": "Username is required.",
     "USERNAME_LENGTH": "Must have 8 - 25 characters.",
-    "USERNAME_PATTERN": "Must contain letters and digitals only",
+    "USERNAME_PATTERN": "Must contain letters and digits only.",
     "EMAIL": "Email address",
     "EMAIL_REQUIRED": "Email is required.",
     "EMAIL_INVALID": "Email is not valid.",
@@ -55,7 +55,7 @@
       "USERNAME": "Username",
       "USERNAME_REQUIRED": "Username is required.",
       "USERNAME_LENGTH": "Must have 8 - 25 characters.",
-      "USERNAME_PATTERN": "Must contain letters and digitals only",
+      "USERNAME_PATTERN": "Must contain letters and digits only.",
       "EMAIL": "Email address",
       "EMAIL_REQUIRED": "Email is required.",
       "EMAIL_INVALID": "Email is not valid.",
@@ -78,7 +78,7 @@
     "SUCCESS": "Successfully deleted"
   },
   "LOGOUT": {
-    "SUCCESS": "Successfully logout",
+    "SUCCESS": "Successfully logged out",
     "LOGOUT": "Logout"
   },
   "NAVBAR": {
@@ -94,7 +94,7 @@
     "AGE": "Age: ",
     "GAMES": "Games: ",
     "MIC": "Microphone: ",
-    "REQURIMENTS": "Requriments: ",
+    "REQUIREMENTS": "Requirements: ",
     "EDIT": "Edit",
     "FORM": {
       "TITLE": "Title",
@@ -131,7 +131,7 @@
     "AGE": "Minimum age",
     "TITLE": "Title",
     "ASC": "Ascending",
-    "DESC": "Descending "
+    "DESC": "Descending"
   },
   "NOT_FOUND": "Page not found :(",
   "PROFILE": {

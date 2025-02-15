@@ -1,7 +1,7 @@
 {
   "ERROR": {
     "FORBIDDEN": "Brak dostępu",
-    "DATA_EXSIST": "Dane już są zajęte.",
+    "DATA_EXISTS": "Dane już są zajęte.",
     "INTERNAL": "Coś poszło nie tak",
     "BAD_CREDENTIALS": "Email lub hasło są niepoprawne.",
     "FIRST_NAME": "Imię",
@@ -94,7 +94,7 @@
     "AGE": "Wiek: ",
     "GAMES": "Gry: ",
     "MIC": "Mikrofon: ",
-    "REQURIMENTS": "Wymagania: ",
+    "REQUIREMENTS": "Wymagania: ",
     "EDIT": "Edytuj",
     "FORM": {
       "TITLE": "Tytuł",
