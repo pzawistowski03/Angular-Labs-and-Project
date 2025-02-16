@@ -16,7 +16,7 @@ Requires Docker.
 
 ```bash
 cd project/play-together
-cp .env.example .env     # then set JWT_SECRET in .env (the file explains how to generate one)
+cp .env.example .env     # then set JWT_SECRET in .env, e.g. the output of: openssl rand -base64 32
 docker compose up --build
 ```
 

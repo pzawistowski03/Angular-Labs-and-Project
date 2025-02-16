@@ -73,7 +73,6 @@ export class PostFormComponent implements OnInit, OnDestroy {
     if (this.postId) {
       this.sub.add(
         this.store.select(selectSelectedPost).subscribe((res) => {
-          // The selector emits again after every store update, so only patch once data is present
           if (res) {
             this.post = res;
             if (this.user && this.post.ownerUsername === this.user.username) {

@@ -1,8 +1,3 @@
-/**
- * Maps the error codes returned by the backend (`message` of an error
- * response) to translation keys. Unknown codes fall back to a generic message
- * instead of leaking raw backend text into the UI.
- */
 const ERROR_KEYS: Readonly<Record<string, string>> = {
   BAD_CREDENTIALS: 'errors.badCredentials',
   DATA_EXISTS: 'errors.dataExists',

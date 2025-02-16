@@ -64,7 +64,6 @@ public class User implements UserDetails, Principal {
     @Column(nullable = false, columnDefinition = "Role")
     private Role role;
 
-    // cascade-delete posts together with the owner
     @OneToMany(mappedBy = "owner", cascade = CascadeType.REMOVE)
     private List<Post> posts;
 

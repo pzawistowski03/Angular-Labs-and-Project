@@ -1,8 +1,3 @@
-// Verifies that every statically referenced translation key
-// (e.g. 'posts.form.title') exists in the translation files and reports keys
-// that are never referenced. Keys built dynamically cannot be detected, so
-// unused keys are only listed as a warning (backend error codes are mapped in
-// src/app/i18n/error-keys.ts and therefore appear there as plain strings).
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -36,7 +31,6 @@ function sourceFiles(dir) {
 const english = JSON.parse(readFileSync(join(i18nDir, 'en.json'), 'utf8'));
 const keys = new Set(flatten(english));
 
-// Only quoted strings that start with a top-level group, e.g. 'posts.form.title'.
 const groups = Object.keys(english).join('|');
 const keyPattern = new RegExp(
   `['"\`]((?:${groups})(?:\\.[A-Za-z0-9]+)+)['"\`]`,

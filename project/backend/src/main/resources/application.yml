@@ -12,7 +12,6 @@ server:
 application:
   security:
     jwt:
-      # Required, no default: Base64-encoded HMAC key of at least 256 bits.
       secret-key: ${JWT_SECRET}
       expiration: ${JWT_EXPIRATION_MS:86400000}
     frontend:

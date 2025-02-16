@@ -15,7 +15,7 @@ Single-page application for the PlayTogether project, built with Angular.
 
 Requires Docker. This starts the database, the backend (built from [`../backend`](../backend)) and the frontend:
 
-Copy `.env.example` to `.env` and set `JWT_SECRET` (the file explains how to generate it), then:
+Copy `.env.example` to `.env` and set `JWT_SECRET` to a Base64-encoded key of at least 32 bytes, e.g. the output of `openssl rand -base64 32` or `python -c "import base64, os; print(base64.b64encode(os.urandom(32)).decode())"`, then:
 
 ```bash
 docker compose up --build
