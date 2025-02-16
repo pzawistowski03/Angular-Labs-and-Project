@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { FilterComponent } from './filter.component';
-import { TEST_PROVIDERS } from '../../../../../testing/test-providers';
+import { provideMockStore } from '@ngrx/store/testing';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('FilterComponent', () => {
   let component: FilterComponent;
@@ -9,8 +10,8 @@ describe('FilterComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [...TEST_PROVIDERS],
-      imports: [FilterComponent],
+      providers: [provideMockStore({})],
+      imports: [FilterComponent, TranslateModule.forRoot()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(FilterComponent);

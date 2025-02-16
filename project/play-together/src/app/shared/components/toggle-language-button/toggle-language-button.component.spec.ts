@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ToggleLanguageButtonComponent } from './toggle-language-button.component';
-import { TEST_PROVIDERS } from '../../../../testing/test-providers';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('ToggleLanguageButtonComponent', () => {
   let component: ToggleLanguageButtonComponent;
@@ -9,8 +9,7 @@ describe('ToggleLanguageButtonComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [...TEST_PROVIDERS],
-      imports: [ToggleLanguageButtonComponent],
+      imports: [ToggleLanguageButtonComponent, TranslateModule.forRoot()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ToggleLanguageButtonComponent);

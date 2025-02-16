@@ -1,7 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LoginFormComponent } from './login-form.component';
-import { TEST_PROVIDERS } from '../../../../../testing/test-providers';
+import { provideMockStore } from '@ngrx/store/testing';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('LoginFormComponent', () => {
   let component: LoginFormComponent;
@@ -9,8 +10,8 @@ describe('LoginFormComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [...TEST_PROVIDERS],
-      imports: [LoginFormComponent],
+      providers: [provideMockStore({})],
+      imports: [LoginFormComponent, TranslateModule.forRoot()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(LoginFormComponent);

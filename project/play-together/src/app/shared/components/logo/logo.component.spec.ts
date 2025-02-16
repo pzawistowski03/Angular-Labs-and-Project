@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LogoComponent } from './logo.component';
-import { TEST_PROVIDERS } from '../../../../testing/test-providers';
+import { provideRouter } from '@angular/router';
 
 describe('LogoComponent', () => {
   let component: LogoComponent;
@@ -9,7 +9,7 @@ describe('LogoComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [...TEST_PROVIDERS],
+      providers: [provideRouter([])],
       imports: [LogoComponent],
     }).compileComponents();
 

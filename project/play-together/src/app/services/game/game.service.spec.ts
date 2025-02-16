@@ -1,14 +1,15 @@
 import { TestBed } from '@angular/core/testing';
 
 import { GameService } from './game.service';
-import { TEST_PROVIDERS } from '../../../testing/test-providers';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 
 describe('GameService', () => {
   let service: GameService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [...TEST_PROVIDERS],
+      providers: [provideHttpClient(), provideHttpClientTesting()],
     });
     service = TestBed.inject(GameService);
   });

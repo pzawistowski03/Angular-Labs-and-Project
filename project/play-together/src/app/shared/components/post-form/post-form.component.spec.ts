@@ -1,7 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PostFormComponent } from './post-form.component';
-import { TEST_PROVIDERS } from '../../../../testing/test-providers';
+import { provideMockStore } from '@ngrx/store/testing';
+import { provideRouter } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('PostFormComponent', () => {
   let component: PostFormComponent;
@@ -9,8 +11,8 @@ describe('PostFormComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [...TEST_PROVIDERS],
-      imports: [PostFormComponent],
+      providers: [provideMockStore({}), provideRouter([])],
+      imports: [PostFormComponent, TranslateModule.forRoot()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PostFormComponent);

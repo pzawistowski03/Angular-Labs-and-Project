@@ -1,7 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PostListComponent } from './post-list.component';
-import { TEST_PROVIDERS } from '../../../../../testing/test-providers';
+import { provideMockStore } from '@ngrx/store/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('PostListComponent', () => {
   let component: PostListComponent;
@@ -9,8 +12,12 @@ describe('PostListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [...TEST_PROVIDERS],
-      imports: [PostListComponent],
+      providers: [
+        provideMockStore({}),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+      ],
+      imports: [PostListComponent, TranslateModule.forRoot()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PostListComponent);

@@ -1,7 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PostComponent } from './post.component';
-import { TEST_PROVIDERS } from '../../../../testing/test-providers';
+import { provideMockStore } from '@ngrx/store/testing';
+import { provideRouter } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 
 describe('PostComponent', () => {
   let component: PostComponent;
@@ -9,8 +11,8 @@ describe('PostComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      providers: [...TEST_PROVIDERS],
-      imports: [PostComponent],
+      providers: [provideMockStore({}), provideRouter([])],
+      imports: [PostComponent, TranslateModule.forRoot()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(PostComponent);
