@@ -137,13 +137,13 @@ export class PostFormComponent implements OnInit, OnDestroy {
     const titleControl = this.postForm.controls.title;
     if (titleControl.errors) {
       if (titleControl.errors['required']) {
-        return 'POST.FORM.TITLE_REQUIRED';
+        return 'validation.title.required';
       }
       if (
         titleControl.errors['minlength'] ||
         titleControl.errors['maxlength']
       ) {
-        return `POST.FORM.TITLE_LENGTH`;
+        return `validation.title.length`;
       }
     }
 
@@ -154,13 +154,13 @@ export class PostFormComponent implements OnInit, OnDestroy {
     const contentControl = this.postForm.controls.content;
     if (contentControl.errors) {
       if (contentControl.errors['required']) {
-        return 'POST.FORM.CONTENT_REQUIRED';
+        return 'validation.content.required';
       }
       if (
         contentControl.errors['minlength'] ||
         contentControl.errors['maxlength']
       ) {
-        return 'POST.FORM.CONTENT_LENGTH';
+        return 'validation.content.length';
       }
     }
 
@@ -171,13 +171,13 @@ export class PostFormComponent implements OnInit, OnDestroy {
     const ageControl = this.postForm.controls.minimumAge;
     if (ageControl.errors) {
       if (ageControl.errors['required']) {
-        return 'POST.FORM.AGE_REQUIRED';
+        return 'validation.age.required';
       }
       if (ageControl.errors['max']) {
-        return `POST.FORM.AGE_MAX`;
+        return `validation.age.max`;
       }
       if (ageControl.errors['min']) {
-        return 'POST.FORM.AGE_MIN';
+        return 'validation.age.min';
       }
     }
 

@@ -1,152 +1,134 @@
 {
-  "ERROR": {
-    "FORBIDDEN": "Brak dostępu",
-    "DATA_EXISTS": "Dane już są zajęte.",
-    "INTERNAL": "Coś poszło nie tak",
-    "BAD_CREDENTIALS": "Email lub hasło są niepoprawne.",
-    "FIRST_NAME": "Imię",
-    "FIRST_NAME_REQUIRED": "Imię jest wymagane.",
-    "FIRST_NAME_LENGTH": "Musi mieć od 2 do 25 znaków.",
-    "FIRST_NAME_PATTERN": "Musi zawierać tylko litery.",
-    "LAST_NAME": "Nazwisko",
-    "LAST_NAME_REQUIRED": "Nazwisko jest wymagane.",
-    "LAST_NAME_LENGTH": "Musi mieć od 2 do 25 znaków.",
-    "LAST_NAME_PATTERN": "Musi zawierać tylko litery.",
-    "USERNAME": "Nazwa użytkownika",
-    "USERNAME_REQUIRED": "Nazwa użytkownika jest wymagana.",
-    "USERNAME_LENGTH": "Musi mieć od 8 do 25 znaków.",
-    "USERNAME_PATTERN": "Musi zawierać tylko litery i cyfry.",
-    "EMAIL": "Adres email",
-    "EMAIL_REQUIRED": "Email jest wymagany.",
-    "EMAIL_INVALID": "Email jest niepoprawny.",
-    "PASSWORD": "Hasło",
-    "PASSWORD_REQUIRED": "Hasło jest wymagane.",
-    "PASSWORD_LENGTH": "Hasło musi mieć od 8 do 50 znaków.",
-    "CONFIRM_PASSWORD": "Potwierdź hasło",
-    "CONFIRM_PASSWORD_REQUIRED": "Potwierdzenie hasła jest wymagane.",
-    "CONFIRM_PASSWORD_LENGTH": "Musi mieć od 8 do 50 znaków.",
-    "CONFIRM_PASSWORD_MATCH": "Hasła muszą się zgadzać."
+  "errors": {
+    "forbidden": "Brak dostępu",
+    "dataExists": "Dane już są zajęte.",
+    "internal": "Coś poszło nie tak",
+    "badCredentials": "Email lub hasło są niepoprawne."
   },
-  "LOGIN": {
-    "FORM": {
-      "EMAIL": "Adres email",
-      "EMAIL_REQUIRED": "Email jest wymagany.",
-      "EMAIL_INVALID": "Email jest niepoprawny.",
-      "PASSWORD": "Hasło",
-      "PASSWORD_REQUIRED": "Hasło jest wymagane.",
-      "PASSWORD_LENGTH": "Hasło musi mieć od 8 do 50 znaków.",
-      "SUCCESS": "Zalogowano pomyślnie"
+  "fields": {
+    "email": "Adres email",
+    "password": "Hasło",
+    "firstName": "Imię",
+    "lastName": "Nazwisko",
+    "username": "Nazwa użytkownika",
+    "confirmPassword": "Potwierdź hasło"
+  },
+  "validation": {
+    "email": {
+      "required": "Email jest wymagany.",
+      "invalid": "Email jest niepoprawny."
     },
-    "NO_ACCOUNT": "Nie masz konta?",
-    "HAVE_ACCOUNT": "Masz już konto?",
-    "SIGN_UP": "Zarejestruj się",
-    "SIGN_IN": "Zaloguj się"
-  },
-  "SIGN_UP": {
-    "FORM": {
-      "FIRST_NAME": "Imię",
-      "FIRST_NAME_REQUIRED": "Imię jest wymagane.",
-      "FIRST_NAME_LENGTH": "Musi mieć od 2 do 25 znaków.",
-      "FIRST_NAME_PATTERN": "Musi zawierać tylko litery.",
-      "LAST_NAME": "Nazwisko",
-      "LAST_NAME_REQUIRED": "Nazwisko jest wymagane.",
-      "LAST_NAME_LENGTH": "Musi mieć od 2 do 25 znaków.",
-      "LAST_NAME_PATTERN": "Musi zawierać tylko litery.",
-      "USERNAME": "Nazwa użytkownika",
-      "USERNAME_REQUIRED": "Nazwa użytkownika jest wymagana.",
-      "USERNAME_LENGTH": "Musi mieć od 8 do 25 znaków.",
-      "USERNAME_PATTERN": "Musi zawierać tylko litery i cyfry.",
-      "EMAIL": "Adres email",
-      "EMAIL_REQUIRED": "Email jest wymagany.",
-      "EMAIL_INVALID": "Email jest niepoprawny.",
-      "PASSWORD": "Hasło",
-      "PASSWORD_REQUIRED": "Hasło jest wymagane.",
-      "PASSWORD_LENGTH": "Musi mieć od 8 do 50 znaków.",
-      "CONFIRM_PASSWORD": "Potwierdź hasło",
-      "CONFIRM_PASSWORD_REQUIRED": "Potwierdzenie hasła jest wymagane.",
-      "CONFIRM_PASSWORD_LENGTH": "Musi mieć od 8 do 50 znaków.",
-      "CONFIRM_PASSWORD_MATCH": "Hasła muszą się zgadzać.",
-      "SUCCESS": "Zarejestrowano pomyślnie"
+    "password": {
+      "required": "Hasło jest wymagane.",
+      "length": "Musi mieć od 8 do 50 znaków."
+    },
+    "firstName": {
+      "required": "Imię jest wymagane.",
+      "length": "Musi mieć od 2 do 25 znaków.",
+      "pattern": "Musi zawierać tylko litery."
+    },
+    "lastName": {
+      "required": "Nazwisko jest wymagane.",
+      "length": "Musi mieć od 2 do 25 znaków.",
+      "pattern": "Musi zawierać tylko litery."
+    },
+    "username": {
+      "required": "Nazwa użytkownika jest wymagana.",
+      "length": "Musi mieć od 8 do 25 znaków.",
+      "pattern": "Musi zawierać tylko litery i cyfry."
+    },
+    "confirmPassword": {
+      "required": "Potwierdzenie hasła jest wymagane.",
+      "mismatch": "Hasła muszą się zgadzać."
+    },
+    "title": {
+      "required": "Tytuł jest wymagany.",
+      "length": "Musi mieć od 2 do 50 znaków."
+    },
+    "content": {
+      "required": "Opis jest wymagany.",
+      "length": "Musi mieć od 2 do 500 znaków."
+    },
+    "age": {
+      "required": "Wiek jest wymagany",
+      "max": "Maksymalny wiek to 100.",
+      "min": "Minimalny wiek to 14."
     }
   },
-  "HOME": {
-    "JOIN": "Dołącz teraz!",
-    "WELCOME": "Witamy w",
-    "MESSAGE": "Szukasz towarzyszy do wspólnych przygód gamingowych? Trafiłeś w odpowiednie miejsce! Nasza strona została zaprojektowana, aby pomóc Ci znaleźć graczy o podobnych zainteresowaniach, poziomach umiejętności i ulubionych grach. Niezależnie od tego, czy szukasz relaksującej zabawy, czy chcesz stawić czoła wyzwaniom, zacznij swoją przygodę, znajdując idealnych towarzyszy. Zagrajmy razem i sprawmy, że granie będzie jeszcze przyjemniejsze!"
+  "auth": {
+    "loginSuccess": "Zalogowano pomyślnie",
+    "noAccount": "Nie masz konta?",
+    "haveAccount": "Masz już konto?",
+    "signUp": "Zarejestruj się",
+    "signIn": "Zaloguj się",
+    "signUpSuccess": "Zarejestrowano pomyślnie",
+    "logoutSuccess": "Pomyślnie wylogowano"
   },
-  "DELETE": {
-    "SUCCESS": "Pomyślnie usunięto"
+  "home": {
+    "join": "Dołącz teraz!",
+    "welcome": "Witamy w",
+    "message": "Szukasz towarzyszy do wspólnych przygód gamingowych? Trafiłeś w odpowiednie miejsce! Nasza strona została zaprojektowana, aby pomóc Ci znaleźć graczy o podobnych zainteresowaniach, poziomach umiejętności i ulubionych grach. Niezależnie od tego, czy szukasz relaksującej zabawy, czy chcesz stawić czoła wyzwaniom, zacznij swoją przygodę, znajdując idealnych towarzyszy. Zagrajmy razem i sprawmy, że granie będzie jeszcze przyjemniejsze!"
   },
-  "LOGOUT": {
-    "SUCCESS": "Pomyślnie wylogowano",
-    "LOGOUT": "Wyloguj się"
-  },
-  "NAVBAR": {
-    "HOME": "Posty",
-    "POST": "Dodaj post",
-    "LOGOUT": "Wyloguj się"
-  },
-  "POST": {
-    "ADD": "Dodaj post",
-    "EDIT_MESSAGE": "Edytuj post",
-    "POSTS": "Posty",
-    "AUTHOR": "Autor: ",
-    "AGE": "Wiek: ",
-    "GAMES": "Gry: ",
-    "MIC": "Mikrofon: ",
-    "REQUIREMENTS": "Wymagania: ",
-    "EDIT": "Edytuj",
-    "FORM": {
-      "TITLE": "Tytuł",
-      "TITLE_REQUIRED": "Tytuł jest wymagany.",
-      "TITLE_LENGTH": "Musi mieć od 2 do 50 znaków.",
-      "CONTENT": "Opis",
-      "CONTENT_REQUIRED": "Opis jest wymagany.",
-      "CONTENT_LENGTH": "Musi mieć od 2 do 500 znaków.",
-      "MIC": "Mikrofon wymagany",
-      "AGE": "Wiek:",
-      "AGE_REQUIRED": "Wiek jest wymagany",
-      "AGE_MAX": "Maksymalny wiek to 100.",
-      "AGE_MIN": "Minimalny wiek to 14.",
-      "GAME": "Wybierz grę",
-      "EDIT": "Edytuj post",
-      "ADD": "Dodaj post"
+  "profile": {
+    "deleteSuccess": "Pomyślnie usunięto",
+    "title": "Edytuj profil",
+    "delete": {
+      "button": "Usuń konto",
+      "message": "Jesteś pewny, że chcesz usunąć konto?"
     },
-    "DELETE": {
-      "DELETE": "Usuń post",
-      "MESSAGE": "Jesteś pewny, że chcesz usunąć ten post?",
-      "YES": "Tak, jestem pewny",
-      "NO": "Nie, anuluj"
+    "update": "Zaktualizuj profil",
+    "updateSuccess": "Pomyślnie zaktualizowano"
+  },
+  "nav": {
+    "logout": "Wyloguj się",
+    "home": "Posty",
+    "addPost": "Dodaj post"
+  },
+  "posts": {
+    "add": "Dodaj post",
+    "editTitle": "Edytuj post",
+    "title": "Posty",
+    "author": "Autor: ",
+    "age": "Wiek: ",
+    "games": "Gry: ",
+    "microphone": "Mikrofon: ",
+    "requirements": "Wymagania: ",
+    "edit": "Edytuj",
+    "form": {
+      "title": "Tytuł",
+      "content": "Opis",
+      "microphone": "Mikrofon wymagany",
+      "age": "Wiek:",
+      "game": "Wybierz grę",
+      "editSubmit": "Edytuj post",
+      "addSubmit": "Dodaj post"
+    },
+    "delete": {
+      "button": "Usuń post",
+      "message": "Jesteś pewny, że chcesz usunąć ten post?"
+    },
+    "filter": {
+      "heading": "Filtruj",
+      "title": "Tytuł:",
+      "game": "Wybierz grę:",
+      "microphone": "Mikrofon"
+    },
+    "sort": {
+      "heading": "Sortuj",
+      "createdAt": "Data utworzenia",
+      "age": "Minimalny wiek",
+      "title": "Tytuł",
+      "asc": "Rosnąco",
+      "desc": "Malejąco"
     }
   },
-  "FILTER": {
-    "FILTER": "Filtruj",
-    "TITLE": "Tytuł:",
-    "GAME": "Wybierz grę:",
-    "MIC": "Mikrofon"
-  },
-  "SORT": {
-    "SORT": "Sortuj",
-    "CREATED_AT": "Data utworzenia",
-    "AGE": "Minimalny wiek",
-    "TITLE": "Tytuł",
-    "ASC": "Rosnąco",
-    "DESC": "Malejąco"
-  },
-  "NOT_FOUND": "Nie znaleziono strony :(",
-  "PROFILE": {
-    "EDIT": "Edytuj profil",
-    "DELETE": {
-      "DELETE": "Usuń konto",
-      "MESSAGE": "Jesteś pewny, że chcesz usunąć konto?",
-      "YES": "Tak",
-      "NO": "Nie"
-    },
-    "UPDATE": "Zaktualizuj profil"
-  },
-  "UPDATE": {
-    "FORM": {
-      "SUCCESS": "Pomyślnie zaktualizowano"
+  "common": {
+    "confirm": {
+      "yes": "Tak, jestem pewny",
+      "no": "Nie, anuluj"
     }
+  },
+  "notFound": {
+    "message": "Nie znaleziono strony :("
   }
 }

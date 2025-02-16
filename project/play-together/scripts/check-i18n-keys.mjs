@@ -1,7 +1,8 @@
 // Verifies that every statically referenced translation key
-// (e.g. 'POST.FORM.TITLE') exists in the translation files and reports keys
-// that are never referenced. Keys built dynamically (e.g. 'ERROR.' + code)
-// cannot be detected, so unused keys are only listed as a warning.
+// (e.g. 'posts.form.title') exists in the translation files and reports keys
+// that are never referenced. Keys built dynamically cannot be detected, so
+// unused keys are only listed as a warning (backend error codes are mapped in
+// src/app/i18n/error-keys.ts and therefore appear there as plain strings).
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -32,10 +33,15 @@ function sourceFiles(dir) {
   });
 }
 
-const keys = new Set(
-  flatten(JSON.parse(readFileSync(join(i18nDir, 'en.json'), 'utf8')))
+const english = JSON.parse(readFileSync(join(i18nDir, 'en.json'), 'utf8'));
+const keys = new Set(flatten(english));
+
+// Only quoted strings that start with a top-level group, e.g. 'posts.form.title'.
+const groups = Object.keys(english).join('|');
+const keyPattern = new RegExp(
+  `['"\`]((?:${groups})(?:\\.[A-Za-z0-9]+)+)['"\`]`,
+  'g'
 );
-const keyPattern = /['"`]([A-Z][A-Z0-9_]*(?:\.[A-Z][A-Z0-9_]*)+)['"`]/g;
 const used = new Map();
 
 for (const file of sourceFiles(join(root, 'src'))) {
@@ -49,9 +55,7 @@ const missing = [...used.keys()].filter((key) => !keys.has(key));
 const unused = [...keys].filter((key) => !used.has(key));
 
 if (unused.length) {
-  console.warn(
-    `Possibly unused keys (${unused.length}, dynamic keys are not detected):`
-  );
+  console.warn(`Possibly unused keys (${unused.length}):`);
   unused.forEach((key) => console.warn(`  ${key}`));
 }
 

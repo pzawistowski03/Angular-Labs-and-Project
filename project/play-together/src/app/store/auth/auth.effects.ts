@@ -6,6 +6,7 @@ import { catchError, map, of, switchMap, tap } from 'rxjs';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
+import { toErrorKey } from '../../i18n/error-keys';
 
 @Injectable()
 export class AuthEffects {
@@ -69,7 +70,7 @@ export class AuthEffects {
       this.actions$.pipe(
         ofType(AuthActions.registerSuccess),
         switchMap(() => {
-          return this.translate.get('SIGN_UP.FORM.SUCCESS').pipe(
+          return this.translate.get('auth.signUpSuccess').pipe(
             tap((translatedMessage) => {
               this.toastr.success(translatedMessage);
             })
@@ -84,7 +85,7 @@ export class AuthEffects {
       this.actions$.pipe(
         ofType(AuthActions.deleteUserSuccess),
         switchMap(() => {
-          return this.translate.get('DELETE.SUCCESS').pipe(
+          return this.translate.get('profile.deleteSuccess').pipe(
             tap((translatedMessage) => {
               this.toastr.success(translatedMessage);
             })
@@ -99,7 +100,7 @@ export class AuthEffects {
       this.actions$.pipe(
         ofType(AuthActions.loginSuccess),
         switchMap(() => {
-          return this.translate.get('LOGIN.FORM.SUCCESS').pipe(
+          return this.translate.get('auth.loginSuccess').pipe(
             tap((translatedMessage) => {
               this.toastr.success(translatedMessage);
             })
@@ -114,7 +115,7 @@ export class AuthEffects {
       this.actions$.pipe(
         ofType(AuthActions.updateUserSuccess),
         switchMap(() => {
-          return this.translate.get('UPDATE.FORM.SUCCESS').pipe(
+          return this.translate.get('profile.updateSuccess').pipe(
             tap((translatedMessage) => {
               this.toastr.success(translatedMessage);
             })
@@ -134,7 +135,7 @@ export class AuthEffects {
           AuthActions.updateUserFailue
         ),
         switchMap((action) => {
-          return this.translate.get('ERROR.' + action.error).pipe(
+          return this.translate.get(toErrorKey(action.error)).pipe(
             tap((translatedError) => {
               this.toastr.error(translatedError);
             })
@@ -219,13 +220,13 @@ export class AuthEffects {
         return this.authService.deleteUser(action.token).pipe(
           map(() => {
             return AuthActions.deleteUserSuccess({
-              message: 'DELETE.SUCCESS',
+              message: 'profile.deleteSuccess',
             });
           }),
           catchError(() => {
             return of(
               AuthActions.deleteUserFailure({
-                error: 'ERROR.INTERNAL',
+                error: 'INTERNAL',
               })
             );
           })
@@ -239,7 +240,7 @@ export class AuthEffects {
       this.actions$.pipe(
         ofType(AuthActions.logout, AuthActions.deleteUserSuccess),
         switchMap(() =>
-          this.translate.get('LOGOUT.SUCCESS').pipe(
+          this.translate.get('auth.logoutSuccess').pipe(
             tap((translatedMessage) => {
               this.toastr.success(translatedMessage);
               this.router.navigate(['/login']);

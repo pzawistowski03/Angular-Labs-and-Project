@@ -10,13 +10,13 @@
       </app-card>
       <app-card additionalStyles="border-gradient-tertiary flex">
         <div class="text-center text-white font-bold sm:text-2xl text-lg">
-          <span> {{ "LOGIN.NO_ACCOUNT" | translate }} </span>
+          <span> {{ "auth.noAccount" | translate }} </span>
         </div>
         <app-button
           additionalStyles="bg-gradient-secondary hover:bg-hover-gradient-secondary"
           [routerLink]="'/signup'"
         >
-          {{ "LOGIN.SIGN_UP" | translate }}
+          {{ "auth.signUp" | translate }}
         </app-button>
       </app-card>
     </div>

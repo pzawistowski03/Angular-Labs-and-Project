@@ -15,6 +15,7 @@ import { confirmPassword } from '../../validators/confirm-password.validator';
 import * as AuthActions from '../../../store/auth/auth.actions';
 import { UserCredentials } from '../../../features/dto/auth.model';
 import { TranslatePipe } from '@ngx-translate/core';
+import { toErrorKey } from '../../../i18n/error-keys';
 
 interface UserForm {
   readonly firstName: FormControl<string | null>;
@@ -43,6 +44,7 @@ interface PasswordsForm {
 })
 export class UserFormComponent implements OnInit, OnDestroy {
   protected error$!: Observable<string | null>;
+  protected readonly errorKey: (code: string | null) => string = toErrorKey;
   protected user: UserCredentials | null = null;
   private userSubscription!: Subscription;
 
@@ -127,16 +129,16 @@ export class UserFormComponent implements OnInit, OnDestroy {
     const firstNameControl = this.userForm.controls.firstName;
     if (firstNameControl.errors) {
       if (firstNameControl.errors['required']) {
-        return 'SIGN_UP.FORM.FIRST_NAME_REQUIRED';
+        return 'validation.firstName.required';
       }
       if (
         firstNameControl.errors['minlength'] ||
         firstNameControl.errors['maxlength']
       ) {
-        return `SIGN_UP.FORM.FIRST_NAME_LENGTH`;
+        return `validation.firstName.length`;
       }
       if (firstNameControl.errors['pattern']) {
-        return 'SIGN_UP.FORM.FIRST_NAME_PATTERN';
+        return 'validation.firstName.pattern';
       }
     }
 
@@ -147,16 +149,16 @@ export class UserFormComponent implements OnInit, OnDestroy {
     const lastNameControl = this.userForm.controls.lastName;
     if (lastNameControl.errors) {
       if (lastNameControl.errors['required']) {
-        return 'SIGN_UP.FORM.LAST_NAME_REQUIRED';
+        return 'validation.lastName.required';
       }
       if (
         lastNameControl.errors['minlength'] ||
         lastNameControl.errors['maxlength']
       ) {
-        return `SIGN_UP.FORM.LAST_NAME_LENGTH`;
+        return `validation.lastName.length`;
       }
       if (lastNameControl.errors['pattern']) {
-        return 'SIGN_UP.FORM.LAST_NAME_PATTERN';
+        return 'validation.lastName.pattern';
       }
     }
 
@@ -167,16 +169,16 @@ export class UserFormComponent implements OnInit, OnDestroy {
     const usernameControl = this.userForm.controls.username;
     if (usernameControl.errors) {
       if (usernameControl.errors['required']) {
-        return 'SIGN_UP.FORM.USERNAME_REQUIRED';
+        return 'validation.username.required';
       }
       if (
         usernameControl.errors['minlength'] ||
         usernameControl.errors['maxlength']
       ) {
-        return `SIGN_UP.FORM.USERNAME_LENGTH`;
+        return `validation.username.length`;
       }
       if (usernameControl.errors['pattern']) {
-        return 'SIGN_UP.FORM.USERNAME_PATTERN';
+        return 'validation.username.pattern';
       }
     }
 
@@ -187,10 +189,10 @@ export class UserFormComponent implements OnInit, OnDestroy {
     const emailControl = this.userForm.controls.email;
     if (emailControl.errors) {
       if (emailControl.errors['required']) {
-        return 'SIGN_UP.FORM.EMAIL_REQUIRED';
+        return 'validation.email.required';
       }
       if (emailControl.errors['email']) {
-        return 'SIGN_UP.FORM.EMAIL_INVALID';
+        return 'validation.email.invalid';
       }
     }
 
@@ -201,13 +203,13 @@ export class UserFormComponent implements OnInit, OnDestroy {
     const passwordErrors = this.userForm.controls.passwordGroup.get('password');
     if (passwordErrors?.errors) {
       if (passwordErrors.errors['required']) {
-        return 'SIGN_UP.FORM.PASSWORD_REQUIRED';
+        return 'validation.password.required';
       }
       if (
         passwordErrors.errors['minlength'] ||
         passwordErrors.errors['maxlength']
       ) {
-        return 'SIGN_UP.FORM.PASSWORD_LENGTH';
+        return 'validation.password.length';
       }
     }
 
@@ -219,16 +221,16 @@ export class UserFormComponent implements OnInit, OnDestroy {
       this.userForm.controls.passwordGroup.get('confirmPassword');
     if (confirmPasswordErrors?.errors) {
       if (confirmPasswordErrors.errors['required']) {
-        return 'SIGN_UP.FORM.CONFIRM_PASSWORD_REQUIRED';
+        return 'validation.confirmPassword.required';
       }
       if (
         confirmPasswordErrors.errors['minlength'] ||
         confirmPasswordErrors.errors['maxlength']
       ) {
-        return 'SIGN_UP.FORM.PASSWORD_LENGTH';
+        return 'validation.password.length';
       }
       if (confirmPasswordErrors.errors['isEqual']) {
-        return 'SIGN_UP.FORM.CONFIRM_PASSWORD_MATCH';
+        return 'validation.confirmPassword.mismatch';
       }
     }
 

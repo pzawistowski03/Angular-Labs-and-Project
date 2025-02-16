@@ -5,7 +5,7 @@
     >
       <app-card additionalStyles="border-gradient-tertiary ">
         <div class="text-center text-white font-bold sm:text-2xl text-lg">
-          <span> {{ "PROFILE.EDIT" | translate }} </span>
+          <span> {{ "profile.title" | translate }} </span>
         </div>
       </app-card>
       <!-- Note: backdrop-blur breaks the modal rendering, so it is not used here -->
@@ -13,8 +13,8 @@
         <app-user-form class="w-full" />
       </app-card>
       <app-confirm-modal
-        [buttonContent]="'PROFILE.DELETE.DELETE'"
-        [modalContent]="'PROFILE.DELETE.MESSAGE'"
+        [buttonContent]="'profile.delete.button'"
+        [modalContent]="'profile.delete.message'"
         (handleAction)="onDelete()"
       />
     </div>

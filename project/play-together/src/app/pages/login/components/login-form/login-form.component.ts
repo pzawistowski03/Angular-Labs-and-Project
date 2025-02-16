@@ -12,6 +12,7 @@ import { selectError } from '../../../../store/auth/auth.selector';
 import { Observable } from 'rxjs';
 import { AsyncPipe, NgClass } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
+import { toErrorKey } from '../../../../i18n/error-keys';
 
 interface LoginForm {
   readonly email: FormControl<string | null>;
@@ -32,6 +33,7 @@ interface LoginForm {
 })
 export class LoginFormComponent {
   protected error$: Observable<string | null>;
+  protected readonly errorKey: (code: string | null) => string = toErrorKey;
   public constructor(private store: Store) {
     this.error$ = this.store.select(selectError);
   }
@@ -57,10 +59,10 @@ export class LoginFormComponent {
     const emailCotnrol = this.loginForm.controls.email;
     if (emailCotnrol.errors) {
       if (emailCotnrol.errors['required']) {
-        return 'LOGIN.FORM.EMAIL_REQUIRED';
+        return 'validation.email.required';
       }
       if (emailCotnrol.errors['email']) {
-        return 'LOGIN.FORM.EMAIL_INVALID';
+        return 'validation.email.invalid';
       }
     }
 
@@ -75,13 +77,13 @@ export class LoginFormComponent {
     const passwordControl = this.loginForm.controls.password;
     if (passwordControl.errors) {
       if (passwordControl.errors['required']) {
-        return 'LOGIN.FORM.PASSWORD_REQUIRED';
+        return 'validation.password.required';
       }
       if (
         passwordControl.errors['minlength'] ||
         passwordControl.errors['maxlength']
       ) {
-        return `LOGIN.FORM.PASSWORD_LENGTH`;
+        return `validation.password.length`;
       }
     }
 

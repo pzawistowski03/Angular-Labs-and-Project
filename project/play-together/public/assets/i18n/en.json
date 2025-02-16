@@ -1,152 +1,134 @@
 {
-  "ERROR": {
-    "FORBIDDEN": "Forbidden",
-    "DATA_EXISTS": "Data already exists.",
-    "INTERNAL": "Something went wrong",
-    "BAD_CREDENTIALS": "Email or password is incorrect.",
-    "FIRST_NAME": "First name",
-    "FIRST_NAME_REQUIRED": "First name is required.",
-    "FIRST_NAME_LENGTH": "Must have 2 - 25 characters.",
-    "FIRST_NAME_PATTERN": "Must contain letters only.",
-    "LAST_NAME": "Last name",
-    "LAST_NAME_REQUIRED": "Last name is required.",
-    "LAST_NAME_LENGTH": "Must have 2 - 25 characters.",
-    "LAST_NAME_PATTERN": "Must contain letters only.",
-    "USERNAME": "Username",
-    "USERNAME_REQUIRED": "Username is required.",
-    "USERNAME_LENGTH": "Must have 8 - 25 characters.",
-    "USERNAME_PATTERN": "Must contain letters and digits only.",
-    "EMAIL": "Email address",
-    "EMAIL_REQUIRED": "Email is required.",
-    "EMAIL_INVALID": "Email is not valid.",
-    "PASSWORD": "Password",
-    "PASSWORD_REQUIRED": "Password is required.",
-    "PASSWORD_LENGTH": "Must have 8 - 50 characters.",
-    "CONFIRM_PASSWORD": "Confirm password",
-    "CONFIRM_PASSWORD_REQUIRED": "Confirm password is required.",
-    "CONFIRM_PASSWORD_LENGTH": "Must have 8 - 50 characters.",
-    "CONFIRM_PASSWORD_MATCH": "Passwords must match."
+  "errors": {
+    "forbidden": "Forbidden",
+    "dataExists": "Data already exists.",
+    "internal": "Something went wrong",
+    "badCredentials": "Email or password is incorrect."
   },
-  "LOGIN": {
-    "FORM": {
-      "EMAIL": "Email address",
-      "EMAIL_REQUIRED": "Email is required.",
-      "EMAIL_INVALID": "Email is not valid",
-      "PASSWORD": "Password",
-      "PASSWORD_REQUIRED": "Password is required",
-      "PASSWORD_LENGTH": "Password must have 8 - 50 characters.",
-      "SUCCESS": "Successfully logged in"
+  "fields": {
+    "email": "Email address",
+    "password": "Password",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "username": "Username",
+    "confirmPassword": "Confirm password"
+  },
+  "validation": {
+    "email": {
+      "required": "Email is required.",
+      "invalid": "Email is not valid."
     },
-    "NO_ACCOUNT": "Don't have an account?",
-    "HAVE_ACCOUNT": "Already have an account?",
-    "SIGN_UP": "Sign Up",
-    "SIGN_IN": "Sign In"
-  },
-  "SIGN_UP": {
-    "FORM": {
-      "FIRST_NAME": "First name",
-      "FIRST_NAME_REQUIRED": "First name is required.",
-      "FIRST_NAME_LENGTH": "Must have 2 - 25 characters.",
-      "FIRST_NAME_PATTERN": "Must contain letters only.",
-      "LAST_NAME": "Last name",
-      "LAST_NAME_REQUIRED": "Last name is required.",
-      "LAST_NAME_LENGTH": "Must have 2 - 25 characters.",
-      "LAST_NAME_PATTERN": "Must contain letters only.",
-      "USERNAME": "Username",
-      "USERNAME_REQUIRED": "Username is required.",
-      "USERNAME_LENGTH": "Must have 8 - 25 characters.",
-      "USERNAME_PATTERN": "Must contain letters and digits only.",
-      "EMAIL": "Email address",
-      "EMAIL_REQUIRED": "Email is required.",
-      "EMAIL_INVALID": "Email is not valid.",
-      "PASSWORD": "Password",
-      "PASSWORD_REQUIRED": "Password is required.",
-      "PASSWORD_LENGTH": "Must have 8 - 50 characters.",
-      "CONFIRM_PASSWORD": "Confirm password",
-      "CONFIRM_PASSWORD_REQUIRED": "Confirm password is required.",
-      "CONFIRM_PASSWORD_LENGTH": "Must have 8 - 50 characters.",
-      "CONFIRM_PASSWORD_MATCH": "Passwords must match.",
-      "SUCCESS": "Successfully registered"
+    "password": {
+      "required": "Password is required.",
+      "length": "Must have 8 - 50 characters."
+    },
+    "firstName": {
+      "required": "First name is required.",
+      "length": "Must have 2 - 25 characters.",
+      "pattern": "Must contain letters only."
+    },
+    "lastName": {
+      "required": "Last name is required.",
+      "length": "Must have 2 - 25 characters.",
+      "pattern": "Must contain letters only."
+    },
+    "username": {
+      "required": "Username is required.",
+      "length": "Must have 8 - 25 characters.",
+      "pattern": "Must contain letters and digits only."
+    },
+    "confirmPassword": {
+      "required": "Confirm password is required.",
+      "mismatch": "Passwords must match."
+    },
+    "title": {
+      "required": "Title is required.",
+      "length": "Must have 2 - 50 characters."
+    },
+    "content": {
+      "required": "Description is required.",
+      "length": "Must have 2 - 500 characters."
+    },
+    "age": {
+      "required": "Age is required",
+      "max": "Maximum age is 100.",
+      "min": "Minimum age is 14."
     }
   },
-  "HOME": {
-    "JOIN": "Join Now!",
-    "WELCOME": "Welcome to",
-    "MESSAGE": "Looking for teammates to share your gaming adventures with? You've\ncome to the right place! Our website is designed to help you\nconnect with players who share your interests, skill levels, and\nfavorite games. Whether you're into casual fun or competitive\nchallenges, start your journey by finding the perfect companions\nhere. Let's play together and make gaming even more enjoyable!"
+  "auth": {
+    "loginSuccess": "Successfully logged in",
+    "noAccount": "Don't have an account?",
+    "haveAccount": "Already have an account?",
+    "signUp": "Sign Up",
+    "signIn": "Sign In",
+    "signUpSuccess": "Successfully registered",
+    "logoutSuccess": "Successfully logged out"
   },
-  "DELETE": {
-    "SUCCESS": "Successfully deleted"
+  "home": {
+    "join": "Join Now!",
+    "welcome": "Welcome to",
+    "message": "Looking for teammates to share your gaming adventures with? You've\ncome to the right place! Our website is designed to help you\nconnect with players who share your interests, skill levels, and\nfavorite games. Whether you're into casual fun or competitive\nchallenges, start your journey by finding the perfect companions\nhere. Let's play together and make gaming even more enjoyable!"
   },
-  "LOGOUT": {
-    "SUCCESS": "Successfully logged out",
-    "LOGOUT": "Logout"
-  },
-  "NAVBAR": {
-    "HOME": "Home",
-    "POST": "Add post",
-    "LOGOUT": "Logout"
-  },
-  "POST": {
-    "ADD": "Add post",
-    "EDIT_MESSAGE": "Edit post",
-    "POSTS": "Posts",
-    "AUTHOR": "Author: ",
-    "AGE": "Age: ",
-    "GAMES": "Games: ",
-    "MIC": "Microphone: ",
-    "REQUIREMENTS": "Requirements: ",
-    "EDIT": "Edit",
-    "FORM": {
-      "TITLE": "Title",
-      "TITLE_REQUIRED": "Title is required.",
-      "TITLE_LENGTH": "Must have 2 - 50 characters.",
-      "CONTENT": "Description",
-      "CONTENT_REQUIRED": "Description is required.",
-      "CONTENT_LENGTH": "Must have 2 - 500 characters.",
-      "MIC": "Microphone required",
-      "AGE": "Age:",
-      "AGE_REQUIRED": "Age is required",
-      "AGE_MAX": "Maximum age is 100.",
-      "AGE_MIN": "Minimum age is 14.",
-      "GAME": "Choose the game",
-      "EDIT": "Edit post",
-      "ADD": "Add post"
+  "profile": {
+    "deleteSuccess": "Successfully deleted",
+    "title": "Edit your profile",
+    "delete": {
+      "button": "Delete Account",
+      "message": "Are you sure you want to delete your account?"
     },
-    "DELETE": {
-      "DELETE": "Delete post",
-      "MESSAGE": "Are you sure you want to delete this post?",
-      "YES": "Yes, I'm sure",
-      "NO": "No, cancel"
+    "update": "Update profile",
+    "updateSuccess": "Updated successfully"
+  },
+  "nav": {
+    "logout": "Logout",
+    "home": "Home",
+    "addPost": "Add post"
+  },
+  "posts": {
+    "add": "Add post",
+    "editTitle": "Edit post",
+    "title": "Posts",
+    "author": "Author: ",
+    "age": "Age: ",
+    "games": "Games: ",
+    "microphone": "Microphone: ",
+    "requirements": "Requirements: ",
+    "edit": "Edit",
+    "form": {
+      "title": "Title",
+      "content": "Description",
+      "microphone": "Microphone required",
+      "age": "Age:",
+      "game": "Choose the game",
+      "editSubmit": "Edit post",
+      "addSubmit": "Add post"
+    },
+    "delete": {
+      "button": "Delete post",
+      "message": "Are you sure you want to delete this post?"
+    },
+    "filter": {
+      "heading": "Filter",
+      "title": "Title:",
+      "game": "Select game:",
+      "microphone": "Microphone"
+    },
+    "sort": {
+      "heading": "Sort",
+      "createdAt": "Created At",
+      "age": "Minimum age",
+      "title": "Title",
+      "asc": "Ascending",
+      "desc": "Descending"
     }
   },
-  "FILTER": {
-    "FILTER": "Filter",
-    "TITLE": "Title:",
-    "GAME": "Select game:",
-    "MIC": "Microphone"
-  },
-  "SORT": {
-    "SORT": "Sort",
-    "CREATED_AT": "Created At",
-    "AGE": "Minimum age",
-    "TITLE": "Title",
-    "ASC": "Ascending",
-    "DESC": "Descending"
-  },
-  "NOT_FOUND": "Page not found :(",
-  "PROFILE": {
-    "EDIT": "Edit your profile",
-    "DELETE": {
-      "DELETE": "Delete Account",
-      "MESSAGE": "Are you sure you want to delete your account?",
-      "YES": "Yes, I'm sure",
-      "NO": "No, cancel"
-    },
-    "UPDATE": "Update profile"
-  },
-  "UPDATE": {
-    "FORM": {
-      "SUCCESS": "Updated successfully"
+  "common": {
+    "confirm": {
+      "yes": "Yes, I'm sure",
+      "no": "No, cancel"
     }
+  },
+  "notFound": {
+    "message": "Page not found :("
   }
 }

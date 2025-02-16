@@ -9,7 +9,7 @@
           class="w-full flex justify-between text-white dark:text-gray-400 flex-1"
         >
           <div>
-            {{ ("POST.AUTHOR" | translate) + post.ownerUsername }}
+            {{ ("posts.author" | translate) + post.ownerUsername }}
           </div>
           <div>
             {{
@@ -33,15 +33,15 @@
           class="text-white dark:text-gray-400 font-bold sm:text-lg text-sm w-full"
         >
           <div class="sm:text-lg text-md text-rose-600">
-            {{ "POST.REQUIREMENTS" | translate }}
+            {{ "posts.requirements" | translate }}
           </div>
           <ul class="sm:text-lg text-md">
             <li>
-              {{ "POST.AGE" | translate }}
+              {{ "posts.age" | translate }}
               <span class="text-emerald-600">{{ post.minimumAge }}</span>
             </li>
             <li>
-              {{ "POST.MIC" | translate }}
+              {{ "posts.microphone" | translate }}
               @if(post.microphoneRequired) {
               <ng-icon name="ionMic" class="text-lg text-emerald-600" />
               } @else {
@@ -51,7 +51,7 @@
             <li>
               <div class="mt-4">
                 <div class="text-emerald-600">
-                  {{ "POST.GAMES" | translate }}
+                  {{ "posts.games" | translate }}
                 </div>
                 <ul>
                   @for(game of post.games; track game.title) {
@@ -66,7 +66,7 @@
           @if (user?.username === post.ownerUsername) {
           <div class="w-full flex justify-center">
             <app-button [routerLink]="'/posts/' + this.postId + '/form'">
-              {{ "POST.EDIT" | translate }}
+              {{ "posts.edit" | translate }}
             </app-button>
           </div>
           }

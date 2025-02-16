@@ -5,7 +5,7 @@
     >
       <app-card additionalStyles="border-gradient-tertiary ">
         <div class="text-center text-white font-bold sm:text-2xl text-lg">
-          <span> {{ "POST.EDIT_MESSAGE" | translate }} </span>
+          <span> {{ "posts.editTitle" | translate }} </span>
         </div>
       </app-card>
       <app-card additionalStyles="border-gradient-primary ">
@@ -13,8 +13,8 @@
       </app-card>
       <!-- <app-delete-post-modal /> -->
       <app-confirm-modal
-        [buttonContent]="'POST.DELETE.DELETE'"
-        [modalContent]="'POST.DELETE.MESSAGE'"
+        [buttonContent]="'posts.delete.button'"
+        [modalContent]="'posts.delete.message'"
         (handleAction)="deletePost()"
       />
     </div>

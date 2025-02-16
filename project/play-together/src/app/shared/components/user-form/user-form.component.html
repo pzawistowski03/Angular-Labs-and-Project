@@ -24,7 +24,7 @@
           'text-white': !isFieldInvalid('firstName')
         }"
         class="peer-focus:font-medium text-white absolute text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-        >{{ "SIGN_UP.FORM.FIRST_NAME" | translate }}</label
+        >{{ "fields.firstName" | translate }}</label
       >
       @if(isFieldInvalid('firstName') && firstNameErrors ) {
       <p
@@ -56,7 +56,7 @@
           'text-white': !isFieldInvalid('lastName')
         }"
         class="peer-focus:font-medium absolute text-white text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-        >{{ "SIGN_UP.FORM.LAST_NAME" | translate }}</label
+        >{{ "fields.lastName" | translate }}</label
       >
       @if(isFieldInvalid('lastName') && lastNameErrors) {
       <div
@@ -88,7 +88,7 @@
       }"
       class="peer-focus:font-medium text-white absolute text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
       for="username"
-      >{{ "SIGN_UP.FORM.USERNAME" | translate }}</label
+      >{{ "fields.username" | translate }}</label
     >
     @if(isFieldInvalid('username') && usernameErrors) {
     <div
@@ -119,7 +119,7 @@
       }"
       class="peer-focus:font-medium text-white absolute text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
       for="email"
-      >{{ "SIGN_UP.FORM.EMAIL" | translate }}</label
+      >{{ "fields.email" | translate }}</label
     >
     @if(isFieldInvalid('email') && emailErrors) {
     <div
@@ -154,7 +154,7 @@
       }"
       class="peer-focus:font-medium text-white absolute text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
       for="password"
-      >{{ "SIGN_UP.FORM.PASSWORD" | translate }}</label
+      >{{ "fields.password" | translate }}</label
     >
     @if(isFieldInvalid('passwordGroup.password') && passwordErrors) {
     <div
@@ -189,7 +189,7 @@
       }"
       class="peer-focus:font-medium absolute text-white text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
       for="confirm_password"
-      >{{ "SIGN_UP.FORM.CONFIRM_PASSWORD" | translate }}</label
+      >{{ "fields.confirmPassword" | translate }}</label
     >
     @if(isFieldInvalid('passwordGroup.confirmPassword') &&
     confirmPasswordErrors) {
@@ -204,7 +204,7 @@
       id="standard_error_help"
       class="mt-2 w-full text-xs text-red-600 dark:text-red-400"
     >
-      {{ "ERROR." + error | translate }}
+      {{ errorKey(error) | translate }}
     </div>
     }
   </div>
@@ -212,7 +212,7 @@
   <div class="flex justify-center items-center">
     <app-form-button [disabled]="userForm.invalid">
       {{
-        user ? ("PROFILE.UPDATE" | translate) : ("LOGIN.SIGN_UP" | translate)
+        user ? ("profile.update" | translate) : ("auth.signUp" | translate)
       }}
     </app-form-button>
   </div>
