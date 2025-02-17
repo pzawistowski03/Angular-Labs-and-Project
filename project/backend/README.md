@@ -60,7 +60,7 @@ settings (`SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOU
 
 | Setting | Default | Notes |
 |---------|---------|-------|
-| `JWT_SECRET` (env) | none, **required** | Base64-encoded HMAC key of at least 32 bytes. The application refuses to start without a valid one. |
+| `JWT_SECRET` (env) | none, **required** | Base64-encoded HMAC key of at least 32 bytes (e.g. `openssl rand -base64 32`). The application refuses to start without it. |
 | `JWT_EXPIRATION_MS` (env) | `86400000` (24 h) | Token lifetime |
 | `FRONTEND_URL` (env) | `http://localhost:4200` | Allowed frontend origin (CORS) |
 | `spring.datasource.*` (`dev` profile) | `localhost:5432/playtogether_database`, `my_user` / `my_password` | Local development credentials only |

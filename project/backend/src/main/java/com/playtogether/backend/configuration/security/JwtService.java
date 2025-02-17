@@ -6,7 +6,6 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
-import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.stereotype.Service;
@@ -22,20 +21,6 @@ public class JwtService {
     private long jwtExpiration;
     @Value("${application.security.jwt.secret-key}")
     private String secretKey;
-
-    @PostConstruct
-    void validateSecretKey() {
-        byte[] keyBytes;
-        try {
-            keyBytes = Decoders.BASE64.decode(secretKey);
-        } catch (RuntimeException e) {
-            throw new IllegalStateException("JWT_SECRET must be a Base64-encoded value", e);
-        }
-        if (keyBytes.length < 32) {
-            throw new IllegalStateException(
-                    "JWT_SECRET must decode to at least 32 bytes (256 bits), e.g. generated with: openssl rand -base64 32");
-        }
-    }
 
     public UUID extractId(String token) {
         return UUID.fromString(extractClaim(token, Claims::getSubject));
