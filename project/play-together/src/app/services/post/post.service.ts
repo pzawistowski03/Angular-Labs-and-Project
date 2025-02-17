@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { API_BASE_URL } from '../../config/api.config';
 import { Observable } from 'rxjs';
@@ -32,12 +32,8 @@ export class PostService {
     });
   }
 
-  public deletePost(id: string, token: string): Observable<void> {
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${token}`,
-    });
-
-    return this.http.delete<void>(`${this.baseUrl}/${id}`, { headers });
+  public deletePost(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }
 
   public sortAndFilterPosts(

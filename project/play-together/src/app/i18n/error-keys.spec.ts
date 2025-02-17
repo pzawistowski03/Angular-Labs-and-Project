@@ -1,4 +1,5 @@
-import { FALLBACK_ERROR_KEY, toErrorKey } from './error-keys';
+import { HttpErrorResponse } from '@angular/common/http';
+import { FALLBACK_ERROR_KEY, extractErrorCode, toErrorKey } from './error-keys';
 
 describe('toErrorKey', () => {
   it('should map known backend codes to translation keys', () => {
@@ -12,5 +13,45 @@ describe('toErrorKey', () => {
     );
     expect(toErrorKey(undefined)).toBe(FALLBACK_ERROR_KEY);
     expect(toErrorKey(null)).toBe(FALLBACK_ERROR_KEY);
+  });
+});
+
+describe('extractErrorCode', () => {
+  it('should return the backend code from the response body', () => {
+    const error = new HttpErrorResponse({
+      status: 409,
+      error: { message: 'DATA_EXISTS' },
+    });
+
+    expect(extractErrorCode(error)).toBe('DATA_EXISTS');
+  });
+
+  it('should map the status when the body message is not a known code', () => {
+    const error = new HttpErrorResponse({
+      status: 404,
+      error: { message: 'Post not found with id: 1' },
+    });
+
+    expect(extractErrorCode(error)).toBe('NOT_FOUND');
+  });
+
+  it('should detect an unreachable server', () => {
+    expect(extractErrorCode(new HttpErrorResponse({ status: 0 }))).toBe(
+      'NETWORK'
+    );
+  });
+
+  it('should survive responses without a body', () => {
+    expect(
+      extractErrorCode(new HttpErrorResponse({ status: 401, error: null }))
+    ).toBe('UNAUTHORIZED');
+    expect(
+      extractErrorCode(new HttpErrorResponse({ status: 500, error: 'oops' }))
+    ).toBe('INTERNAL');
+  });
+
+  it('should treat anything that is not an HTTP error as internal', () => {
+    expect(extractErrorCode(new Error('boom'))).toBe('INTERNAL');
+    expect(extractErrorCode(undefined)).toBe('INTERNAL');
   });
 });

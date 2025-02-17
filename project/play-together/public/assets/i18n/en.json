@@ -3,7 +3,10 @@
     "forbidden": "Forbidden",
     "dataExists": "Data already exists.",
     "internal": "Something went wrong",
-    "badCredentials": "Email or password is incorrect."
+    "badCredentials": "Email or password is incorrect.",
+    "network": "Cannot reach the server.",
+    "notFound": "Not found.",
+    "sessionExpired": "Your session has expired. Please sign in again."
   },
   "fields": {
     "email": "Email address",
@@ -120,7 +123,10 @@
       "title": "Title",
       "asc": "Ascending",
       "desc": "Descending"
-    }
+    },
+    "createSuccess": "Post added successfully",
+    "updateSuccess": "Post updated successfully",
+    "deleteSuccess": "Post deleted successfully"
   },
   "common": {
     "confirm": {

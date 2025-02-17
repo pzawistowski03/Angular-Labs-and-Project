@@ -7,7 +7,6 @@ import { Subscription } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../store/auth';
 import { selectSelectedPost } from '../../store/post/post.selector';
-import { selectToken } from '../../store/auth/auth.selector';
 import * as PostActions from '../../store/post/post.actions';
 
 @Component({
@@ -23,7 +22,6 @@ import * as PostActions from '../../store/post/post.actions';
 })
 export class EditPostComponent implements OnInit, OnDestroy {
   private postId: string = '';
-  private token: string = '';
   private sub!: Subscription;
   protected isVisible: boolean = false;
   public constructor(private store: Store<AppState>) {}
@@ -34,13 +32,6 @@ export class EditPostComponent implements OnInit, OnDestroy {
         this.postId = res.id;
       }
     });
-    this.sub.add(
-      this.store.select(selectToken).subscribe((res) => {
-        if (res) {
-          this.token = res;
-        }
-      })
-    );
   }
 
   public ngOnDestroy(): void {
@@ -52,10 +43,8 @@ export class EditPostComponent implements OnInit, OnDestroy {
   }
 
   protected deletePost(): void {
-    if (this.postId && this.token) {
-      this.store.dispatch(
-        PostActions.deletePost({ id: this.postId, token: this.token })
-      );
+    if (this.postId) {
+      this.store.dispatch(PostActions.deletePost({ id: this.postId }));
     }
     this.isVisible = !this.isVisible;
   }

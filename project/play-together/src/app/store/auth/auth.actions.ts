@@ -61,15 +61,9 @@ export const updateUserSuccess = createAction(
   props<{ user: UserCredentials }>()
 );
 
-export const deleteUser = createAction(
-  '[User] Delete',
-  props<{ token: string }>()
-);
+export const deleteUser = createAction('[User] Delete');
 
-export const deleteUserSuccess = createAction(
-  '[User] Delete success',
-  props<{ message: string }>()
-);
+export const deleteUserSuccess = createAction('[User] Delete success');
 
 export const deleteUserFailure = createAction(
   '[User] Delete failure',
@@ -77,3 +71,5 @@ export const deleteUserFailure = createAction(
 );
 
 export const logout = createAction('[Auth] Logout');
+
+export const sessionExpired = createAction('[Auth] Session expired');

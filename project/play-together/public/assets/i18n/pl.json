@@ -3,7 +3,10 @@
     "forbidden": "Brak dostępu",
     "dataExists": "Dane już są zajęte.",
     "internal": "Coś poszło nie tak",
-    "badCredentials": "Email lub hasło są niepoprawne."
+    "badCredentials": "Email lub hasło są niepoprawne.",
+    "network": "Nie można połączyć się z serwerem.",
+    "notFound": "Nie znaleziono.",
+    "sessionExpired": "Sesja wygasła. Zaloguj się ponownie."
   },
   "fields": {
     "email": "Adres email",
@@ -120,7 +123,10 @@
       "title": "Tytuł",
       "asc": "Rosnąco",
       "desc": "Malejąco"
-    }
+    },
+    "createSuccess": "Post został dodany",
+    "updateSuccess": "Post został zaktualizowany",
+    "deleteSuccess": "Post został usunięty"
   },
   "common": {
     "confirm": {

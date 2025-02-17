@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { API_BASE_URL } from '../../config/api.config';
 import { Observable } from 'rxjs';
@@ -41,11 +41,7 @@ export class AuthService {
     });
   }
 
-  public deleteUser(token: string): Observable<void> {
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${token}`,
-    });
-
-    return this.http.delete<void>(this.baseUrl, { headers });
+  public deleteUser(): Observable<void> {
+    return this.http.delete<void>(this.baseUrl);
   }
 }

@@ -1,18 +1,21 @@
 import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { of } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { catchError, map, switchMap, tap } from 'rxjs/operators';
 import { PostService } from '../../services/post/post.service';
 import * as PostActions from './post.actions';
 import { ToastrService } from 'ngx-toastr';
 import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+import { extractErrorCode, toErrorKey } from '../../i18n/error-keys';
 
 @Injectable()
 export class PostEffects {
   public constructor(
     private postService: PostService,
     private toastr: ToastrService,
-    private router: Router
+    private router: Router,
+    private translate: TranslateService
   ) {}
 
   private actions$ = inject(Actions);
@@ -23,13 +26,9 @@ export class PostEffects {
       switchMap(() =>
         this.postService.getAllPosts().pipe(
           map((posts) => PostActions.loadPostsSuccess({ posts })),
-          catchError(() => {
-            return of(
-              PostActions.loadPostsFailure({
-                error: 'Could not load posts',
-              })
-            );
-          })
+          catchError((error: unknown) =>
+            of(PostActions.loadPostsFailure({ error: extractErrorCode(error) }))
+          )
         )
       )
     )
@@ -41,53 +40,12 @@ export class PostEffects {
       switchMap((action) =>
         this.postService.getPost(action.id).pipe(
           map((post) => PostActions.loadPostSuccess({ post })),
-          catchError((error) => {
-            return of(
-              PostActions.loadPostFailure({
-                error: error.error.message as string,
-              })
-            );
-          })
+          catchError((error: unknown) =>
+            of(PostActions.loadPostFailure({ error: extractErrorCode(error) }))
+          )
         )
       )
     )
-  );
-
-  public navigateToPosts$ = createEffect(
-    () =>
-      this.actions$.pipe(
-        ofType(PostActions.loadPostFailure),
-        tap((action) => {
-          this.toastr.error(action.error);
-
-          this.router.navigate(['/posts']);
-        })
-      ),
-    { dispatch: false }
-  );
-
-  public navigateToPost$ = createEffect(
-    () =>
-      this.actions$.pipe(
-        ofType(PostActions.createPostSuccess),
-        tap((action) => {
-          this.toastr.success('Post added successfully');
-
-          this.router.navigate([`/posts/${action.post.id}`]);
-        })
-      ),
-    { dispatch: false }
-  );
-
-  public postFailure$ = createEffect(
-    () =>
-      this.actions$.pipe(
-        ofType(PostActions.createPostFailure),
-        tap((action) => {
-          this.toastr.error(action.error);
-        })
-      ),
-    { dispatch: false }
   );
 
   public createPost$ = createEffect(() =>
@@ -95,34 +53,15 @@ export class PostEffects {
       ofType(PostActions.createPost),
       switchMap((action) =>
         this.postService.createPost(action.post).pipe(
-          map((post) => {
-            return PostActions.createPostSuccess({ post });
-          }),
-          catchError((error) => {
-            this.toastr.error(error.error.message);
-
-            return of(
-              PostActions.createPostFailure({
-                error: error.error.message as string,
-              })
-            );
-          })
+          map((post) => PostActions.createPostSuccess({ post })),
+          catchError((error: unknown) =>
+            of(
+              PostActions.createPostFailure({ error: extractErrorCode(error) })
+            )
+          )
         )
       )
     )
-  );
-
-  public updatePostSuccess$ = createEffect(
-    () =>
-      this.actions$.pipe(
-        ofType(PostActions.updatePostSuccess),
-        tap((action) => {
-          this.toastr.success('Successfully updated');
-
-          this.router.navigate([`/posts/${action.post.id}`]);
-        })
-      ),
-    { dispatch: false }
   );
 
   public updatePost$ = createEffect(() =>
@@ -130,62 +69,102 @@ export class PostEffects {
       ofType(PostActions.updatePost),
       switchMap((action) =>
         this.postService.updatePost(action.post, action.id).pipe(
-          map((post) => {
-            return PostActions.updatePostSuccess({ post });
-          }),
-          catchError((error) => {
-            this.toastr.error(error.error.message);
-
-            return of(
-              PostActions.updatePostFailure({
-                error: error.error.message as string,
-              })
-            );
-          })
-        )
-      )
-    )
-  );
-
-  public deletePostSuccess$ = createEffect(
-    () =>
-      this.actions$.pipe(
-        ofType(PostActions.deletePostSuccess),
-        tap(() => {
-          this.toastr.success('Successfully deleted');
-
-          return this.router.navigate(['/posts']);
-        })
-      ),
-    { dispatch: false }
-  );
-
-  public deletePostFailure$ = createEffect(
-    () =>
-      this.actions$.pipe(
-        ofType(PostActions.deletePostFailure),
-        tap((action) => {
-          this.toastr.error(action.error);
-        })
-      ),
-    { dispatch: false }
-  );
-
-  public deletePost$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(PostActions.deletePost),
-      switchMap((action) =>
-        this.postService.deletePost(action.id, action.token).pipe(
-          map(() => PostActions.deletePostSuccess()),
-          catchError((error) =>
+          map((post) => PostActions.updatePostSuccess({ post })),
+          catchError((error: unknown) =>
             of(
-              PostActions.deletePostFailure({
-                error: error.error.message as string,
-              })
+              PostActions.updatePostFailure({ error: extractErrorCode(error) })
             )
           )
         )
       )
     )
   );
+
+  public deletePost$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(PostActions.deletePost),
+      switchMap((action) =>
+        this.postService.deletePost(action.id).pipe(
+          map(() => PostActions.deletePostSuccess()),
+          catchError((error: unknown) =>
+            of(
+              PostActions.deletePostFailure({ error: extractErrorCode(error) })
+            )
+          )
+        )
+      )
+    )
+  );
+
+  public createPostSuccess$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(PostActions.createPostSuccess),
+        switchMap((action) =>
+          this.showToast('posts.createSuccess', 'success').pipe(
+            tap(() => this.router.navigate([`/posts/${action.post.id}`]))
+          )
+        )
+      ),
+    { dispatch: false }
+  );
+
+  public updatePostSuccess$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(PostActions.updatePostSuccess),
+        switchMap((action) =>
+          this.showToast('posts.updateSuccess', 'success').pipe(
+            tap(() => this.router.navigate([`/posts/${action.post.id}`]))
+          )
+        )
+      ),
+    { dispatch: false }
+  );
+
+  public deletePostSuccess$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(PostActions.deletePostSuccess),
+        switchMap(() =>
+          this.showToast('posts.deleteSuccess', 'success').pipe(
+            tap(() => this.router.navigate(['/posts']))
+          )
+        )
+      ),
+    { dispatch: false }
+  );
+
+  public postFailure$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(
+          PostActions.loadPostsFailure,
+          PostActions.loadPostFailure,
+          PostActions.createPostFailure,
+          PostActions.updatePostFailure,
+          PostActions.deletePostFailure
+        ),
+        switchMap((action) => this.showToast(toErrorKey(action.error), 'error'))
+      ),
+    { dispatch: false }
+  );
+
+  public navigateOnLoadPostFailure$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(PostActions.loadPostFailure),
+        tap(() => this.router.navigate(['/posts']))
+      ),
+    { dispatch: false }
+  );
+
+  private showToast(
+    key: string,
+    level: 'success' | 'error'
+  ): Observable<string> {
+    return this.translate
+      .get(key)
+      .pipe(tap((message: string) => this.toastr[level](message)));
+  }
 }

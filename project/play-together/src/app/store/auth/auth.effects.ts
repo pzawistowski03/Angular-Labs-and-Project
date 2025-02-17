@@ -6,7 +6,7 @@ import { catchError, map, of, switchMap, tap } from 'rxjs';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { toErrorKey } from '../../i18n/error-keys';
+import { extractErrorCode, toErrorKey } from '../../i18n/error-keys';
 
 @Injectable()
 export class AuthEffects {
@@ -18,7 +18,6 @@ export class AuthEffects {
   ) {}
 
   private actions$ = inject(Actions);
-  // https://github.com/ngrx/platform/issues/3654
   public login$ = createEffect(() =>
     this.actions$.pipe(
       ofType(AuthActions.login),
@@ -30,11 +29,9 @@ export class AuthEffects {
               user: response.user,
             });
           }),
-          catchError((error) => {
+          catchError((error: unknown) => {
             return of(
-              AuthActions.loginFailure({
-                error: error.error.message as string,
-              })
+              AuthActions.loginFailure({ error: extractErrorCode(error) })
             );
           })
         )
@@ -53,11 +50,9 @@ export class AuthEffects {
               user: response.user,
             });
           }),
-          catchError((error) => {
+          catchError((error: unknown) => {
             return of(
-              AuthActions.registerFailure({
-                error: error.error.message as string,
-              })
+              AuthActions.registerFailure({ error: extractErrorCode(error) })
             );
           })
         )
@@ -88,6 +83,7 @@ export class AuthEffects {
           return this.translate.get('profile.deleteSuccess').pipe(
             tap((translatedMessage) => {
               this.toastr.success(translatedMessage);
+              this.router.navigate(['/login']);
             })
           );
         })
@@ -201,11 +197,9 @@ export class AuthEffects {
               user: response,
             });
           }),
-          catchError((error) => {
+          catchError((error: unknown) => {
             return of(
-              AuthActions.updateUserFailue({
-                error: error.error.message as string,
-              })
+              AuthActions.updateUserFailue({ error: extractErrorCode(error) })
             );
           })
         )
@@ -216,18 +210,12 @@ export class AuthEffects {
   public deleteUser$ = createEffect(() =>
     this.actions$.pipe(
       ofType(AuthActions.deleteUser),
-      switchMap((action) => {
-        return this.authService.deleteUser(action.token).pipe(
-          map(() => {
-            return AuthActions.deleteUserSuccess({
-              message: 'profile.deleteSuccess',
-            });
-          }),
-          catchError(() => {
+      switchMap(() => {
+        return this.authService.deleteUser().pipe(
+          map(() => AuthActions.deleteUserSuccess()),
+          catchError((error: unknown) => {
             return of(
-              AuthActions.deleteUserFailure({
-                error: 'INTERNAL',
-              })
+              AuthActions.deleteUserFailure({ error: extractErrorCode(error) })
             );
           })
         );
@@ -238,11 +226,27 @@ export class AuthEffects {
   public logout$ = createEffect(
     () =>
       this.actions$.pipe(
-        ofType(AuthActions.logout, AuthActions.deleteUserSuccess),
+        ofType(AuthActions.logout),
         switchMap(() =>
           this.translate.get('auth.logoutSuccess').pipe(
             tap((translatedMessage) => {
               this.toastr.success(translatedMessage);
+              this.router.navigate(['/login']);
+            })
+          )
+        )
+      ),
+    { dispatch: false }
+  );
+
+  public sessionExpired$ = createEffect(
+    () =>
+      this.actions$.pipe(
+        ofType(AuthActions.sessionExpired),
+        switchMap(() =>
+          this.translate.get(toErrorKey('UNAUTHORIZED')).pipe(
+            tap((translatedMessage) => {
+              this.toastr.error(translatedMessage);
               this.router.navigate(['/login']);
             })
           )

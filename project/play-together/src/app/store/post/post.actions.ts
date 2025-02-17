@@ -60,7 +60,7 @@ export const updatePostFailure = createAction(
 
 export const deletePost = createAction(
   '[Post] Delete Post',
-  props<{ id: string; token: string }>()
+  props<{ id: string }>()
 );
 
 export const deletePostSuccess = createAction('[Post] Delete Post Success');
