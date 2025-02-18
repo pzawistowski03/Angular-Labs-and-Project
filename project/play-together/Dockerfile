@@ -1,4 +1,4 @@
-FROM node:latest
+FROM node:22-alpine
 LABEL maintainer="p.zawistowski.630@studms.ug.edu.pl"
 
 WORKDIR /app
