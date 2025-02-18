@@ -13,6 +13,5 @@ import { TranslatePipe } from '@ngx-translate/core';
     TranslatePipe,
   ],
   templateUrl: './add-post.component.html',
-  styleUrl: './add-post.component.scss',
 })
 export class AddPostComponent {}

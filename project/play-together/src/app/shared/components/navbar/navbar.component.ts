@@ -22,7 +22,6 @@ import { ToggleLanguageButtonComponent } from '../toggle-language-button/toggle-
     RouterLinkActive,
   ],
   templateUrl: './navbar.component.html',
-  styleUrl: './navbar.component.scss',
 })
 export class NavbarComponent implements OnInit {
   protected isAuthenticated$!: Observable<boolean>;

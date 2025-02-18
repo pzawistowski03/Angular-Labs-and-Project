@@ -5,7 +5,6 @@ import { NgClass } from '@angular/common';
   standalone: true,
   imports: [NgClass],
   templateUrl: './form-button.component.html',
-  styleUrl: './form-button.component.scss',
 })
 export class FormButtonComponent {
   @Input() public additionalStyles: string = '';

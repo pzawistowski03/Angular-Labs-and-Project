@@ -7,6 +7,5 @@ import { TranslatePipe } from '@ngx-translate/core';
   selector: 'app-home',
   imports: [CardComponent, LogoComponent, ButtonComponent, TranslatePipe],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.scss',
 })
 export class HomeComponent {}

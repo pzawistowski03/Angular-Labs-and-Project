@@ -6,7 +6,6 @@ import { TranslateService } from '@ngx-translate/core';
   selector: 'app-toggle-language-button',
   imports: [NgIcon],
   templateUrl: './toggle-language-button.component.html',
-  styleUrl: './toggle-language-button.component.scss',
   viewProviders: [provideIcons({ flagPl, flagUs })],
 })
 export class ToggleLanguageButtonComponent implements OnInit {

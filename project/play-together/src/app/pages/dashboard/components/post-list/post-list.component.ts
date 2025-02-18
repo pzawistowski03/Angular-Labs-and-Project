@@ -24,7 +24,6 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
     RouterLink,
   ],
   templateUrl: './post-list.component.html',
-  styleUrl: './post-list.component.scss',
 })
 export class PostListComponent implements OnInit, OnDestroy {
   protected posts: Post[] = [];

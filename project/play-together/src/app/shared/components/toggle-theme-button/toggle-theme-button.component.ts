@@ -5,7 +5,6 @@ import { ThemeService } from '../../../services/theme/theme.service';
   selector: 'app-toggle-theme-button',
   imports: [],
   templateUrl: './toggle-theme-button.component.html',
-  styleUrl: './toggle-theme-button.component.scss',
 })
 export class ToggleThemeButtonComponent implements OnInit {
   protected isDarkMode: boolean = false;

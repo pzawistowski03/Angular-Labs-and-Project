@@ -7,7 +7,6 @@ import { CardComponent } from '../card/card.component';
   selector: 'app-confirm-modal',
   imports: [TranslatePipe, ButtonComponent, CardComponent],
   templateUrl: './confirm-modal.component.html',
-  styleUrl: './confirm-modal.component.scss',
 })
 export class ConfirmModalComponent {
   protected isVisible: boolean = false;

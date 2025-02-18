@@ -16,7 +16,6 @@ import * as AuthActions from '../../store/auth/auth.actions';
     ConfirmModalComponent,
   ],
   templateUrl: './profile.component.html',
-  styleUrl: './profile.component.scss',
   styles: [
     `
       :host {

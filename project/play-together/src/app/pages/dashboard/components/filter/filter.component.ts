@@ -39,7 +39,6 @@ export interface SortAndFilterValues {
   selector: 'app-filter',
   imports: [ReactiveFormsModule, FormButtonComponent, TranslatePipe],
   templateUrl: './filter.component.html',
-  styleUrl: './filter.component.scss',
 })
 export class FilterComponent implements OnInit, OnDestroy {
   protected games: Game[] = [];

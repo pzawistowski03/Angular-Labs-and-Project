@@ -6,6 +6,5 @@ import { RouterOutlet } from '@angular/router';
   selector: 'app-main',
   imports: [NavbarComponent, RouterOutlet],
   templateUrl: './main.component.html',
-  styleUrl: './main.component.scss',
 })
 export class MainComponent {}

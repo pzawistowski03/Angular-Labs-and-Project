@@ -40,7 +40,6 @@ interface PasswordsForm {
     AsyncPipe,
   ],
   templateUrl: './user-form.component.html',
-  styleUrl: './user-form.component.scss',
 })
 export class UserFormComponent implements OnInit, OnDestroy {
   protected error$!: Observable<string | null>;

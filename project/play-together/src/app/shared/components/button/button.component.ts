@@ -6,7 +6,6 @@ import { RouterLink } from '@angular/router';
   selector: 'app-button',
   imports: [NgClass, RouterLink],
   templateUrl: './button.component.html',
-  styleUrl: './button.component.scss',
 })
 export class ButtonComponent {
   @Input() public additionalStyles: string = '';

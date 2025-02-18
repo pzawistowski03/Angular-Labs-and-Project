@@ -18,7 +18,6 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
   selector: 'app-post',
   imports: [CardComponent, DatePipe, NgIcon, ButtonComponent, TranslatePipe],
   templateUrl: './post.component.html',
-  styleUrl: './post.component.scss',
   viewProviders: [provideIcons({ ionMic, ionMicOff })],
 })
 export class PostComponent implements OnInit, OnDestroy {

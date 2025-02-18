@@ -5,7 +5,6 @@ import { PostListComponent } from './components/post-list/post-list.component';
   selector: 'app-dashboard',
   imports: [PostListComponent],
   templateUrl: './dashboard.component.html',
-  styleUrl: './dashboard.component.scss',
   styles: [
     `
       :host {

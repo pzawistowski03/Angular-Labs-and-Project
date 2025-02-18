@@ -6,7 +6,6 @@ import { ionGameControllerOutline } from '@ng-icons/ionicons';
   selector: 'app-logo',
   imports: [NgIcon, RouterLink],
   templateUrl: './logo.component.html',
-  styleUrl: './logo.component.scss',
   viewProviders: [provideIcons({ ionGameControllerOutline })],
 })
 export class LogoComponent {}

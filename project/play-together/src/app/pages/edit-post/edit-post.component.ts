@@ -18,7 +18,6 @@ import * as PostActions from '../../store/post/post.actions';
     ConfirmModalComponent,
   ],
   templateUrl: './edit-post.component.html',
-  styleUrl: './edit-post.component.scss',
 })
 export class EditPostComponent implements OnInit, OnDestroy {
   private postId: string = '';

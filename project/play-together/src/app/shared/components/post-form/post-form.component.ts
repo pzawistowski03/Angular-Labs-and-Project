@@ -36,7 +36,6 @@ interface GameForm {
   selector: 'app-post-form',
   imports: [NgClass, FormButtonComponent, ReactiveFormsModule, TranslatePipe],
   templateUrl: './post-form.component.html',
-  styleUrl: './post-form.component.scss',
 })
 export class PostFormComponent implements OnInit, OnDestroy {
   private allGames: Game[] = [];

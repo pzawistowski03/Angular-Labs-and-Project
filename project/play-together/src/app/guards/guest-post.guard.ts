@@ -10,8 +10,6 @@ import * as PostActions from '../store/post/post.actions';
 import * as AuthActions from '../store/auth/auth.actions';
 import { Post } from '../features/dto/post.model';
 import { UserCredentials } from '../features/dto/auth.model';
-// https://levelup.gitconnected.com/ngrx-and-angular-route-guards-a3fc3d5255f8
-// https://chrissloan.info/2019/01/05/Guarding-for-data-with-NGRX/
 export const guestPostGuard: CanActivateFn = (route) => {
   const router = inject(Router);
   const store = inject(Store<AppState>);
