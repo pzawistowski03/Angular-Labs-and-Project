@@ -5,6 +5,5 @@ package-lock.json
 public
 coverage
 script
-# Angular templates are formatted by hand: Prettier changes inline whitespace
 *.html
 docker-compose.yml
