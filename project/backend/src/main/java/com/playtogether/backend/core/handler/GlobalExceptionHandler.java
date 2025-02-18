@@ -3,10 +3,6 @@ package com.playtogether.backend.core.handler;
 import com.fasterxml.jackson.databind.exc.InvalidFormatException;
 import com.playtogether.backend.core.dto.ExceptionResponse;
 import com.playtogether.backend.core.exception.NotPostOwnerException;
-import com.playtogether.backend.core.handler.exception.TaskNotInProjectException;
-import com.playtogether.backend.core.handler.exception.TokenUserMismatchException;
-import com.playtogether.backend.core.handler.exception.UserNotInProjectException;
-import com.playtogether.backend.core.handler.exception.UserNotInTaskException;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 import org.hibernate.exception.ConstraintViolationException;
@@ -69,56 +65,6 @@ public class GlobalExceptionHandler {
                                 .build()
                 );
     }
-
-    @ExceptionHandler(TokenUserMismatchException.class)
-    public ResponseEntity<ExceptionResponse> handleException(TokenUserMismatchException exp) {
-        return ResponseEntity.status(TOKEN_MISMATCH.getHttpStatus())
-                .body(
-                        ExceptionResponse.builder()
-                                .timestamp(LocalDateTime.now())
-                                .httpStatus(TOKEN_MISMATCH.getHttpStatus())
-                                .errorDescription(exp.getMessage())
-                                .message(TOKEN_MISMATCH.getDescription())
-                                .build()
-                );
-    }
-
-    @ExceptionHandler({UserNotInProjectException.class, UserNotInTaskException.class})
-    public ResponseEntity<ExceptionResponse> handleException(RuntimeException exp) {
-        String message = INSUFFICIENT_PERMISSIONS.getDescription();
-        if (exp.getMessage() != null && !exp.getMessage().isEmpty()) {
-            message = exp.getMessage();
-        }
-        return ResponseEntity
-                .status(INSUFFICIENT_PERMISSIONS.getHttpStatus())
-                .body(
-                        ExceptionResponse.builder()
-                                .timestamp(LocalDateTime.now())
-                                .httpStatus(INSUFFICIENT_PERMISSIONS.getHttpStatus())
-                                .errorDescription(INSUFFICIENT_PERMISSIONS.getDescription())
-                                .message(message)
-                                .build()
-                );
-    }
-
-    @ExceptionHandler(TaskNotInProjectException.class)
-    public ResponseEntity<ExceptionResponse> handleException(TaskNotInProjectException exp) {
-        String message = TASK_NOT_IN_PROJECT.getDescription();
-        if (exp.getMessage() != null && !exp.getMessage().isEmpty()) {
-            message = exp.getMessage();
-        }
-        return ResponseEntity
-                .status(TASK_NOT_IN_PROJECT.getHttpStatus())
-                .body(
-                        ExceptionResponse.builder()
-                                .timestamp(LocalDateTime.now())
-                                .httpStatus(TASK_NOT_IN_PROJECT.getHttpStatus())
-                                .errorDescription(exp.getMessage())
-                                .message(message)
-                                .build()
-                );
-    }
-
 
     @ExceptionHandler(BadCredentialsException.class)
     public ResponseEntity<ExceptionResponse> handleException(BadCredentialsException exp) {

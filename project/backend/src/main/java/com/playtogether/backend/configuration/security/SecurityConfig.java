@@ -31,8 +31,7 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(req -> req.requestMatchers(
                                         "/auth/register",
-                                        "/auth/authenticate",
-                                        "/view/**"
+                                        "/auth/authenticate"
                                 ).permitAll()
                                 .anyRequest()
                                 .authenticated()
