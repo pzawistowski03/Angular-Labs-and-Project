@@ -12,6 +12,7 @@ import { Store } from '@ngrx/store';
 import { AppState } from '../../../store/auth';
 import { selectError, selectUser } from '../../../store/auth/auth.selector';
 import { confirmPassword } from '../../validators/confirm-password.validator';
+import { PASSWORD_PATTERN } from '../../validators/password.validator';
 import * as AuthActions from '../../../store/auth/auth.actions';
 import { UserCredentials } from '../../../features/dto/auth.model';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -52,21 +53,29 @@ export class UserFormComponent implements OnInit, OnDestroy {
   public ngOnInit(): void {
     this.error$ = this.store.select(selectError);
 
-    this.userSubscription = this.store.select(selectUser).subscribe((user) => {
-      this.user = user;
-      if (user) {
-        this.userForm.patchValue({
-          firstName: user.firstName,
-          lastName: user.lastName,
-          username: user.username,
-          email: user.email,
-          passwordGroup: {
-            password: '',
-            confirmPassword: '',
-          },
-        });
-      }
-    });
+    const passwordGroup = this.userForm.controls.passwordGroup;
+    this.userSubscription =
+      passwordGroup.controls.password.valueChanges.subscribe(() =>
+        passwordGroup.controls.confirmPassword.updateValueAndValidity()
+      );
+
+    this.userSubscription.add(
+      this.store.select(selectUser).subscribe((user) => {
+        this.user = user;
+        if (user) {
+          this.userForm.patchValue({
+            firstName: user.firstName,
+            lastName: user.lastName,
+            username: user.username,
+            email: user.email,
+            passwordGroup: {
+              password: '',
+              confirmPassword: '',
+            },
+          });
+        }
+      })
+    );
   }
 
   public ngOnDestroy(): void {
@@ -111,6 +120,7 @@ export class UserFormComponent implements OnInit, OnDestroy {
           Validators.required,
           Validators.minLength(8),
           Validators.maxLength(50),
+          Validators.pattern(PASSWORD_PATTERN),
         ],
       }),
       confirmPassword: new FormControl('', {
@@ -118,7 +128,7 @@ export class UserFormComponent implements OnInit, OnDestroy {
           Validators.required,
           Validators.minLength(8),
           Validators.maxLength(50),
-          confirmPassword('password', 'confirmPassword'),
+          confirmPassword('password'),
         ],
       }),
     }),
@@ -209,6 +219,9 @@ export class UserFormComponent implements OnInit, OnDestroy {
         passwordErrors.errors['maxlength']
       ) {
         return 'validation.password.length';
+      }
+      if (passwordErrors.errors['pattern']) {
+        return 'validation.password.pattern';
       }
     }
 

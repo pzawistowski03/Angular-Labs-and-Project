@@ -23,7 +23,8 @@
     },
     "password": {
       "required": "Hasło jest wymagane.",
-      "length": "Musi mieć od 8 do 50 znaków."
+      "length": "Musi mieć od 8 do 50 znaków.",
+      "pattern": "Musi zawierać małą literę, wielką literę, cyfrę i znak specjalny (!@#$%^&*)."
     },
     "firstName": {
       "required": "Imię jest wymagane.",

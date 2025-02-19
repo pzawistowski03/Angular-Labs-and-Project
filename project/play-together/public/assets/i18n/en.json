@@ -23,7 +23,8 @@
     },
     "password": {
       "required": "Password is required.",
-      "length": "Must have 8 - 50 characters."
+      "length": "Must have 8 - 50 characters.",
+      "pattern": "Must contain a lowercase letter, an uppercase letter, a digit and a special character (!@#$%^&*)."
     },
     "firstName": {
       "required": "First name is required.",

@@ -21,6 +21,7 @@ const ERROR_KEYS: Readonly<Record<string, string>> = {
   EMAIL_INVALID: 'validation.email.invalid',
   PASSWORD_REQUIRED: 'validation.password.required',
   PASSWORD_LENGTH: 'validation.password.length',
+  PASSWORD_PATTERN: 'validation.password.pattern',
 };
 
 const STATUS_CODES: Readonly<Record<number, string>> = {
