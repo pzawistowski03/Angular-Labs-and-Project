@@ -43,5 +43,9 @@ public class RegisterRequest {
 
     @NotBlank(message = "PASSWORD_REQUIRED")
     @Size(min = 8, max=50, message = "PASSWORD_LENGTH")
+    @Pattern(
+            regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*])[a-zA-Z0-9!@#$%^&*]+$",
+            message = "PASSWORD_PATTERN"
+    )
     private String password;
 }
