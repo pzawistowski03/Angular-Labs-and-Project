@@ -2,7 +2,6 @@ package com.playtogether.backend.feature.user.service;
 
 
 import com.playtogether.backend.feature.user.dto.*;
-import com.playtogether.backend.feature.user.mapper.BasicUserMapper;
 import com.playtogether.backend.feature.user.mapper.UserMapper;
 import com.playtogether.backend.feature.user.repository.UserRepository;
 import com.playtogether.backend.configuration.security.JwtService;
@@ -26,7 +25,6 @@ public class UserService {
     private final UserMapper userMapper;
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
-    private final BasicUserMapper basicUserMapper;
     private static final String EXCEPTION_MESSAGE = "No user found";
 
     @PersistenceContext
@@ -45,10 +43,10 @@ public class UserService {
         return userMapper.toAuthenticatedUserResponse(user);
     }
 
-    public AuthenticatedUserResponseDto findByUsername(String username) {
+    public PublicUserResponseDto findByUsername(String username) {
         User user = getUserByUsername(username);
 
-        return userMapper.toAuthenticatedUserResponse(user);
+        return userMapper.toPublicUserResponse(user);
     }
 
     public AuthenticatedUserResponseDto updateUser(User userDetails, UpdateUserRequest updatedUser) {

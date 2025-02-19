@@ -1,6 +1,6 @@
 package com.playtogether.backend.feature.user.controller;
 
-import com.playtogether.backend.feature.user.dto.AuthenticatedUserResponseDto;
+import com.playtogether.backend.feature.user.dto.PublicUserResponseDto;
 import com.playtogether.backend.feature.user.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -14,7 +14,7 @@ public class UserController {
     private final UserService userService;
 
     @GetMapping("/{username}")
-    public ResponseEntity<AuthenticatedUserResponseDto> getUser(
+    public ResponseEntity<PublicUserResponseDto> getUser(
             @PathVariable String username
     ) {
         return ResponseEntity.ok(userService.findByUsername(username));

@@ -6,6 +6,7 @@ import com.playtogether.backend.feature.game.service.GameService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -25,6 +26,7 @@ public class GameController {
     }
 
     @PostMapping()
+    @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<GameResposneDto> createGame(@RequestBody @Valid GameDto gameDto) {
         GameResposneDto game = gameService.addGame(gameDto);
         URI location = ServletUriComponentsBuilder
