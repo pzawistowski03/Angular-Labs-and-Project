@@ -1,0 +1,55 @@
+services:
+  database:
+    image: postgres:17
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_PASSWORD: my_password
+      POSTGRES_USER: my_user
+      POSTGRES_DB: playtogether_database
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U my_user -d playtogether_database']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - db-volume:/var/lib/postgresql/data
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile.dev
+    ports:
+      - '8080:8080'
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/playtogether_database
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in a .env file, see .env.example}
+    depends_on:
+      database:
+        condition: service_healthy
+    volumes:
+      - maven-cache:/root/.m2
+    develop:
+      watch:
+        - action: sync+restart
+          path: ../backend/src
+          target: /app/src
+        - action: rebuild
+          path: ../backend/pom.xml
+  frontend:
+    build:
+      context: .
+    command: npm start -- --poll 2000
+    ports:
+      - '4200:4200'
+    environment:
+      API_PROXY_TARGET: http://backend:8080
+    depends_on:
+      - backend
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+volumes:
+  db-volume:
+  maven-cache:

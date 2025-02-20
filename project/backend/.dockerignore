@@ -6,6 +6,6 @@ logs
 .idea
 .vscode
 *.log
-Dockerfile
+Dockerfile*
 docker-compose*.yml
 README.md

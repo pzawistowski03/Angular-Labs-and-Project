@@ -48,8 +48,9 @@ Requirements: JDK 21, Docker.
 The API is then available at `http://localhost:8080/api/v1/`.
 
 To run the whole stack (database, backend and the Angular frontend) in Docker, use
-[`docker-compose-front.yml`](docker-compose-front.yml) or the compose file in
-[`../play-together`](../play-together). Copy `.env.example` to `.env` and set `JWT_SECRET` first;
+[`docker-compose-front.yml`](docker-compose-front.yml) or the compose files in
+[`../play-together`](../play-together). `docker-compose.dev.yml` there runs the stack with live reload for development.
+`Dockerfile` builds the production image (the packaged jar run as a non-root user), `Dockerfile.dev` is the development image (Maven `spring-boot:run`) used by that file. Copy `.env.example` to `.env` and set `JWT_SECRET` first;
 compose refuses to start without it.
 
 ## Configuration

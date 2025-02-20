@@ -29,6 +29,22 @@ python script/run_docker_compose.py
 
 The application is available at <http://localhost:4200>, the API at <http://localhost:8080/api/v1/>. The frontend calls the API through relative `/api/v1` URLs; the dev server proxies them to the backend container.
 
+## Development with Docker (live reload)
+
+`docker-compose.dev.yml` is meant for changing code while everything runs in containers:
+
+```bash
+docker compose -f docker-compose.dev.yml up --build --watch
+```
+
+It needs the same `.env` with `JWT_SECRET` as above.
+
+- **Frontend:** the project directory is mounted into the container and `ng serve` polls it, so edits show up in the browser immediately.
+- **Backend:** `docker compose --watch` copies changes from `../backend/src` into the container and restarts it, which recompiles the application (a few seconds to half a minute). A change to `pom.xml` rebuilds the image. Maven downloads are kept in the `maven-cache` volume.
+- **Database:** PostgreSQL with a health check; the backend waits until it is ready.
+
+Use either this file or `docker-compose.yml`, not both at once, because they share ports and the database volume. If you prefer your IDE's fast restarts, run only the database in Docker (`docker compose -f docker-compose.dev.yml up -d database`) and start the backend and `npm start` on the host.
+
 ## Running locally
 
 Requires Node.js and a running backend on `http://localhost:8080` (see the [backend README](../backend/README.md)). The dev server proxies `/api` to the backend; use `API_PROXY_TARGET` to point it at a different host, e.g. `API_PROXY_TARGET=http://other-host:8080 npm start`.
