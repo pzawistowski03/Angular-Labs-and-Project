@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { flagPl, flagUs } from '@ng-icons/flag-icons';
-import { TranslateService } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 @Component({
   selector: 'app-toggle-language-button',
-  imports: [NgIcon],
+  imports: [NgIcon, TranslatePipe],
   templateUrl: './toggle-language-button.component.html',
   viewProviders: [provideIcons({ flagPl, flagUs })],
 })

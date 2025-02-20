@@ -20,6 +20,11 @@ import { Post } from '../../../features/dto/post.model';
 import { selectSelectedPost } from '../../../store/post/post.selector';
 import { ActivatedRoute } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { FormFieldComponent } from '../form-field/form-field.component';
+import {
+  firstValidationMessage,
+  VALIDATION_MESSAGES,
+} from '../../validators/validation-messages';
 interface PostForm {
   readonly title: FormControl<string | null>;
   readonly content: FormControl<string | null>;
@@ -34,7 +39,13 @@ interface GameForm {
 
 @Component({
   selector: 'app-post-form',
-  imports: [NgClass, FormButtonComponent, ReactiveFormsModule, TranslatePipe],
+  imports: [
+    NgClass,
+    FormButtonComponent,
+    FormFieldComponent,
+    ReactiveFormsModule,
+    TranslatePipe,
+  ],
   templateUrl: './post-form.component.html',
 })
 export class PostFormComponent implements OnInit, OnDestroy {
@@ -42,6 +53,7 @@ export class PostFormComponent implements OnInit, OnDestroy {
   protected remainGames: Game[] = [];
   private postId: string = '';
   private sub!: Subscription;
+  protected readonly messages = VALIDATION_MESSAGES;
   protected user: UserCredentials | null = null;
   protected post: Post | null = null;
   public constructor(
@@ -131,55 +143,18 @@ export class PostFormComponent implements OnInit, OnDestroy {
     }),
   });
 
-  protected get titleError(): string | null {
-    const titleControl = this.postForm.controls.title;
-    if (titleControl.errors) {
-      if (titleControl.errors['required']) {
-        return 'validation.title.required';
-      }
-      if (
-        titleControl.errors['minlength'] ||
-        titleControl.errors['maxlength']
-      ) {
-        return `validation.title.length`;
-      }
-    }
-
-    return null;
-  }
-
   protected get contentError(): string | null {
-    const contentControl = this.postForm.controls.content;
-    if (contentControl.errors) {
-      if (contentControl.errors['required']) {
-        return 'validation.content.required';
-      }
-      if (
-        contentControl.errors['minlength'] ||
-        contentControl.errors['maxlength']
-      ) {
-        return 'validation.content.length';
-      }
-    }
-
-    return null;
+    return firstValidationMessage(
+      this.postForm.controls.content,
+      VALIDATION_MESSAGES.content
+    );
   }
 
   protected get ageError(): string | null {
-    const ageControl = this.postForm.controls.minimumAge;
-    if (ageControl.errors) {
-      if (ageControl.errors['required']) {
-        return 'validation.age.required';
-      }
-      if (ageControl.errors['max']) {
-        return `validation.age.max`;
-      }
-      if (ageControl.errors['min']) {
-        return 'validation.age.min';
-      }
-    }
-
-    return null;
+    return firstValidationMessage(
+      this.postForm.controls.minimumAge,
+      VALIDATION_MESSAGES.minimumAge
+    );
   }
 
   protected get games(): FormArray<FormGroup<GameForm>> {

@@ -3,37 +3,12 @@
   class="max-w-md mx-auto w-full flex flex-col gap-4"
   (ngSubmit)="onSubmit()"
 >
-  <div class="relative z-0 w-full">
-    <input
-      [ngClass]="{
-        'border-red-600 focus:border-red-600': isFieldInvalid('title'),
-        'border-slate-50': !isFieldInvalid('title')
-      }"
-      type="text"
-      name="title"
-      id="title"
-      class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-slate-50 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-slate-50 peer"
-      placeholder=" "
-      formControlName="title"
-    />
-    <label
-      [ngClass]="{
-        'text-red-600 peer-focus:text-red-600': isFieldInvalid('title'),
-        'text-white': !isFieldInvalid('title')
-      }"
-      class="peer-focus:font-medium text-white absolute text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-      for="username"
-      >{{ "posts.form.title" | translate }}</label
-    >
-    @if(isFieldInvalid('title') && titleError) {
-    <p
-      id="standard_error_help"
-      class="mt-2 text-xs text-red-600 dark:text-red-400"
-    >
-      {{ titleError | translate }}
-    </p>
-    }
-  </div>
+  <app-form-field
+    fieldId="title"
+    label="posts.form.title"
+    [control]="postForm.controls.title"
+    [messages]="messages.title"
+  />
   <div class="relative z-0 w-full">
     <label
       [ngClass]="{
@@ -51,6 +26,8 @@
         ' focus:ring-blue-500 ': !isFieldInvalid('content')
       }"
       id="content"
+      [attr.aria-invalid]="isFieldInvalid('content')"
+      [attr.aria-describedby]="isFieldInvalid('content') ? 'content-error' : null"
       rows="4"
       class="block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border-2 border-gray-300 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
       placeholder=""
@@ -58,7 +35,8 @@
     ></textarea>
     @if(isFieldInvalid('content') && contentError) {
     <p
-      id="standard_error_help"
+      id="content-error"
+      role="alert"
       class="mt-2 text-xs text-red-600 dark:text-red-400"
     >
       {{ contentError | translate }}
@@ -86,15 +64,16 @@
       <div class="flex flex-col gap-2">
         <div class="flex items-center gap-2">
           <label
-            for="number-input"
+            for="minimumAge"
             class="block text-sm font-medium text-white"
             >{{ "posts.form.age" | translate }}</label
           >
           <input
             type="number"
             id="minimumAge"
+            [attr.aria-invalid]="isFieldInvalid('minimumAge')"
+            [attr.aria-describedby]="isFieldInvalid('minimumAge') ? 'minimumAge-error' : null"
             formControlName="minimumAge"
-            aria-describedby="helper-text-explanation"
             class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
             min="14"
             max="100"
@@ -102,7 +81,8 @@
         </div>
         @if(isFieldInvalid('minimumAge') && ageError) {
         <p
-          id="standard_error_help"
+          id="minimumAge-error"
+          role="alert"
           class="text-end text-xs text-red-600 dark:text-red-400"
         >
           {{ ageError | translate }}
@@ -113,7 +93,9 @@
   </div>
   <div class="relative z-0 w-full flex gap-2">
     <div class="flex-1">
-      <label for="underline_select" class="sr-only">Underline select</label>
+      <label for="underline_select" class="sr-only">{{
+        "posts.form.game" | translate
+      }}</label>
       <select
         #gameSelect
         id="underline_select"
@@ -132,6 +114,7 @@
     <button
       class="text-white bg-gradient-secondary hover:bg-hover-gradient-secondary transition active:ring-2 sm:w-auto active:outline-none active:ring-purple-200 font-medium rounded-lg text-sm px-5 py-2.5 text-center"
       type="button"
+      [attr.aria-label]="'posts.form.addGame' | translate"
       (click)="addGame(gameSelect.value)"
     >
       +
@@ -144,6 +127,9 @@
         <button
           type="button"
           class="hover:text-red-600"
+          [attr.aria-label]="
+            'posts.form.removeGame' | translate : { game: gameForm.value.title }
+          "
           (click)="deleteGame($index, gameForm.value.title!)"
         >
           {{ gameForm.value.title + "," }}

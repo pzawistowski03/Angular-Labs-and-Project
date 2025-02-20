@@ -13,6 +13,9 @@ export class AppComponent implements OnInit {
   public constructor(private translate: TranslateService) {}
 
   public ngOnInit(): void {
+    this.translate.onLangChange.subscribe(({ lang }) => {
+      document.documentElement.lang = lang;
+    });
     const lang = localStorage.getItem('lang');
     if (lang) {
       this.translate.use(lang);

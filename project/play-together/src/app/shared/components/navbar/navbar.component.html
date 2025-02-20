@@ -11,9 +11,9 @@
       (click)="toggleList()"
       class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-slate-50 rounded-lg md:hidden hover:bg-black/15 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
       aria-controls="navbar-solid-bg"
-      aria-expanded="false"
+      [attr.aria-expanded]="isVisible"
     >
-      <span class="sr-only">Open main menu</span>
+      <span class="sr-only">{{ "nav.openMenu" | translate }}</span>
       <svg
         class="w-5 h-5"
         aria-hidden="true"
@@ -78,7 +78,7 @@
         <li
           class="md:p-2 rounded-lg transition bg-transparent hover:bg-black/15 hover:text-slate-50 cursor-pointer hover:shadow-md grow"
         >
-          <button class="md:p-0 p-2" (click)="onClick()">
+          <button type="button" class="md:p-0 p-2" (click)="onClick()">
             {{ "nav.logout" | translate }}
           </button>
         </li>

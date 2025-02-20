@@ -4,210 +4,61 @@
   (ngSubmit)="onSubmit()"
 >
   <div class="grid md:grid-cols-2 md:gap-6">
-    <div class="relative z-0 w-full mb-5 group">
-      <input
-        type="text"
-        name="first_name"
-        id="first_name"
-        [ngClass]="{
-          'border-red-500 focus:border-red-500': isFieldInvalid('firstName'),
-          'border-slate-50': !isFieldInvalid('firstName')
-        }"
-        class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-slate-50 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-slate-50 peer"
-        placeholder=" "
-        formControlName="firstName"
-      />
-      <label
-        for="first_name"
-        [ngClass]="{
-          'text-red-600 peer-focus:text-red-600': isFieldInvalid('firstName'),
-          'text-white': !isFieldInvalid('firstName')
-        }"
-        class="peer-focus:font-medium text-white absolute text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-        >{{ "fields.firstName" | translate }}</label
-      >
-      @if(isFieldInvalid('firstName') && firstNameErrors ) {
-      <p
-        id="standard_error_help"
-        class="mt-2 text-xs text-red-600 dark:text-red-400"
-      >
-        {{ firstNameErrors | translate }}
-      </p>
-      }
-    </div>
-
-    <div class="relative z-0 w-full mb-5 group">
-      <input
-        type="text"
-        name="last_name"
-        id="last_name"
-        [ngClass]="{
-          'border-red-500 focus:border-red-500': isFieldInvalid('lastName'),
-          'border-slate-50': !isFieldInvalid('lastName')
-        }"
-        class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-slate-50 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-slate-50 peer"
-        placeholder=" "
-        formControlName="lastName"
-      />
-      <label
-        for="last_name"
-        [ngClass]="{
-          'text-red-600 peer-focus:text-red-600': isFieldInvalid('lastName'),
-          'text-white': !isFieldInvalid('lastName')
-        }"
-        class="peer-focus:font-medium absolute text-white text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-        >{{ "fields.lastName" | translate }}</label
-      >
-      @if(isFieldInvalid('lastName') && lastNameErrors) {
-      <div
-        id="standard_error_help"
-        class="mt-2 w-full text-xs text-red-600 dark:text-red-400"
-      >
-        {{ lastNameErrors | translate }}
-      </div>
-      }
-    </div>
-  </div>
-  <div class="relative z-0 w-full mb-5 group">
-    <input
-      [ngClass]="{
-        'border-red-500 focus:border-red-500': isFieldInvalid('username'),
-        'border-slate-50': !isFieldInvalid('username')
-      }"
-      type="text"
-      name="username"
-      id="username"
-      class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-slate-50 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-slate-50 peer"
-      placeholder=" "
-      formControlName="username"
+    <app-form-field
+      class="mb-5"
+      fieldId="first_name"
+      label="fields.firstName"
+      [control]="userForm.controls.firstName"
+      [messages]="messages.firstName"
     />
-    <label
-      [ngClass]="{
-        'text-red-600 peer-focus:text-red-600': isFieldInvalid('username'),
-        'text-white': !isFieldInvalid('username')
-      }"
-      class="peer-focus:font-medium text-white absolute text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-      for="username"
-      >{{ "fields.username" | translate }}</label
-    >
-    @if(isFieldInvalid('username') && usernameErrors) {
-    <div
-      id="standard_error_help"
-      class="mt-2 w-full text-xs text-red-600 dark:text-red-400"
-    >
-      {{ usernameErrors | translate }}
-    </div>
-    }
-  </div>
-  <div class="relative z-0 w-full mb-5 group">
-    <input
-      [ngClass]="{
-        'border-red-500 focus:border-red-500': isFieldInvalid('email'),
-        'border-slate-50': !isFieldInvalid('email')
-      }"
-      type="email"
-      name="email"
-      id="email"
-      class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-slate-50 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-slate-50 peer"
-      placeholder=" "
-      formControlName="email"
+    <app-form-field
+      class="mb-5"
+      fieldId="last_name"
+      label="fields.lastName"
+      [control]="userForm.controls.lastName"
+      [messages]="messages.lastName"
     />
-    <label
-      [ngClass]="{
-        'text-red-600 peer-focus:text-red-600': isFieldInvalid('email'),
-        'text-white': !isFieldInvalid('email')
-      }"
-      class="peer-focus:font-medium text-white absolute text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-      for="email"
-      >{{ "fields.email" | translate }}</label
-    >
-    @if(isFieldInvalid('email') && emailErrors) {
-    <div
-      id="standard_error_help"
-      class="mt-2 w-full text-xs text-red-600 dark:text-red-400"
-    >
-      {{ emailErrors | translate }}
-    </div>
-    }
   </div>
-  <div formGroupName="passwordGroup" class="relative z-0 w-full mb-5 group">
-    <input
-      [ngClass]="{
-        'border-red-500 focus:border-red-500': isFieldInvalid(
-          'passwordGroup.password'
-        ),
-        'border-slate-50': !isFieldInvalid('passwordGroup.password')
-      }"
-      type="password"
-      name="password"
-      id="password"
-      class="block py-2.5 px-0 w-full text-sm text-white 0 bg-transparent border-0 border-b-2 border-slate-50 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-slate-50 peer"
-      placeholder=" "
-      formControlName="password"
-    />
-    <label
-      [ngClass]="{
-        'text-red-600 peer-focus:text-red-600': isFieldInvalid(
-          'passwordGroup.password'
-        ),
-        'text-white': !isFieldInvalid('passwordGroup.password')
-      }"
-      class="peer-focus:font-medium text-white absolute text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-      for="password"
-      >{{ "fields.password" | translate }}</label
-    >
-    @if(isFieldInvalid('passwordGroup.password') && passwordErrors) {
-    <div
-      id="standard_error_help"
-      class="mt-2 w-full text-xs text-red-600 dark:text-red-400"
-    >
-      {{ passwordErrors | translate }}
-    </div>
-    }
+  <app-form-field
+    class="mb-5"
+    fieldId="username"
+    label="fields.username"
+    [control]="userForm.controls.username"
+    [messages]="messages.username"
+  />
+  <app-form-field
+    class="mb-5"
+    fieldId="email"
+    type="email"
+    label="fields.email"
+    [control]="userForm.controls.email"
+    [messages]="messages.email"
+  />
+  <app-form-field
+    class="mb-5"
+    fieldId="password"
+    type="password"
+    label="fields.password"
+    [control]="userForm.controls.passwordGroup.controls.password"
+    [messages]="messages.newPassword"
+  />
+  <app-form-field
+    class="mb-5"
+    fieldId="confirm_password"
+    type="password"
+    label="fields.confirmPassword"
+    [control]="userForm.controls.passwordGroup.controls.confirmPassword"
+    [messages]="messages.confirmPassword"
+  />
+  @if(error$ | async; as error) {
+  <div
+    id="form-error"
+    role="alert"
+    class="mb-5 w-full text-xs text-red-600 dark:text-red-400"
+  >
+    {{ errorKey(error) | translate }}
   </div>
-  <div formGroupName="passwordGroup" class="relative z-0 w-full mb-5 group">
-    <input
-      [ngClass]="{
-        'border-red-500 focus:border-red-500': isFieldInvalid(
-          'passwordGroup.confirmPassword'
-        ),
-        'border-slate-50': !isFieldInvalid('passwordGroup.confirmPassword')
-      }"
-      type="password"
-      name="confirm_password"
-      id="confirm_password"
-      class="block py-2.5 px-0 w-full text-sm text-white bg-transparent border-0 border-b-2 border-slate-50 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-slate-50 peer"
-      placeholder=" "
-      formControlName="confirmPassword"
-    />
-    <label
-      [ngClass]="{
-        'text-red-600 peer-focus:text-red-600': isFieldInvalid(
-          'passwordGroup.confirmPassword'
-        ),
-        'text-white': !isFieldInvalid('passwordGroup.confirmPassword')
-      }"
-      class="peer-focus:font-medium absolute text-white text-sm duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6"
-      for="confirm_password"
-      >{{ "fields.confirmPassword" | translate }}</label
-    >
-    @if(isFieldInvalid('passwordGroup.confirmPassword') &&
-    confirmPasswordErrors) {
-    <div
-      id="standard_error_help"
-      class="mt-2 w-full text-xs text-red-600 dark:text-red-400"
-    >
-      {{ confirmPasswordErrors | translate }}
-    </div>
-    } @if(error$ | async; as error) {
-    <div
-      id="standard_error_help"
-      class="mt-2 w-full text-xs text-red-600 dark:text-red-400"
-    >
-      {{ errorKey(error) | translate }}
-    </div>
-    }
-  </div>
+  }
 
   <div class="flex justify-center items-center">
     <app-form-button [disabled]="userForm.invalid">

@@ -86,7 +86,10 @@
   "nav": {
     "logout": "Wyloguj się",
     "home": "Posty",
-    "addPost": "Dodaj post"
+    "addPost": "Dodaj post",
+    "openMenu": "Otwórz menu główne",
+    "toggleLanguage": "Zmień język",
+    "toggleTheme": "Przełącz tryb ciemny"
   },
   "posts": {
     "add": "Dodaj post",
@@ -105,7 +108,9 @@
       "age": "Wiek:",
       "game": "Wybierz grę",
       "editSubmit": "Edytuj post",
-      "addSubmit": "Dodaj post"
+      "addSubmit": "Dodaj post",
+      "addGame": "Dodaj grę",
+      "removeGame": "Usuń {{game}}"
     },
     "delete": {
       "button": "Usuń post",
@@ -133,7 +138,8 @@
     "confirm": {
       "yes": "Tak, jestem pewny",
       "no": "Nie, anuluj"
-    }
+    },
+    "close": "Zamknij"
   },
   "notFound": {
     "message": "Nie znaleziono strony :("

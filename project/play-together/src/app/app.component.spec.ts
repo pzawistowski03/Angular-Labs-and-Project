@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideStore } from '@ngrx/store';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
@@ -19,9 +19,23 @@ describe('AppComponent', () => {
     }).compileComponents();
   });
 
+  afterEach(() => {
+    localStorage.removeItem('lang');
+    document.documentElement.lang = 'en';
+  });
+
   it('should create the app', () => {
     const fixture = TestBed.createComponent(AppComponent);
 
     expect(fixture.componentInstance).toBeTruthy();
+  });
+
+  it('should keep the lang attribute of the page in sync with the language', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+
+    TestBed.inject(TranslateService).use('pl');
+
+    expect(document.documentElement.lang).toBe('pl');
   });
 });

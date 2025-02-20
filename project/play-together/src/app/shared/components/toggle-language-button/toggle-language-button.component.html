@@ -1,5 +1,13 @@
-<button class="text-2xl h-[24px]" (click)="toggleLanguage()">
+<button
+  type="button"
+  class="text-2xl h-[24px]"
+  [attr.aria-label]="'nav.toggleLanguage' | translate"
+  (click)="toggleLanguage()"
+>
   <div class="inline-flex items-center justify-center">
-    <ng-icon [name]="currentLang === 'en' ? 'flagUs' : 'flagPl'" />
+    <ng-icon
+      aria-hidden="true"
+      [name]="currentLang === 'en' ? 'flagUs' : 'flagPl'"
+    />
   </div>
 </button>

@@ -86,7 +86,10 @@
   "nav": {
     "logout": "Logout",
     "home": "Home",
-    "addPost": "Add post"
+    "addPost": "Add post",
+    "openMenu": "Open main menu",
+    "toggleLanguage": "Change language",
+    "toggleTheme": "Toggle dark mode"
   },
   "posts": {
     "add": "Add post",
@@ -105,7 +108,9 @@
       "age": "Age:",
       "game": "Choose the game",
       "editSubmit": "Edit post",
-      "addSubmit": "Add post"
+      "addSubmit": "Add post",
+      "addGame": "Add game",
+      "removeGame": "Remove {{game}}"
     },
     "delete": {
       "button": "Delete post",
@@ -133,7 +138,8 @@
     "confirm": {
       "yes": "Yes, I'm sure",
       "no": "No, cancel"
-    }
+    },
+    "close": "Close"
   },
   "notFound": {
     "message": "Page not found :("

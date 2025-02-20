@@ -1,7 +1,19 @@
-<button
+<ng-template #content><ng-content /></ng-template>
+@if (routerLink) {
+<a
   [ngClass]="additionalStyles"
-  class="text-white bg-gradient-primary hover:bg-hover-gradient-primary transition active:ring-2 sm:w-auto active:outline-none active:ring-purple-200 font-medium rounded-lg text-sm px-5 py-2.5 text-center"
+  class="inline-block text-white bg-gradient-primary hover:bg-hover-gradient-primary transition active:ring-2 sm:w-auto active:outline-none active:ring-purple-200 font-medium rounded-lg text-sm px-5 py-2.5 text-center"
   [routerLink]="routerLink"
 >
-  <ng-content />
+  <ng-container *ngTemplateOutlet="content" />
+</a>
+} @else {
+<button
+  [ngClass]="additionalStyles"
+  [attr.type]="type"
+  [disabled]="disabled"
+  class="text-white bg-gradient-primary hover:bg-hover-gradient-primary transition active:ring-2 sm:w-auto active:outline-none active:ring-purple-200 font-medium rounded-lg text-sm px-5 py-2.5 text-center"
+>
+  <ng-container *ngTemplateOutlet="content" />
 </button>
+}

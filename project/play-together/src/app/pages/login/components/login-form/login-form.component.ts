@@ -10,9 +10,11 @@ import { FormButtonComponent } from '../../../../shared/components/form-button/f
 import { Store } from '@ngrx/store';
 import { selectError } from '../../../../store/auth/auth.selector';
 import { Observable } from 'rxjs';
-import { AsyncPipe, NgClass } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
 import { toErrorKey } from '../../../../i18n/error-keys';
+import { FormFieldComponent } from '../../../../shared/components/form-field/form-field.component';
+import { VALIDATION_MESSAGES } from '../../../../shared/validators/validation-messages';
 
 interface LoginForm {
   readonly email: FormControl<string | null>;
@@ -22,7 +24,7 @@ interface LoginForm {
 @Component({
   selector: 'app-login-form',
   imports: [
-    NgClass,
+    FormFieldComponent,
     FormButtonComponent,
     AsyncPipe,
     ReactiveFormsModule,
@@ -50,50 +52,7 @@ export class LoginFormComponent {
     }),
   });
 
-  protected get emailIsInvalid(): boolean {
-    return this.isFieldInvalid('email');
-  }
-
-  protected get emailErrors(): string | null {
-    const emailCotnrol = this.loginForm.controls.email;
-    if (emailCotnrol.errors) {
-      if (emailCotnrol.errors['required']) {
-        return 'validation.email.required';
-      }
-      if (emailCotnrol.errors['email']) {
-        return 'validation.email.invalid';
-      }
-    }
-
-    return null;
-  }
-
-  protected get passwordIsInvalid(): boolean {
-    return this.isFieldInvalid('password');
-  }
-
-  protected get passwordErrors(): string | null {
-    const passwordControl = this.loginForm.controls.password;
-    if (passwordControl.errors) {
-      if (passwordControl.errors['required']) {
-        return 'validation.password.required';
-      }
-      if (
-        passwordControl.errors['minlength'] ||
-        passwordControl.errors['maxlength']
-      ) {
-        return `validation.password.length`;
-      }
-    }
-
-    return null;
-  }
-
-  protected isFieldInvalid(fieldName: string): boolean {
-    const field = this.loginForm.get(fieldName);
-
-    return !!field && field.touched && field.invalid && field.dirty;
-  }
+  protected readonly messages = VALIDATION_MESSAGES;
 
   protected onSubmit(): void {
     if (this.loginForm.valid) {

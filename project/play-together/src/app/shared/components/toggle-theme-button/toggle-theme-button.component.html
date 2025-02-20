@@ -2,6 +2,7 @@
   <input
     type="checkbox"
     class="sr-only peer"
+    [attr.aria-label]="'nav.toggleTheme' | translate"
     (change)="toggleTheme()"
     [checked]="isDarkMode"
   />

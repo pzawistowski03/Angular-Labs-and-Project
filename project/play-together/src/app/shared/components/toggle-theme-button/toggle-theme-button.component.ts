@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ThemeService } from '../../../services/theme/theme.service';
 
 @Component({
   selector: 'app-toggle-theme-button',
-  imports: [],
+  imports: [TranslatePipe],
   templateUrl: './toggle-theme-button.component.html',
 })
 export class ToggleThemeButtonComponent implements OnInit {

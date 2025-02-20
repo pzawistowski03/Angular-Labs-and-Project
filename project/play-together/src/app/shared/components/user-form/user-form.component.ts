@@ -6,7 +6,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { FormButtonComponent } from '../form-button/form-button.component';
-import { AsyncPipe, NgClass } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import { Observable, Subscription } from 'rxjs';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../../store/auth';
@@ -17,6 +17,8 @@ import * as AuthActions from '../../../store/auth/auth.actions';
 import { UserCredentials } from '../../../features/dto/auth.model';
 import { TranslatePipe } from '@ngx-translate/core';
 import { toErrorKey } from '../../../i18n/error-keys';
+import { FormFieldComponent } from '../form-field/form-field.component';
+import { VALIDATION_MESSAGES } from '../../validators/validation-messages';
 
 interface UserForm {
   readonly firstName: FormControl<string | null>;
@@ -37,7 +39,7 @@ interface PasswordsForm {
     ReactiveFormsModule,
     FormButtonComponent,
     TranslatePipe,
-    NgClass,
+    FormFieldComponent,
     AsyncPipe,
   ],
   templateUrl: './user-form.component.html',
@@ -45,6 +47,7 @@ interface PasswordsForm {
 export class UserFormComponent implements OnInit, OnDestroy {
   protected error$!: Observable<string | null>;
   protected readonly errorKey: (code: string | null) => string = toErrorKey;
+  protected readonly messages = VALIDATION_MESSAGES;
   protected user: UserCredentials | null = null;
   private userSubscription!: Subscription;
 
@@ -134,121 +137,6 @@ export class UserFormComponent implements OnInit, OnDestroy {
     }),
   });
 
-  protected get firstNameErrors(): string | null {
-    const firstNameControl = this.userForm.controls.firstName;
-    if (firstNameControl.errors) {
-      if (firstNameControl.errors['required']) {
-        return 'validation.firstName.required';
-      }
-      if (
-        firstNameControl.errors['minlength'] ||
-        firstNameControl.errors['maxlength']
-      ) {
-        return `validation.firstName.length`;
-      }
-      if (firstNameControl.errors['pattern']) {
-        return 'validation.firstName.pattern';
-      }
-    }
-
-    return null;
-  }
-
-  protected get lastNameErrors(): string | null {
-    const lastNameControl = this.userForm.controls.lastName;
-    if (lastNameControl.errors) {
-      if (lastNameControl.errors['required']) {
-        return 'validation.lastName.required';
-      }
-      if (
-        lastNameControl.errors['minlength'] ||
-        lastNameControl.errors['maxlength']
-      ) {
-        return `validation.lastName.length`;
-      }
-      if (lastNameControl.errors['pattern']) {
-        return 'validation.lastName.pattern';
-      }
-    }
-
-    return null;
-  }
-
-  protected get usernameErrors(): string | null {
-    const usernameControl = this.userForm.controls.username;
-    if (usernameControl.errors) {
-      if (usernameControl.errors['required']) {
-        return 'validation.username.required';
-      }
-      if (
-        usernameControl.errors['minlength'] ||
-        usernameControl.errors['maxlength']
-      ) {
-        return `validation.username.length`;
-      }
-      if (usernameControl.errors['pattern']) {
-        return 'validation.username.pattern';
-      }
-    }
-
-    return null;
-  }
-
-  protected get emailErrors(): string | null {
-    const emailControl = this.userForm.controls.email;
-    if (emailControl.errors) {
-      if (emailControl.errors['required']) {
-        return 'validation.email.required';
-      }
-      if (emailControl.errors['email']) {
-        return 'validation.email.invalid';
-      }
-    }
-
-    return null;
-  }
-
-  protected get passwordErrors(): string | null {
-    const passwordErrors = this.userForm.controls.passwordGroup.get('password');
-    if (passwordErrors?.errors) {
-      if (passwordErrors.errors['required']) {
-        return 'validation.password.required';
-      }
-      if (
-        passwordErrors.errors['minlength'] ||
-        passwordErrors.errors['maxlength']
-      ) {
-        return 'validation.password.length';
-      }
-      if (passwordErrors.errors['pattern']) {
-        return 'validation.password.pattern';
-      }
-    }
-
-    return null;
-  }
-
-  protected get confirmPasswordErrors(): string | null {
-    const confirmPasswordErrors =
-      this.userForm.controls.passwordGroup.get('confirmPassword');
-    if (confirmPasswordErrors?.errors) {
-      if (confirmPasswordErrors.errors['required']) {
-        return 'validation.confirmPassword.required';
-      }
-      if (
-        confirmPasswordErrors.errors['minlength'] ||
-        confirmPasswordErrors.errors['maxlength']
-      ) {
-        return 'validation.password.length';
-      }
-      if (confirmPasswordErrors.errors['isEqual']) {
-        return 'validation.confirmPassword.mismatch';
-      }
-    }
-
-    return null;
-  }
-
   protected onSubmit(): void {
     if (this.userForm.valid) {
       if (this.user) {
@@ -278,11 +166,5 @@ export class UserFormComponent implements OnInit, OnDestroy {
         );
       }
     }
-  }
-
-  protected isFieldInvalid(fieldName: string): boolean {
-    const field = this.userForm.get(fieldName);
-
-    return !!field && field.touched && field.invalid && field.dirty;
   }
 }
