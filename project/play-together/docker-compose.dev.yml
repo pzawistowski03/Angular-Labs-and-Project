@@ -20,6 +20,9 @@ services:
       dockerfile: Dockerfile.dev
     ports:
       - '8080:8080'
+    env_file:
+      - path: ../backend/.env
+        required: false
     environment:
       SPRING_PROFILES_ACTIVE: dev
       SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/playtogether_database

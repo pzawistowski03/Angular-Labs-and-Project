@@ -59,10 +59,14 @@ settings (`SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOU
 
 | Setting | Default | Notes |
 |---------|---------|-------|
-| `JWT_SECRET` (env) | demo key in the `dev` profile, **required** otherwise | Base64-encoded HMAC key of at least 32 bytes. The default only exists for local development; set your own for any real deployment. |
-| `JWT_EXPIRATION_MS` (env) | `86400000` (24 h) | Token lifetime |
-| `FRONTEND_URL` (env) | `http://localhost:4200` | Allowed frontend origin (CORS) |
+| `JWT_SECRET` | demo key in the `dev` profile, **required** otherwise | Base64-encoded HMAC key of at least 32 bytes. The default only exists for local development; set your own for any real deployment. |
+| `JWT_EXPIRATION_MS` | `86400000` (24 h) | Token lifetime |
+| `FRONTEND_URL` | `http://localhost:4200` | Allowed frontend origin (CORS) |
 | `spring.datasource.*` (`dev` profile) | `localhost:5432/playtogether_database`, `my_user` / `my_password` | Local development credentials only |
+
+When the stack runs through docker compose, the variables above are read from a `.env` file in this directory if it exists
+(copy [`.env.example`](.env.example) to `.env` and edit it). `.env` is ignored by git. Spring Boot does not read `.env` by itself,
+so for `./mvnw spring-boot:run` set the variables in the environment instead.
 
 ## Project layout
 
