@@ -36,32 +36,30 @@ Requirements: JDK 21, Docker.
    docker compose up -d database
    ```
 
-2. Generate a JWT signing key and start the application with the `dev` profile:
+2. Start the application with the `dev` profile:
 
    ```bash
-   export JWT_SECRET=$(openssl rand -base64 32)   # or: python -c "import base64, os; print(base64.b64encode(os.urandom(32)).decode())"
    SPRING_PROFILES_ACTIVE=dev ./mvnw spring-boot:run
    ```
 
-   On Windows PowerShell: `$env:JWT_SECRET = "<key>"; $env:SPRING_PROFILES_ACTIVE = "dev"; .\mvnw.cmd spring-boot:run`.
+   On Windows PowerShell: `$env:SPRING_PROFILES_ACTIVE = "dev"; .\mvnw.cmd spring-boot:run`.
 
 The API is then available at `http://localhost:8080/api/v1/`.
 
 To run the whole stack (database, backend and the Angular frontend) in Docker, use
 [`docker-compose-front.yml`](docker-compose-front.yml) or the compose files in
 [`../play-together`](../play-together). `docker-compose.dev.yml` there runs the stack with live reload for development.
-`Dockerfile` builds the production image (the packaged jar run as a non-root user), `Dockerfile.dev` is the development image (Maven `spring-boot:run`) used by that file. Copy `.env.example` to `.env` and set `JWT_SECRET` first;
-compose refuses to start without it.
+`Dockerfile` builds the production image (the packaged jar run as a non-root user), `Dockerfile.dev` is the development image (Maven `spring-boot:run`) used by that file.
 
 ## Configuration
 
 No profile is active by default. The `dev` profile (`SPRING_PROFILES_ACTIVE=dev`, see `src/main/resources/application-dev.yml`)
-adds local database credentials and verbose SQL logging. Outside local development provide the datasource
+adds local database credentials, a default JWT signing key and verbose SQL logging. Outside local development provide the datasource
 settings (`SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`) through the environment.
 
 | Setting | Default | Notes |
 |---------|---------|-------|
-| `JWT_SECRET` (env) | none, **required** | Base64-encoded HMAC key of at least 32 bytes (e.g. `openssl rand -base64 32`). The application refuses to start without it. |
+| `JWT_SECRET` (env) | demo key in the `dev` profile, **required** otherwise | Base64-encoded HMAC key of at least 32 bytes. The default only exists for local development; set your own for any real deployment. |
 | `JWT_EXPIRATION_MS` (env) | `86400000` (24 h) | Token lifetime |
 | `FRONTEND_URL` (env) | `http://localhost:4200` | Allowed frontend origin (CORS) |
 | `spring.datasource.*` (`dev` profile) | `localhost:5432/playtogether_database`, `my_user` / `my_password` | Local development credentials only |

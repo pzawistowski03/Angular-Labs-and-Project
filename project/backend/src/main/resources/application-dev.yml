@@ -1,3 +1,8 @@
+application:
+  security:
+    jwt:
+      secret-key: ${JWT_SECRET:cGxheS10b2dldGhlci1kZXYtb25seS1qd3Qtc2VjcmV0LWtleS0wMTIzNDU2Nzg5}
+
 spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/playtogether_database
