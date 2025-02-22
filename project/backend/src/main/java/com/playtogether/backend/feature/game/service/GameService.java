@@ -8,11 +8,13 @@ import com.playtogether.backend.feature.game.repository.GameRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class GameService {
     private final GameRepository gameRepository;
     private final GameMapper gameMapper;
@@ -25,6 +27,7 @@ public class GameService {
         return gameRepository.findByTitle(title).orElseThrow(() -> new EntityNotFoundException("Game not found with title: " + title));
     }
 
+    @Transactional
     public GameResposneDto addGame(GameDto gameDto) {
         Game newGame = Game.builder()
                 .title(gameDto.getTitle())

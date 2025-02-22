@@ -9,16 +9,17 @@ import com.playtogether.backend.feature.user.model.User;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.persistence.PersistenceContext;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class UserService {
 
     private final JwtService jwtService;
@@ -49,6 +50,7 @@ public class UserService {
         return userMapper.toPublicUserResponse(user);
     }
 
+    @Transactional
     public AuthenticatedUserResponseDto updateUser(User userDetails, UpdateUserRequest updatedUser) {
         if (updatedUser.getFirstName() != null && !updatedUser.getFirstName().equals(userDetails.getFirstName())) {
             userDetails.setFirstName(updatedUser.getFirstName());

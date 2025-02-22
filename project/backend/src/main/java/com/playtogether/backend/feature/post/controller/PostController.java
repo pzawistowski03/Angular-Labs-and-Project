@@ -1,18 +1,22 @@
 package com.playtogether.backend.feature.post.controller;
 
 import com.playtogether.backend.feature.post.dto.CreatePostRequestDto;
+import com.playtogether.backend.feature.post.dto.PostFilter;
 import com.playtogether.backend.feature.post.dto.PostResponseDto;
 import com.playtogether.backend.feature.post.service.PostService;
 import com.playtogether.backend.feature.user.model.User;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
-import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -23,8 +27,13 @@ public class PostController {
     private final PostService postService;
 
     @GetMapping()
-    public ResponseEntity<List<PostResponseDto>> getAllPosts() {
-        return ResponseEntity.ok(postService.getAllPosts());
+    public ResponseEntity<Page<PostResponseDto>> getPosts(
+            @RequestParam(required = false) String title,
+            @RequestParam(required = false) String game,
+            @RequestParam(required = false) Boolean microphone,
+            @PageableDefault(size = 10, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable
+    ) {
+        return ResponseEntity.ok(postService.getPosts(new PostFilter(title, game, microphone), pageable));
     }
 
     @GetMapping("{id}")

@@ -1,26 +1,36 @@
 package com.playtogether.backend.feature.post.service;
 
+import com.playtogether.backend.core.exception.InvalidRequestException;
 import com.playtogether.backend.core.exception.NotPostOwnerException;
 import com.playtogether.backend.feature.game.service.GameService;
 import com.playtogether.backend.feature.post.dto.CreatePostRequestDto;
+import com.playtogether.backend.feature.post.dto.PostFilter;
 import com.playtogether.backend.feature.post.dto.PostResponseDto;
 import com.playtogether.backend.feature.post.mapper.PostMapper;
 import com.playtogether.backend.feature.post.model.Post;
 import com.playtogether.backend.feature.post.repository.PostRepository;
+import com.playtogether.backend.feature.post.repository.PostSpecifications;
 import com.playtogether.backend.feature.user.model.User;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.persistence.PersistenceContext;
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class PostService {
+    private static final Set<String> SORTABLE_PROPERTIES = Set.of("createdAt", "minimumAge", "title");
+    private static final int MAX_PAGE_SIZE = 50;
+
 
     private final PostRepository postRepository;
     private final GameService gameService;
@@ -29,8 +39,20 @@ public class PostService {
     @PersistenceContext
     private EntityManager entityManager;
 
-    public List<PostResponseDto> getAllPosts() {
-        return postRepository.findAll().stream().map(postMapper::toPostResponseDto).toList();
+    public Page<PostResponseDto> getPosts(PostFilter filter, Pageable pageable) {
+        pageable.getSort().forEach(order -> {
+            if (!SORTABLE_PROPERTIES.contains(order.getProperty())) {
+                throw new InvalidRequestException("Cannot sort by " + order.getProperty());
+            }
+        });
+
+        Pageable limited = pageable.getPageSize() > MAX_PAGE_SIZE
+                ? PageRequest.of(pageable.getPageNumber(), MAX_PAGE_SIZE, pageable.getSort())
+                : pageable;
+
+        return postRepository
+                .findAll(PostSpecifications.matching(filter), limited)
+                .map(postMapper::toPostResponseDto);
     }
 
     public PostResponseDto getPostById(UUID id) {
