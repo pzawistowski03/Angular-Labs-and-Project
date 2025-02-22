@@ -1,19 +1,11 @@
-FROM node:22-alpine
-LABEL maintainer="p.zawistowski.630@studms.ug.edu.pl"
-
+FROM node:22-alpine AS build
 WORKDIR /app
-
-USER 1000
 COPY package*.json ./
-
-USER 0
-RUN npm install
-
-USER 1000
+RUN npm ci
 COPY . .
+RUN npm run build
 
-USER 0
-
-EXPOSE 4200
-
-CMD ["npm", "start"]
+FROM nginx:alpine
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/dist/play-together/browser /usr/share/nginx/html
+EXPOSE 80

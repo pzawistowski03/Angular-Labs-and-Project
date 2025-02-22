@@ -25,7 +25,7 @@ or, using the helper script:
 python script/run_docker_compose.py
 ```
 
-The application is available at <http://localhost:4200>, the API at <http://localhost:8080/api/v1/>. The frontend calls the API through relative `/api/v1` URLs; the dev server proxies them to the backend container.
+The application is available at <http://localhost:4200>, the API at <http://localhost:8080/api/v1/>. The frontend is a production build served by nginx (`Dockerfile`, `nginx.conf`). It calls the API through relative `/api/v1` URLs and nginx proxies `/api/` to the backend container. `Dockerfile.dev` is the development image used by `docker-compose.dev.yml`.
 
 ## Development with Docker (live reload)
 
