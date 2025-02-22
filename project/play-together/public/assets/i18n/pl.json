@@ -6,7 +6,8 @@
     "badCredentials": "Email lub hasło są niepoprawne.",
     "network": "Nie można połączyć się z serwerem.",
     "notFound": "Nie znaleziono.",
-    "sessionExpired": "Sesja wygasła. Zaloguj się ponownie."
+    "sessionExpired": "Sesja wygasła. Zaloguj się ponownie.",
+    "invalidRequest": "Nieprawidłowe żądanie."
   },
   "fields": {
     "email": "Adres email",
@@ -57,6 +58,9 @@
       "required": "Wiek jest wymagany",
       "max": "Maksymalny wiek to 100.",
       "min": "Minimalny wiek to 14."
+    },
+    "games": {
+      "required": "Wybierz co najmniej jedną grę."
     }
   },
   "auth": {

@@ -6,7 +6,8 @@
     "badCredentials": "Email or password is incorrect.",
     "network": "Cannot reach the server.",
     "notFound": "Not found.",
-    "sessionExpired": "Your session has expired. Please sign in again."
+    "sessionExpired": "Your session has expired. Please sign in again.",
+    "invalidRequest": "Invalid request."
   },
   "fields": {
     "email": "Email address",
@@ -57,6 +58,9 @@
       "required": "Age is required",
       "max": "Maximum age is 100.",
       "min": "Minimum age is 14."
+    },
+    "games": {
+      "required": "Select at least one game."
     }
   },
   "auth": {

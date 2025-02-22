@@ -20,7 +20,7 @@ describe('extractErrorCode', () => {
   it('should return the backend code from the response body', () => {
     const error = new HttpErrorResponse({
       status: 409,
-      error: { message: 'DATA_EXISTS' },
+      error: { code: 'DATA_EXISTS' },
     });
 
     expect(extractErrorCode(error)).toBe('DATA_EXISTS');
@@ -29,7 +29,7 @@ describe('extractErrorCode', () => {
   it('should map the status when the body message is not a known code', () => {
     const error = new HttpErrorResponse({
       status: 404,
-      error: { message: 'Post not found with id: 1' },
+      error: { code: 'SOMETHING_UNKNOWN' },
     });
 
     expect(extractErrorCode(error)).toBe('NOT_FOUND');
