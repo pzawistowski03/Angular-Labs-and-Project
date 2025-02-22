@@ -124,7 +124,9 @@
       "heading": "Filter",
       "title": "Title:",
       "game": "Select game:",
-      "microphone": "Microphone"
+      "microphone": "Microphone",
+      "apply": "Apply",
+      "allGames": "All games"
     },
     "sort": {
       "heading": "Sort",
@@ -136,7 +138,14 @@
     },
     "createSuccess": "Post added successfully",
     "updateSuccess": "Post updated successfully",
-    "deleteSuccess": "Post deleted successfully"
+    "deleteSuccess": "Post deleted successfully",
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{current}} of {{total}}"
+    },
+    "empty": "No posts found."
   },
   "common": {
     "confirm": {

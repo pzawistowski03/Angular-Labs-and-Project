@@ -18,3 +18,30 @@ export interface PostCreateDto {
   readonly minimumAge: number;
   readonly games: Game[];
 }
+
+export type PostSortProperty = 'createdAt' | 'minimumAge' | 'title';
+
+export type SortDirection = 'asc' | 'desc';
+
+export interface PostFilterValues {
+  readonly title: string | null;
+  readonly game: string | null;
+  readonly microphone: boolean | null;
+  readonly sort: PostSortProperty;
+  readonly direction: SortDirection;
+}
+
+export interface PostQuery extends PostFilterValues {
+  readonly page: number;
+  readonly size: number;
+}
+
+export const DEFAULT_POST_QUERY: PostQuery = {
+  title: null,
+  game: null,
+  microphone: null,
+  sort: 'createdAt',
+  direction: 'desc',
+  page: 0,
+  size: 10,
+};

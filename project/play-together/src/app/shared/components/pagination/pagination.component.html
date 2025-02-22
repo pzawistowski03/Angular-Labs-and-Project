@@ -1,0 +1,18 @@
+@if (totalPages > 1) {
+<nav
+  class="flex items-center justify-center gap-4 text-white dark:text-gray-400"
+  [attr.aria-label]="'posts.pagination.label' | translate"
+>
+  <app-button [disabled]="!hasPrevious" (click)="hasPrevious && go(page - 1)">
+    {{ "posts.pagination.previous" | translate }}
+  </app-button>
+  <span aria-live="polite">
+    {{
+      "posts.pagination.page" | translate : { current: page + 1, total: totalPages }
+    }}
+  </span>
+  <app-button [disabled]="!hasNext" (click)="hasNext && go(page + 1)">
+    {{ "posts.pagination.next" | translate }}
+  </app-button>
+</nav>
+}

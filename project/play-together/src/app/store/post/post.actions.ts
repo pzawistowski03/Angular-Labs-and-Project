@@ -1,11 +1,15 @@
 import { createAction, props } from '@ngrx/store';
-import { Post, PostCreateDto } from '../../features/dto/post.model';
+import { Post, PostCreateDto, PostQuery } from '../../features/dto/post.model';
+import { Page } from '../../features/dto/page.model';
 
-export const loadPosts = createAction('[Post] Load Posts');
+export const loadPosts = createAction(
+  '[Post] Load Posts',
+  props<{ query: PostQuery }>()
+);
 
 export const loadPostsSuccess = createAction(
   '[Post] Load Posts Success',
-  props<{ posts: Post[] }>()
+  props<{ page: Page<Post> }>()
 );
 
 export const loadPostsFailure = createAction(

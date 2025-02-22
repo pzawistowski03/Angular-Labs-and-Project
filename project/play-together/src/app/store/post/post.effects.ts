@@ -23,9 +23,9 @@ export class PostEffects {
   public loadPosts$ = createEffect(() =>
     this.actions$.pipe(
       ofType(PostActions.loadPosts),
-      switchMap(() =>
-        this.postService.getAllPosts().pipe(
-          map((posts) => PostActions.loadPostsSuccess({ posts })),
+      switchMap((action) =>
+        this.postService.getPosts(action.query).pipe(
+          map((page) => PostActions.loadPostsSuccess({ page })),
           catchError((error: unknown) =>
             of(PostActions.loadPostsFailure({ error: extractErrorCode(error) }))
           )

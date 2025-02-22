@@ -124,7 +124,9 @@
       "heading": "Filtruj",
       "title": "Tytuł:",
       "game": "Wybierz grę:",
-      "microphone": "Mikrofon"
+      "microphone": "Mikrofon",
+      "apply": "Zastosuj",
+      "allGames": "Wszystkie gry"
     },
     "sort": {
       "heading": "Sortuj",
@@ -136,7 +138,14 @@
     },
     "createSuccess": "Post został dodany",
     "updateSuccess": "Post został zaktualizowany",
-    "deleteSuccess": "Post został usunięty"
+    "deleteSuccess": "Post został usunięty",
+    "pagination": {
+      "label": "Stronicowanie",
+      "previous": "Poprzednia",
+      "next": "Następna",
+      "page": "Strona {{current}} z {{total}}"
+    },
+    "empty": "Nie znaleziono postów."
   },
   "common": {
     "confirm": {

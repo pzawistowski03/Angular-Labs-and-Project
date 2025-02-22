@@ -8,7 +8,7 @@
         <div class="flex-1 flex flex-col justify-center">
           <app-filter
             class="dark:text-gray-400"
-            (filterChanged)="onSortAndFilterChanged($event)"
+            (filterChanged)="onFilterChanged($event)"
           />
         </div>
       </div>
@@ -16,7 +16,7 @@
   </app-card>
 
   <ul class="flex gap-8 flex-col justify-center">
-    @for(post of filteredAndSorted; track post.id; let idx = $index) {
+    @for(post of posts; track post.id) {
     <li class="">
       <a [routerLink]="['/posts', post.id]" class="">
         <app-card
@@ -67,6 +67,17 @@
         </app-card>
       </a>
     </li>
+    } @empty {
+    <li class="text-center text-white dark:text-gray-400">
+      {{ "posts.empty" | translate }}
+    </li>
     }
   </ul>
+  @if (pageInfo) {
+  <app-pagination
+    [page]="pageInfo.number"
+    [totalPages]="pageInfo.totalPages"
+    (pageChange)="onPageChange($event)"
+  />
+  }
 </div>

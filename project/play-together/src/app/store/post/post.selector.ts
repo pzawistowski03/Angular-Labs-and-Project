@@ -8,6 +8,16 @@ export const selectPosts = createSelector(
   (state) => state.posts
 );
 
+export const selectPostPage = createSelector(
+  selectPostState,
+  (state) => state.page
+);
+
+export const selectPostQuery = createSelector(
+  selectPostState,
+  (state) => state.query
+);
+
 export const selectSelectedPost = createSelector(
   selectPostState,
   (state) => state.selectedPost

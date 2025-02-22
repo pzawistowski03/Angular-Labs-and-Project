@@ -4,19 +4,16 @@ import { initialPostState } from './post.state';
 
 export const postReducer = createReducer(
   initialPostState,
-  on(PostActions.loadPosts, (state) => ({ ...state })),
-  on(PostActions.loadPostsSuccess, (state, { posts }) => ({
+  on(PostActions.loadPosts, (state, { query }) => ({ ...state, query })),
+  on(PostActions.loadPostsSuccess, (state, { page }) => ({
     ...state,
-    posts,
+    posts: page.content,
+    page: page.page,
     error: null,
   })),
   on(PostActions.loadPostsFailure, (state, { error }) => ({
     ...state,
     error,
-  })),
-  on(PostActions.createPostSuccess, (state, { post }) => ({
-    ...state,
-    posts: [...state.posts, post],
   })),
   on(PostActions.createPostFailure, (state, { error }) => ({
     ...state,
