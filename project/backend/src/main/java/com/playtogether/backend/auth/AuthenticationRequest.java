@@ -20,6 +20,6 @@ public class AuthenticationRequest {
     private String email;
     @NotEmpty(message = "PASSWORD_REQUIRED")
     @NotBlank(message = "PASSWORD_REQUIRED")
-    @Size(min = 8, message = "Password should be 8 characters long minimum")
+    @Size(min = 8, message = "PASSWORD_LENGTH")
     private String password;
 }

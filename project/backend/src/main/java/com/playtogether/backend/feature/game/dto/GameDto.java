@@ -11,6 +11,6 @@ import lombok.experimental.SuperBuilder;
 @NoArgsConstructor
 @SuperBuilder
 public class GameDto {
-    @NotBlank(message = "Game title cannot be empty")
+    @NotBlank(message = "GAME_TITLE_REQUIRED")
     private String title;
 }

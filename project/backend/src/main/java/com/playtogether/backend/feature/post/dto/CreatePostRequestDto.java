@@ -13,24 +13,23 @@ import java.util.List;
 @NoArgsConstructor
 @Builder
 public class CreatePostRequestDto {
-    @NotBlank(message = "Title cannot be empty")
-    @Size(max=50, min = 2)
+    @NotBlank(message = "TITLE_REQUIRED")
+    @Size(max=50, min = 2, message = "TITLE_LENGTH")
     private String title;
 
-    @NotBlank(message = "Content cannot be empty")
-    @Size(max=500, min = 2, message = "Content must have 2-500 characters")
+    @NotBlank(message = "CONTENT_REQUIRED")
+    @Size(max=500, min = 2, message = "CONTENT_LENGTH")
     private String content;
 
     @NotNull
     private boolean microphoneRequired;
 
-    @Min(value = 14, message = "Minimum age is 14")
-    @Max(value = 100, message = "Maximum age is 100")
-    @NotNull(message = "Message cannot be blank")
+    @Min(value = 14, message = "AGE_MIN")
+    @Max(value = 100, message = "AGE_MAX")
+    @NotNull(message = "AGE_REQUIRED")
     private Integer minimumAge;
 
-    @NotEmpty(message = "Games list cannot be empty")
-    @Size(min = 1, message = "There must be at least one game in the list")
+    @NotEmpty(message = "GAMES_REQUIRED")
     @Valid
     private List<GameDto> games;
 

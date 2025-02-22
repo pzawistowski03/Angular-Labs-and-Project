@@ -44,7 +44,7 @@ public class Post {
     @Column(name = "microphone_required", nullable = false)
     private boolean microphoneRequired;
 
-    @Min(value = 12, message = "Minimum age is 12")
+    @Min(value = 14, message = "AGE_MIN")
     @Column(name = "minimum_age", nullable = false)
     private Integer minimumAge;
 
