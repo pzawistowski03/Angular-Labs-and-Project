@@ -1,37 +1,17 @@
-import { CanActivateFn, Router } from '@angular/router';
-import { catchError, filter, Observable, of, switchMap, take, tap } from 'rxjs';
-import { Post } from '../features/dto/post.model';
+import { CanActivateFn, Router, UrlTree } from '@angular/router';
 import { inject } from '@angular/core';
 import { Store } from '@ngrx/store';
+import { map, Observable } from 'rxjs';
 import { AppState } from '../store/auth';
-import { selectSelectedPost } from '../store/post/post.selector';
-import * as PostActions from '../store/post/post.actions';
+import { loadSelectedPost } from './load-selected-post';
 
-export const postGuard: CanActivateFn = (route) => {
-  const id = route.paramMap.get('postId');
+export const postGuard: CanActivateFn = (
+  route
+): Observable<boolean | UrlTree> => {
   const router = inject(Router);
   const store = inject(Store<AppState>);
 
-  function getPost(): Observable<Post | null> {
-    return store.select(selectSelectedPost).pipe(
-      tap((post) => {
-        if (id && post?.id !== id) {
-          store.dispatch(PostActions.loadPost({ id }));
-        }
-      }),
-      filter((data) => data?.id === id),
-      take(1)
-    );
-  }
-
-  return getPost().pipe(
-    switchMap(() => {
-      return of(true);
-    }),
-    catchError(() => {
-      router.navigate(['/posts']);
-
-      return of(false);
-    })
+  return loadSelectedPost(store, route.paramMap.get('postId')).pipe(
+    map((post) => post !== null || router.createUrlTree(['/posts']))
   );
 };

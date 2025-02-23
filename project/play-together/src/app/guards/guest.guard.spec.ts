@@ -1,8 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import {
   ActivatedRouteSnapshot,
-  Router,
+  provideRouter,
   RouterStateSnapshot,
+  UrlTree,
 } from '@angular/router';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { firstValueFrom, Observable } from 'rxjs';
@@ -12,22 +13,20 @@ import { selectToken } from '../store/auth/auth.selector';
 
 describe('guestGuard', () => {
   let store: MockStore;
-  let router: jasmine.SpyObj<Router>;
 
-  function activate(): Observable<boolean> {
+  function activate(): Observable<boolean | UrlTree> {
     return TestBed.runInInjectionContext(() =>
       guestGuard({} as ActivatedRouteSnapshot, {} as RouterStateSnapshot)
-    ) as Observable<boolean>;
+    ) as Observable<boolean | UrlTree>;
   }
 
   beforeEach(() => {
-    router = jasmine.createSpyObj<Router>('Router', ['navigate']);
     TestBed.configureTestingModule({
       providers: [
         provideMockStore({
           selectors: [{ selector: selectToken, value: null }],
         }),
-        { provide: Router, useValue: router },
+        provideRouter([]),
       ],
     });
     store = TestBed.inject<MockStore<object>>(MockStore);
@@ -37,13 +36,14 @@ describe('guestGuard', () => {
 
   it('should let visitors without a token see the page', async () => {
     expect(await firstValueFrom(activate())).toBeTrue();
-    expect(router.navigate).not.toHaveBeenCalled();
   });
 
-  it('should send signed-in users to the posts', async () => {
+  it('should redirect signed-in users to the posts', async () => {
     store.overrideSelector(selectToken, 'jwt');
 
-    expect(await firstValueFrom(activate())).toBeFalse();
-    expect(router.navigate).toHaveBeenCalledWith(['/posts']);
+    const result = await firstValueFrom(activate());
+
+    expect(result instanceof UrlTree).toBeTrue();
+    expect(result.toString()).toBe('/posts');
   });
 });

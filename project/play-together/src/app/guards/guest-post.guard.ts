@@ -1,31 +1,20 @@
-import { CanActivateFn, Router } from '@angular/router';
+import { CanActivateFn, Router, UrlTree } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { AppState } from '../store/auth';
 import { inject } from '@angular/core';
-import { selectSelectedPost } from '../store/post/post.selector';
-import { catchError, filter, Observable, of, switchMap, take, tap } from 'rxjs';
+import { filter, map, Observable, of, switchMap, take, tap } from 'rxjs';
 import { selectUser } from '../store/auth/auth.selector';
 
-import * as PostActions from '../store/post/post.actions';
 import * as AuthActions from '../store/auth/auth.actions';
-import { Post } from '../features/dto/post.model';
 import { UserCredentials } from '../features/dto/auth.model';
-export const guestPostGuard: CanActivateFn = (route) => {
+import { loadSelectedPost } from './load-selected-post';
+
+export const guestPostGuard: CanActivateFn = (
+  route
+): Observable<boolean | UrlTree> => {
   const router = inject(Router);
   const store = inject(Store<AppState>);
-  const id = route.paramMap.get('postId');
-
-  function getPost(): Observable<Post | null> {
-    return store.select(selectSelectedPost).pipe(
-      tap((post) => {
-        if (id && post?.id !== id) {
-          store.dispatch(PostActions.loadPost({ id }));
-        }
-      }),
-      filter((data) => data?.id === id),
-      take(1)
-    );
-  }
+  const toPosts = router.createUrlTree(['/posts']);
 
   function getUser(): Observable<UserCredentials | null> {
     return store.select(selectUser).pipe(
@@ -39,20 +28,15 @@ export const guestPostGuard: CanActivateFn = (route) => {
     );
   }
 
-  return getPost().pipe(
-    switchMap((post) =>
-      getUser().pipe(
-        switchMap((user) => {
-          if (post?.ownerUsername === user?.username) {
-            return of(true);
-          }
-          router.navigate(['/posts']);
+  return loadSelectedPost(store, route.paramMap.get('postId')).pipe(
+    switchMap((post) => {
+      if (!post) {
+        return of(toPosts);
+      }
 
-          return of(false);
-        }),
-        catchError(() => of(false))
-      )
-    ),
-    catchError(() => of(false))
+      return getUser().pipe(
+        map((user) => post.ownerUsername === user?.username || toPosts)
+      );
+    })
   );
 };

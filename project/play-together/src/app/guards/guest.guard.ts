@@ -11,14 +11,6 @@ export const guestGuard: CanActivateFn = () => {
 
   return store.select(selectToken).pipe(
     take(1),
-    map((token) => {
-      if (token) {
-        router.navigate(['/posts']);
-
-        return false;
-      }
-
-      return true;
-    })
+    map((token) => !token || router.createUrlTree(['/posts']))
   );
 };

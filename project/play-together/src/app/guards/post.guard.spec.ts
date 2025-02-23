@@ -2,14 +2,19 @@ import { TestBed } from '@angular/core/testing';
 import {
   ActivatedRouteSnapshot,
   convertToParamMap,
+  provideRouter,
   RouterStateSnapshot,
+  UrlTree,
 } from '@angular/router';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { firstValueFrom, Observable } from 'rxjs';
 
 import { postGuard } from './post.guard';
 import * as PostActions from '../store/post/post.actions';
-import { selectSelectedPost } from '../store/post/post.selector';
+import {
+  selectSelectedPost,
+  selectSelectedPostStatus,
+} from '../store/post/post.selector';
 import { TEST_POST } from '../../testing/fixtures';
 
 describe('postGuard', () => {
@@ -19,18 +24,22 @@ describe('postGuard', () => {
     paramMap: convertToParamMap({ postId: TEST_POST.id }),
   } as ActivatedRouteSnapshot;
 
-  function activate(): Observable<boolean> {
+  function activate(): Observable<boolean | UrlTree> {
     return TestBed.runInInjectionContext(() =>
       postGuard(route, {} as RouterStateSnapshot)
-    ) as Observable<boolean>;
+    ) as Observable<boolean | UrlTree>;
   }
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
         provideMockStore({
-          selectors: [{ selector: selectSelectedPost, value: null }],
+          selectors: [
+            { selector: selectSelectedPost, value: null },
+            { selector: selectSelectedPostStatus, value: 'idle' },
+          ],
         }),
+        provideRouter([]),
       ],
     });
     store = TestBed.inject<MockStore<object>>(MockStore);
@@ -69,5 +78,18 @@ describe('postGuard', () => {
     expect(dispatch).toHaveBeenCalledWith(
       PostActions.loadPost({ id: TEST_POST.id })
     );
+  });
+
+  it('should redirect to the posts when loading the post fails', async () => {
+    spyOn(store, 'dispatch');
+    const result = firstValueFrom(activate());
+
+    store.overrideSelector(selectSelectedPostStatus, 'error');
+    store.refreshState();
+
+    const redirect = await result;
+
+    expect(redirect instanceof UrlTree).toBeTrue();
+    expect(redirect.toString()).toBe('/posts');
   });
 });
