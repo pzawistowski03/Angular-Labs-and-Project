@@ -12,10 +12,12 @@ import { PageInfo } from '../../../../features/dto/page.model';
 import { AppState } from '../../../../store/auth';
 import * as PostActions from '../../../../store/post/post.actions';
 import {
+  selectPostListStatus,
   selectPostPage,
   selectPostQuery,
   selectPosts,
 } from '../../../../store/post/post.selector';
+import { LoadStatus } from '../../../../store/post/post.state';
 import { DatePipe } from '@angular/common';
 import { CardComponent } from '../../../../shared/components/card/card.component';
 import { PaginationComponent } from '../../../../shared/components/pagination/pagination.component';
@@ -37,6 +39,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 export class PostListComponent implements OnInit, OnDestroy {
   protected posts: Post[] = [];
   protected pageInfo: PageInfo | null = null;
+  protected status: LoadStatus = 'idle';
   private query: PostQuery = DEFAULT_POST_QUERY;
   private sub!: Subscription;
   protected currentLang: string = '';
@@ -55,6 +58,11 @@ export class PostListComponent implements OnInit, OnDestroy {
     this.sub.add(
       this.store.select(selectPostPage).subscribe((res) => {
         this.pageInfo = res;
+      })
+    );
+    this.sub.add(
+      this.store.select(selectPostListStatus).subscribe((res) => {
+        this.status = res;
       })
     );
     this.sub.add(

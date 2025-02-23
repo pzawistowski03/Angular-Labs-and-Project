@@ -54,6 +54,47 @@ describe('postReducer', () => {
     expect(state.error).toBe('NETWORK');
   });
 
+  it('should track the status of the list while loading', () => {
+    const loading = postReducer(
+      initialPostState,
+      PostActions.loadPosts({ query: DEFAULT_POST_QUERY })
+    );
+    const loaded = postReducer(
+      loading,
+      PostActions.loadPostsSuccess({
+        page: {
+          content: [],
+          page: { size: 10, number: 0, totalElements: 0, totalPages: 0 },
+        },
+      })
+    );
+    const failed = postReducer(
+      loading,
+      PostActions.loadPostsFailure({ error: 'NETWORK' })
+    );
+
+    expect(initialPostState.listStatus).toBe('idle');
+    expect(loading.listStatus).toBe('loading');
+    expect(loaded.listStatus).toBe('loaded');
+    expect(failed.listStatus).toBe('error');
+  });
+
+  it('should track the status of the selected post while loading', () => {
+    const loading = postReducer(
+      initialPostState,
+      PostActions.loadPost({ id: post.id })
+    );
+    const loaded = postReducer(loading, PostActions.loadPostSuccess({ post }));
+    const failed = postReducer(
+      loading,
+      PostActions.loadPostFailure({ error: 'NOT_FOUND' })
+    );
+
+    expect(loading.selectedStatus).toBe('loading');
+    expect(loaded.selectedStatus).toBe('loaded');
+    expect(failed.selectedStatus).toBe('error');
+  });
+
   it('should select a post after it was loaded or updated', () => {
     const loaded = postReducer(
       initialPostState,

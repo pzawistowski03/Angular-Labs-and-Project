@@ -18,9 +18,19 @@ export const selectPostQuery = createSelector(
   (state) => state.query
 );
 
+export const selectPostListStatus = createSelector(
+  selectPostState,
+  (state) => state.listStatus
+);
+
 export const selectSelectedPost = createSelector(
   selectPostState,
   (state) => state.selectedPost
+);
+
+export const selectSelectedPostStatus = createSelector(
+  selectPostState,
+  (state) => state.selectedStatus
 );
 
 export const selectPostError = createSelector(

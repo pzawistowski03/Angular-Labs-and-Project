@@ -29,7 +29,9 @@ describe('PostListComponent', () => {
       ],
       page: { size: 10, number: 0, totalElements: 25, totalPages: 3 },
       query: { ...DEFAULT_POST_QUERY, title: 'example' },
+      listStatus: 'loaded',
       selectedPost: null,
+      selectedStatus: 'idle',
       error: null,
     },
     games: { games: [], error: null },
@@ -118,5 +120,26 @@ describe('PostListComponent', () => {
     fixture.detectChanges();
 
     expect(element.textContent).toContain('posts.empty');
+  });
+
+  it('should say that posts are loading instead of claiming there are none', () => {
+    store.setState({
+      ...state,
+      posts: { ...state.posts, posts: [], listStatus: 'loading' },
+    });
+    fixture.detectChanges();
+
+    expect(element.textContent).toContain('posts.loading');
+    expect(element.textContent).not.toContain('posts.empty');
+  });
+
+  it('should tell the user when loading the posts failed', () => {
+    store.setState({
+      ...state,
+      posts: { ...state.posts, posts: [], listStatus: 'error' },
+    });
+    fixture.detectChanges();
+
+    expect(element.textContent).toContain('posts.loadFailed');
   });
 });

@@ -69,7 +69,13 @@
     </li>
     } @empty {
     <li class="text-center text-white dark:text-gray-400">
+      @switch (status) { @case ("loaded") {
       {{ "posts.empty" | translate }}
+      } @case ("error") {
+      {{ "posts.loadFailed" | translate }}
+      } @default {
+      {{ "posts.loading" | translate }}
+      } }
     </li>
     }
   </ul>
