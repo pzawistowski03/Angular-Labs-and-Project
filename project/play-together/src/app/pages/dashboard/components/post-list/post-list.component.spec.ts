@@ -1,11 +1,15 @@
+import { registerLocaleData } from '@angular/common';
+import localePl from '@angular/common/locales/pl';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { PostListComponent } from './post-list.component';
 import { MockStore, provideMockStore } from '@ngrx/store/testing';
 import { provideRouter } from '@angular/router';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import * as PostActions from '../../../../store/post/post.actions';
 import { DEFAULT_POST_QUERY } from '../../../../features/dto/post.model';
+
+registerLocaleData(localePl);
 
 describe('PostListComponent', () => {
   let component: PostListComponent;
@@ -57,6 +61,15 @@ describe('PostListComponent', () => {
   it('should render the posts of the current page', () => {
     expect(element.textContent).toContain('example title');
     expect(element.querySelectorAll('li a').length).toBe(1);
+  });
+
+  it('should format the date for the current language', () => {
+    expect(element.textContent).toContain('2/1/25');
+
+    TestBed.inject(TranslateService).use('pl');
+    fixture.detectChanges();
+
+    expect(element.textContent).toContain('1.02.2025, 10:00');
   });
 
   it('should show pagination only when there is more than one page', () => {

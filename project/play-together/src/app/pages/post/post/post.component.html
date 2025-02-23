@@ -14,8 +14,7 @@
           <div>
             {{
               post.createdAt
-                | date
-                  : (currentLang === "pl" ? "yyyy-MM-dd HH:mm:ss" : "short")
+                | date : "short" : undefined : currentLang
             }}
           </div>
         </div>

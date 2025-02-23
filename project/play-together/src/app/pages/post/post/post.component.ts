@@ -25,7 +25,6 @@ export class PostComponent implements OnInit, OnDestroy {
   protected user!: UserCredentials | null;
   public postId!: string;
   private sub!: Subscription;
-  protected currentLang: string = '';
   public constructor(
     private store: Store<AppState>,
     private route: ActivatedRoute,
@@ -34,7 +33,6 @@ export class PostComponent implements OnInit, OnDestroy {
 
   public ngOnInit(): void {
     this.postId = this.route.snapshot.params['postId'] as string;
-    this.currentLang = this.translate.currentLang;
     this.sub = this.store.select(selectSelectedPost).subscribe((res) => {
       this.post = res;
     });
@@ -47,5 +45,9 @@ export class PostComponent implements OnInit, OnDestroy {
 
   public ngOnDestroy(): void {
     this.sub.unsubscribe();
+  }
+
+  protected get currentLang(): string {
+    return this.translate.currentLang;
   }
 }

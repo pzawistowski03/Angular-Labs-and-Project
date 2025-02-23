@@ -42,7 +42,6 @@ export class PostListComponent implements OnInit, OnDestroy {
   protected status: LoadStatus = 'idle';
   private query: PostQuery = DEFAULT_POST_QUERY;
   private sub!: Subscription;
-  protected currentLang: string = '';
   public constructor(
     private store: Store<AppState>,
     private translate: TranslateService
@@ -70,12 +69,14 @@ export class PostListComponent implements OnInit, OnDestroy {
         this.query = res;
       })
     );
-
-    this.currentLang = this.translate.currentLang;
   }
 
   public ngOnDestroy(): void {
     this.sub.unsubscribe();
+  }
+
+  protected get currentLang(): string {
+    return this.translate.currentLang;
   }
 
   protected onFilterChanged(values: PostFilterValues): void {
