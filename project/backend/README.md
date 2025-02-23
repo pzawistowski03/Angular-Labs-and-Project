@@ -51,6 +51,14 @@ To run the whole stack (database, backend and the Angular frontend) in Docker, u
 [`../play-together`](../play-together). `docker-compose.dev.yml` there runs the stack with live reload for development.
 `Dockerfile` builds the production image (the packaged jar run as a non-root user), `Dockerfile.dev` is the development image (Maven `spring-boot:run`) used by that file.
 
+## Tests
+
+```bash
+./mvnw test
+```
+
+The integration tests start a real PostgreSQL 17 container with [Testcontainers](https://testcontainers.com/), so Docker has to be running. They cover pagination, filtering and sorting of posts, the error format, and authentication and authorization rules.
+
 ## Configuration
 
 No profile is active by default. The `dev` profile (`SPRING_PROFILES_ACTIVE=dev`, see `src/main/resources/application-dev.yml`)
