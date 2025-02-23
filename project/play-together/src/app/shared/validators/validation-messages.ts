@@ -1,11 +1,23 @@
 import { AbstractControl } from '@angular/forms';
+import { LIMITS } from './limits';
 
-export type ValidationMessages = Record<string, string>;
+export type MessageParams = Readonly<Record<string, number>>;
+
+export interface ValidationMessage {
+  readonly key: string;
+  readonly params?: MessageParams;
+}
+
+export type ValidationMessages = Readonly<Record<string, ValidationMessage>>;
+
+function message(key: string, params?: MessageParams): ValidationMessage {
+  return { key, params };
+}
 
 export function firstValidationMessage(
   control: AbstractControl | null,
   messages: ValidationMessages
-): string | null {
+): ValidationMessage | null {
   const errors = control?.errors;
   if (!errors) {
     return null;
@@ -17,57 +29,57 @@ export function firstValidationMessage(
 
 export const VALIDATION_MESSAGES = {
   title: {
-    required: 'validation.title.required',
-    minlength: 'validation.title.length',
-    maxlength: 'validation.title.length',
+    required: message('validation.title.required'),
+    minlength: message('validation.title.length', LIMITS.title),
+    maxlength: message('validation.title.length', LIMITS.title),
   },
   content: {
-    required: 'validation.content.required',
-    minlength: 'validation.content.length',
-    maxlength: 'validation.content.length',
+    required: message('validation.content.required'),
+    minlength: message('validation.content.length', LIMITS.content),
+    maxlength: message('validation.content.length', LIMITS.content),
   },
   minimumAge: {
-    required: 'validation.age.required',
-    max: 'validation.age.max',
-    min: 'validation.age.min',
+    required: message('validation.age.required'),
+    max: message('validation.age.max', LIMITS.age),
+    min: message('validation.age.min', LIMITS.age),
   },
   firstName: {
-    required: 'validation.firstName.required',
-    minlength: 'validation.firstName.length',
-    maxlength: 'validation.firstName.length',
-    pattern: 'validation.firstName.pattern',
+    required: message('validation.firstName.required'),
+    minlength: message('validation.firstName.length', LIMITS.name),
+    maxlength: message('validation.firstName.length', LIMITS.name),
+    pattern: message('validation.firstName.pattern'),
   },
   lastName: {
-    required: 'validation.lastName.required',
-    minlength: 'validation.lastName.length',
-    maxlength: 'validation.lastName.length',
-    pattern: 'validation.lastName.pattern',
+    required: message('validation.lastName.required'),
+    minlength: message('validation.lastName.length', LIMITS.name),
+    maxlength: message('validation.lastName.length', LIMITS.name),
+    pattern: message('validation.lastName.pattern'),
   },
   username: {
-    required: 'validation.username.required',
-    minlength: 'validation.username.length',
-    maxlength: 'validation.username.length',
-    pattern: 'validation.username.pattern',
+    required: message('validation.username.required'),
+    minlength: message('validation.username.length', LIMITS.username),
+    maxlength: message('validation.username.length', LIMITS.username),
+    pattern: message('validation.username.pattern'),
   },
   email: {
-    required: 'validation.email.required',
-    email: 'validation.email.invalid',
+    required: message('validation.email.required'),
+    email: message('validation.email.invalid'),
   },
   loginPassword: {
-    required: 'validation.password.required',
-    minlength: 'validation.password.length',
-    maxlength: 'validation.password.length',
+    required: message('validation.password.required'),
+    minlength: message('validation.password.length', LIMITS.password),
+    maxlength: message('validation.password.length', LIMITS.password),
   },
   newPassword: {
-    required: 'validation.password.required',
-    minlength: 'validation.password.length',
-    maxlength: 'validation.password.length',
-    pattern: 'validation.password.pattern',
+    required: message('validation.password.required'),
+    minlength: message('validation.password.length', LIMITS.password),
+    maxlength: message('validation.password.length', LIMITS.password),
+    pattern: message('validation.password.pattern'),
   },
   confirmPassword: {
-    required: 'validation.confirmPassword.required',
-    minlength: 'validation.password.length',
-    maxlength: 'validation.password.length',
-    isEqual: 'validation.confirmPassword.mismatch',
+    required: message('validation.confirmPassword.required'),
+    minlength: message('validation.password.length', LIMITS.password),
+    maxlength: message('validation.password.length', LIMITS.password),
+    isEqual: message('validation.confirmPassword.mismatch'),
   },
 } satisfies Record<string, ValidationMessages>;

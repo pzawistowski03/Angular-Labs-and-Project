@@ -6,7 +6,11 @@ import { catchError, map, of, switchMap, tap } from 'rxjs';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { TranslateService } from '@ngx-translate/core';
-import { extractErrorCode, toErrorKey } from '../../i18n/error-keys';
+import {
+  extractErrorCode,
+  toErrorKey,
+  toErrorParams,
+} from '../../i18n/error-keys';
 
 @Injectable()
 export class AuthEffects {
@@ -131,11 +135,13 @@ export class AuthEffects {
           AuthActions.updateUserFailue
         ),
         switchMap((action) => {
-          return this.translate.get(toErrorKey(action.error)).pipe(
-            tap((translatedError) => {
-              this.toastr.error(translatedError);
-            })
-          );
+          return this.translate
+            .get(toErrorKey(action.error), toErrorParams(action.error))
+            .pipe(
+              tap((translatedError) => {
+                this.toastr.error(translatedError);
+              })
+            );
         })
       ),
     { dispatch: false }

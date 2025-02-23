@@ -27,7 +27,7 @@
     role="alert"
     class="mb-5 w-full text-xs text-red-600 dark:text-red-400"
   >
-    {{ errorKey(error) | translate }}
+    {{ errorKey(error) | translate : errorParams(error) }}
   </div>
   }
 

@@ -24,22 +24,22 @@
     },
     "password": {
       "required": "Password is required.",
-      "length": "Must have 8 - 50 characters.",
+      "length": "Must have {{min}} - {{max}} characters.",
       "pattern": "Must contain a lowercase letter, an uppercase letter, a digit and a special character (!@#$%^&*)."
     },
     "firstName": {
       "required": "First name is required.",
-      "length": "Must have 2 - 25 characters.",
+      "length": "Must have {{min}} - {{max}} characters.",
       "pattern": "Must contain letters only."
     },
     "lastName": {
       "required": "Last name is required.",
-      "length": "Must have 2 - 25 characters.",
+      "length": "Must have {{min}} - {{max}} characters.",
       "pattern": "Must contain letters only."
     },
     "username": {
       "required": "Username is required.",
-      "length": "Must have 8 - 25 characters.",
+      "length": "Must have {{min}} - {{max}} characters.",
       "pattern": "Must contain letters and digits only."
     },
     "confirmPassword": {
@@ -48,16 +48,16 @@
     },
     "title": {
       "required": "Title is required.",
-      "length": "Must have 2 - 50 characters."
+      "length": "Must have {{min}} - {{max}} characters."
     },
     "content": {
       "required": "Description is required.",
-      "length": "Must have 2 - 500 characters."
+      "length": "Must have {{min}} - {{max}} characters."
     },
     "age": {
       "required": "Age is required",
-      "max": "Maximum age is 100.",
-      "min": "Minimum age is 14."
+      "max": "Maximum age is {{max}}.",
+      "min": "Minimum age is {{min}}."
     },
     "games": {
       "required": "Select at least one game."

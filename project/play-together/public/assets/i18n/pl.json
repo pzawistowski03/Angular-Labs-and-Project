@@ -24,22 +24,22 @@
     },
     "password": {
       "required": "Hasło jest wymagane.",
-      "length": "Musi mieć od 8 do 50 znaków.",
+      "length": "Musi mieć od {{min}} do {{max}} znaków.",
       "pattern": "Musi zawierać małą literę, wielką literę, cyfrę i znak specjalny (!@#$%^&*)."
     },
     "firstName": {
       "required": "Imię jest wymagane.",
-      "length": "Musi mieć od 2 do 25 znaków.",
+      "length": "Musi mieć od {{min}} do {{max}} znaków.",
       "pattern": "Musi zawierać tylko litery."
     },
     "lastName": {
       "required": "Nazwisko jest wymagane.",
-      "length": "Musi mieć od 2 do 25 znaków.",
+      "length": "Musi mieć od {{min}} do {{max}} znaków.",
       "pattern": "Musi zawierać tylko litery."
     },
     "username": {
       "required": "Nazwa użytkownika jest wymagana.",
-      "length": "Musi mieć od 8 do 25 znaków.",
+      "length": "Musi mieć od {{min}} do {{max}} znaków.",
       "pattern": "Musi zawierać tylko litery i cyfry."
     },
     "confirmPassword": {
@@ -48,16 +48,16 @@
     },
     "title": {
       "required": "Tytuł jest wymagany.",
-      "length": "Musi mieć od 2 do 50 znaków."
+      "length": "Musi mieć od {{min}} do {{max}} znaków."
     },
     "content": {
       "required": "Opis jest wymagany.",
-      "length": "Musi mieć od 2 do 500 znaków."
+      "length": "Musi mieć od {{min}} do {{max}} znaków."
     },
     "age": {
       "required": "Wiek jest wymagany",
-      "max": "Maksymalny wiek to 100.",
-      "min": "Minimalny wiek to 14."
+      "max": "Maksymalny wiek to {{max}}.",
+      "min": "Minimalny wiek to {{min}}."
     },
     "games": {
       "required": "Wybierz co najmniej jedną grę."

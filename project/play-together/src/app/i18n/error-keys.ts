@@ -1,4 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
+import { LIMITS } from '../shared/validators/limits';
+import { MessageParams } from '../shared/validators/validation-messages';
 
 const ERROR_KEYS: Readonly<Record<string, string>> = {
   BAD_CREDENTIALS: 'errors.badCredentials',
@@ -34,6 +36,17 @@ const ERROR_KEYS: Readonly<Record<string, string>> = {
   GAMES_REQUIRED: 'validation.games.required',
 };
 
+const ERROR_PARAMS: Readonly<Record<string, MessageParams>> = {
+  FIRST_NAME_LENGTH: LIMITS.name,
+  LAST_NAME_LENGTH: LIMITS.name,
+  USERNAME_LENGTH: LIMITS.username,
+  PASSWORD_LENGTH: LIMITS.password,
+  TITLE_LENGTH: LIMITS.title,
+  CONTENT_LENGTH: LIMITS.content,
+  AGE_MIN: LIMITS.age,
+  AGE_MAX: LIMITS.age,
+};
+
 const STATUS_CODES: Readonly<Record<number, string>> = {
   0: 'NETWORK',
   400: 'INVALID_REQUEST',
@@ -46,6 +59,12 @@ export const FALLBACK_ERROR_KEY: string = 'errors.internal';
 
 export function toErrorKey(code: string | null | undefined): string {
   return (code && ERROR_KEYS[code]) || FALLBACK_ERROR_KEY;
+}
+
+export function toErrorParams(
+  code: string | null | undefined
+): MessageParams | undefined {
+  return code ? ERROR_PARAMS[code] : undefined;
 }
 
 export function extractErrorCode(error: unknown): string {

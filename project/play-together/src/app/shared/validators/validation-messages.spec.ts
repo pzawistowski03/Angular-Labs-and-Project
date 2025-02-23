@@ -1,5 +1,6 @@
 import { FormControl, Validators } from '@angular/forms';
 
+import { LIMITS } from './limits';
 import {
   firstValidationMessage,
   VALIDATION_MESSAGES,
@@ -7,9 +8,9 @@ import {
 
 describe('firstValidationMessage', () => {
   const messages = {
-    required: 'validation.required',
-    minlength: 'validation.length',
-    pattern: 'validation.pattern',
+    required: { key: 'validation.required' },
+    minlength: { key: 'validation.length', params: { min: 2 } },
+    pattern: { key: 'validation.pattern' },
   };
 
   it('should return nothing for a valid control', () => {
@@ -25,7 +26,10 @@ describe('firstValidationMessage', () => {
   it('should pick the message of the failing validator', () => {
     const control = new FormControl('a', Validators.minLength(2));
 
-    expect(firstValidationMessage(control, messages)).toBe('validation.length');
+    expect(firstValidationMessage(control, messages)).toEqual({
+      key: 'validation.length',
+      params: { min: 2 },
+    });
   });
 
   it('should prefer the message listed first when several validators fail', () => {
@@ -34,9 +38,9 @@ describe('firstValidationMessage', () => {
       Validators.minLength(2),
     ]);
 
-    expect(firstValidationMessage(control, messages)).toBe(
-      'validation.required'
-    );
+    expect(firstValidationMessage(control, messages)).toEqual({
+      key: 'validation.required',
+    });
   });
 
   it('should ignore errors that have no message', () => {
@@ -46,10 +50,14 @@ describe('firstValidationMessage', () => {
   });
 
   it('should share one message between min and max length', () => {
-    const control = new FormControl('x'.repeat(60), Validators.maxLength(50));
-
-    expect(firstValidationMessage(control, VALIDATION_MESSAGES.title)).toBe(
-      'validation.title.length'
+    const control = new FormControl(
+      'x'.repeat(LIMITS.title.max + 1),
+      Validators.maxLength(LIMITS.title.max)
     );
+
+    expect(firstValidationMessage(control, VALIDATION_MESSAGES.title)).toEqual({
+      key: 'validation.title.length',
+      params: LIMITS.title,
+    });
   });
 });

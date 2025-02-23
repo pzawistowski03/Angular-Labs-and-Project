@@ -21,8 +21,10 @@ import { selectSelectedPost } from '../../../store/post/post.selector';
 import { ActivatedRoute } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { FormFieldComponent } from '../form-field/form-field.component';
+import { LIMITS } from '../../validators/limits';
 import {
   firstValidationMessage,
+  ValidationMessage,
   VALIDATION_MESSAGES,
 } from '../../validators/validation-messages';
 interface PostForm {
@@ -54,6 +56,7 @@ export class PostFormComponent implements OnInit, OnDestroy {
   private postId: string = '';
   private sub!: Subscription;
   protected readonly messages = VALIDATION_MESSAGES;
+  protected readonly limits = LIMITS;
   protected user: UserCredentials | null = null;
   protected post: Post | null = null;
   public constructor(
@@ -117,25 +120,25 @@ export class PostFormComponent implements OnInit, OnDestroy {
     title: new FormControl('', {
       validators: [
         Validators.required,
-        Validators.minLength(2),
-        Validators.maxLength(50),
+        Validators.minLength(LIMITS.title.min),
+        Validators.maxLength(LIMITS.title.max),
       ],
     }),
     content: new FormControl('', {
       validators: [
         Validators.required,
-        Validators.minLength(2),
-        Validators.maxLength(500),
+        Validators.minLength(LIMITS.content.min),
+        Validators.maxLength(LIMITS.content.max),
       ],
     }),
     microphoneRequired: new FormControl(false, {
       validators: [Validators.required],
     }),
-    minimumAge: new FormControl(14, {
+    minimumAge: new FormControl<number | null>(LIMITS.age.min, {
       validators: [
         Validators.required,
-        Validators.min(14),
-        Validators.max(100),
+        Validators.min(LIMITS.age.min),
+        Validators.max(LIMITS.age.max),
       ],
     }),
     games: new FormArray<FormGroup<GameForm>>([], {
@@ -143,14 +146,14 @@ export class PostFormComponent implements OnInit, OnDestroy {
     }),
   });
 
-  protected get contentError(): string | null {
+  protected get contentError(): ValidationMessage | null {
     return firstValidationMessage(
       this.postForm.controls.content,
       VALIDATION_MESSAGES.content
     );
   }
 
-  protected get ageError(): string | null {
+  protected get ageError(): ValidationMessage | null {
     return firstValidationMessage(
       this.postForm.controls.minimumAge,
       VALIDATION_MESSAGES.minimumAge

@@ -7,7 +7,12 @@ import * as PostActions from './post.actions';
 import { ToastrService } from 'ngx-toastr';
 import { Router } from '@angular/router';
 import { TranslateService } from '@ngx-translate/core';
-import { extractErrorCode, toErrorKey } from '../../i18n/error-keys';
+import {
+  extractErrorCode,
+  toErrorKey,
+  toErrorParams,
+} from '../../i18n/error-keys';
+import { MessageParams } from '../../shared/validators/validation-messages';
 
 @Injectable()
 export class PostEffects {
@@ -145,7 +150,13 @@ export class PostEffects {
           PostActions.updatePostFailure,
           PostActions.deletePostFailure
         ),
-        switchMap((action) => this.showToast(toErrorKey(action.error), 'error'))
+        switchMap((action) =>
+          this.showToast(
+            toErrorKey(action.error),
+            'error',
+            toErrorParams(action.error)
+          )
+        )
       ),
     { dispatch: false }
   );
@@ -161,10 +172,11 @@ export class PostEffects {
 
   private showToast(
     key: string,
-    level: 'success' | 'error'
+    level: 'success' | 'error',
+    params?: MessageParams
   ): Observable<string> {
     return this.translate
-      .get(key)
+      .get(key, params)
       .pipe(tap((message: string) => this.toastr[level](message)));
   }
 }

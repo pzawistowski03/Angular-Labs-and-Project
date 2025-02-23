@@ -12,7 +12,8 @@ import { selectError } from '../../../../store/auth/auth.selector';
 import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 import { TranslatePipe } from '@ngx-translate/core';
-import { toErrorKey } from '../../../../i18n/error-keys';
+import { toErrorKey, toErrorParams } from '../../../../i18n/error-keys';
+import { LIMITS } from '../../../../shared/validators/limits';
 import { FormFieldComponent } from '../../../../shared/components/form-field/form-field.component';
 import { VALIDATION_MESSAGES } from '../../../../shared/validators/validation-messages';
 
@@ -35,6 +36,7 @@ interface LoginForm {
 export class LoginFormComponent {
   protected error$: Observable<string | null>;
   protected readonly errorKey: (code: string | null) => string = toErrorKey;
+  protected readonly errorParams = toErrorParams;
   public constructor(private store: Store) {
     this.error$ = this.store.select(selectError);
   }
@@ -46,8 +48,8 @@ export class LoginFormComponent {
     password: new FormControl('', {
       validators: [
         Validators.required,
-        Validators.minLength(8),
-        Validators.maxLength(50),
+        Validators.minLength(LIMITS.password.min),
+        Validators.maxLength(LIMITS.password.max),
       ],
     }),
   });

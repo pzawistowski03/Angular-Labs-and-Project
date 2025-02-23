@@ -1,5 +1,11 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { FALLBACK_ERROR_KEY, extractErrorCode, toErrorKey } from './error-keys';
+import {
+  FALLBACK_ERROR_KEY,
+  extractErrorCode,
+  toErrorKey,
+  toErrorParams,
+} from './error-keys';
+import { LIMITS } from '../shared/validators/limits';
 
 describe('toErrorKey', () => {
   it('should map known backend codes to translation keys', () => {
@@ -13,6 +19,18 @@ describe('toErrorKey', () => {
     );
     expect(toErrorKey(undefined)).toBe(FALLBACK_ERROR_KEY);
     expect(toErrorKey(null)).toBe(FALLBACK_ERROR_KEY);
+  });
+});
+
+describe('toErrorParams', () => {
+  it('should provide the limits for codes that mention them', () => {
+    expect(toErrorParams('USERNAME_LENGTH')).toEqual(LIMITS.username);
+    expect(toErrorParams('AGE_MIN')).toEqual(LIMITS.age);
+  });
+
+  it('should provide nothing for codes without parameters', () => {
+    expect(toErrorParams('BAD_CREDENTIALS')).toBeUndefined();
+    expect(toErrorParams(null)).toBeUndefined();
   });
 });
 

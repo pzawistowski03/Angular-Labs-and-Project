@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FormControl, Validators } from '@angular/forms';
-import { TranslateModule } from '@ngx-translate/core';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 import { FormFieldComponent } from './form-field.component';
+import { LIMITS } from '../../validators/limits';
 import { VALIDATION_MESSAGES } from '../../validators/validation-messages';
 
 @Component({
@@ -18,7 +19,7 @@ import { VALIDATION_MESSAGES } from '../../validators/validation-messages';
 class HostComponent {
   public control = new FormControl<string | null>('', [
     Validators.required,
-    Validators.minLength(2),
+    Validators.minLength(LIMITS.title.min),
   ]);
   public messages = VALIDATION_MESSAGES.title;
 }
@@ -43,6 +44,14 @@ describe('FormFieldComponent', () => {
     await TestBed.configureTestingModule({
       imports: [HostComponent, TranslateModule.forRoot()],
     }).compileComponents();
+
+    const translate = TestBed.inject(TranslateService);
+    translate.setTranslation('en', {
+      validation: {
+        title: { length: 'Must have {{min}} - {{max}} characters.' },
+      },
+    });
+    translate.use('en');
 
     fixture = TestBed.createComponent(HostComponent);
     element = fixture.nativeElement as HTMLElement;
@@ -69,7 +78,7 @@ describe('FormFieldComponent', () => {
     const error = element.querySelector('[role="alert"]') as HTMLElement;
 
     expect(error.id).toBe('title-error');
-    expect(error.textContent).toContain('validation.title.length');
+    expect(error.textContent).toContain('Must have 2 - 50 characters.');
     expect(input().getAttribute('aria-invalid')).toBe('true');
     expect(input().getAttribute('aria-describedby')).toBe('title-error');
   });

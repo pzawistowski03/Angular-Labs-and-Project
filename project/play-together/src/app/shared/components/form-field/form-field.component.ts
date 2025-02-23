@@ -4,6 +4,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import {
   firstValidationMessage,
+  ValidationMessage,
   ValidationMessages,
 } from '../../validators/validation-messages';
 
@@ -25,7 +26,7 @@ export class FormFieldComponent {
     return this.control.touched && this.control.invalid && this.control.dirty;
   }
 
-  protected get errorKey(): string | null {
+  protected get message(): ValidationMessage | null {
     return firstValidationMessage(this.control, this.messages);
   }
 }

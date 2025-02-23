@@ -39,7 +39,7 @@
       role="alert"
       class="mt-2 text-xs text-red-600 dark:text-red-400"
     >
-      {{ contentError | translate }}
+      {{ contentError.key | translate : contentError.params }}
     </p>
     }
   </div>
@@ -75,8 +75,8 @@
             [attr.aria-describedby]="isFieldInvalid('minimumAge') ? 'minimumAge-error' : null"
             formControlName="minimumAge"
             class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-            min="14"
-            max="100"
+            [min]="limits.age.min"
+            [max]="limits.age.max"
           />
         </div>
         @if(isFieldInvalid('minimumAge') && ageError) {
@@ -85,7 +85,7 @@
           role="alert"
           class="text-end text-xs text-red-600 dark:text-red-400"
         >
-          {{ ageError | translate }}
+          {{ ageError.key | translate : ageError.params }}
         </p>
         }
       </div>

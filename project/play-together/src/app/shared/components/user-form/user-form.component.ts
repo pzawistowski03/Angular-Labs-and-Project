@@ -16,8 +16,9 @@ import { PASSWORD_PATTERN } from '../../validators/password.validator';
 import * as AuthActions from '../../../store/auth/auth.actions';
 import { UserCredentials } from '../../../features/dto/auth.model';
 import { TranslatePipe } from '@ngx-translate/core';
-import { toErrorKey } from '../../../i18n/error-keys';
+import { toErrorKey, toErrorParams } from '../../../i18n/error-keys';
 import { FormFieldComponent } from '../form-field/form-field.component';
+import { LIMITS } from '../../validators/limits';
 import { VALIDATION_MESSAGES } from '../../validators/validation-messages';
 
 interface UserForm {
@@ -47,6 +48,7 @@ interface PasswordsForm {
 export class UserFormComponent implements OnInit, OnDestroy {
   protected error$!: Observable<string | null>;
   protected readonly errorKey: (code: string | null) => string = toErrorKey;
+  protected readonly errorParams = toErrorParams;
   protected readonly messages = VALIDATION_MESSAGES;
   protected user: UserCredentials | null = null;
   private userSubscription!: Subscription;
@@ -89,8 +91,8 @@ export class UserFormComponent implements OnInit, OnDestroy {
     firstName: new FormControl('', {
       validators: [
         Validators.required,
-        Validators.minLength(2),
-        Validators.maxLength(25),
+        Validators.minLength(LIMITS.name.min),
+        Validators.maxLength(LIMITS.name.max),
         Validators.pattern(
           /^[a-zA-Z\xC0-\uFFFF]+([ \-']{0,1}[a-zA-Z\xC0-\uFFFF]+){0,2}[.]{0,1}$/
         ),
@@ -99,8 +101,8 @@ export class UserFormComponent implements OnInit, OnDestroy {
     lastName: new FormControl('', {
       validators: [
         Validators.required,
-        Validators.minLength(2),
-        Validators.maxLength(25),
+        Validators.minLength(LIMITS.name.min),
+        Validators.maxLength(LIMITS.name.max),
         Validators.pattern(
           /^[a-zA-Z\xC0-\uFFFF]+([ \-']{0,1}[a-zA-Z\xC0-\uFFFF]+){0,2}[.]{0,1}$/
         ),
@@ -109,8 +111,8 @@ export class UserFormComponent implements OnInit, OnDestroy {
     username: new FormControl('', {
       validators: [
         Validators.required,
-        Validators.minLength(8),
-        Validators.maxLength(25),
+        Validators.minLength(LIMITS.username.min),
+        Validators.maxLength(LIMITS.username.max),
         Validators.pattern(/^[A-Za-z][A-Za-z0-9]*$/),
       ],
     }),
@@ -121,16 +123,16 @@ export class UserFormComponent implements OnInit, OnDestroy {
       password: new FormControl('', {
         validators: [
           Validators.required,
-          Validators.minLength(8),
-          Validators.maxLength(50),
+          Validators.minLength(LIMITS.password.min),
+          Validators.maxLength(LIMITS.password.max),
           Validators.pattern(PASSWORD_PATTERN),
         ],
       }),
       confirmPassword: new FormControl('', {
         validators: [
           Validators.required,
-          Validators.minLength(8),
-          Validators.maxLength(50),
+          Validators.minLength(LIMITS.password.min),
+          Validators.maxLength(LIMITS.password.max),
           confirmPassword('password'),
         ],
       }),
